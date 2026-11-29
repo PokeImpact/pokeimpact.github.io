@@ -334,7 +334,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v97 · 28/11 · TESTE</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
+      <div class="mhead"><h1>Poke Impact <small>v98 · 28/11 · TESTE</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
       <p class="sub">Empurre todo mundo para a névoa tóxica e seja o último em pé na arena.</p>
       <div class="hero">
         <button class="heroPk" data-go="poke"><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
@@ -452,7 +452,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 
 <div id="bgm" hidden><button id="bgmB" title="Música: liga e desliga">🔊</button><input id="bgmV" type="range" min="0" max="100" aria-label="Volume da música"></div>
-<script src="sprites.js?v=97"></script>
+<script src="sprites.js?v=98"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -3966,7 +3966,7 @@ function netHostRecv(c, m){
     NET.peers.push(c); netLobby(); peerSkin(c); return;
   }
   if (m.t === 'skin'){ peerSkin(c); return; }   // trocou o visual na sala: busca de novo
-  if (m.t === 'sp' && POKE[m.sp]){ c.sp = m.sp; if (G.phase === 'menu' && !c.wait) netLobby(); return; }
+  if (m.t === 'sp' && POKE[m.sp]){ const mud = c.sp !== m.sp; c.sp = m.sp; if (G.phase === 'menu' && !c.wait) netLobby(); else if (mud && G.phase === 'over') feed(`${c.nick} vai de ${POKE[m.sp].n} na próxima`, '#9fd8ff'); return; }
   if (m.t === 'tm'){ c.tm = [0, 1].includes(m.tm) ? m.tm : -1; if (G.phase === 'menu') netLobby(); return; }
   const u = c.u; if (!u || u.remote !== c) return;
   if (m.t === 'in' && Array.isArray(m.mv)){ const l = Math.hypot(m.mv[0], m.mv[1]); u.mvx = l > 1 ? m.mv[0] / l : +m.mv[0] || 0; u.mvy = l > 1 ? m.mv[1] / l : +m.mv[1] || 0;
@@ -4010,7 +4010,8 @@ function netBroadcast(){
   };
   NET.ev = [];
   const now = performance.now();
-  for (const c of NET.peers.slice()) if (c.u && c.seen && now - c.seen > 8000){ try { c.close(); } catch(e){} netDrop(c); }
+  const live = G.phase === 'play' || G.phase === 'count' || G.phase === 'roundEnd' || G.phase === 'shop';   // fora da partida (fim de jogo, sala) quem está escolhendo Pokémon não é derrubado
+  for (const c of NET.peers.slice()) if (live && c.u && c.seen && now - c.seen > 15000){ try { c.close(); } catch(e){} netDrop(c); }
   for (const c of NET.peers){ if (!c.open || !c.u) continue; const u = c.u;
     S.me = { g:u.gold, sk:u.sk.map(k => [k.lvl, r2(k.cd)]), it:Object.keys(u.items), rdy:u.ready ? 1 : 0, gs:r2(u.gshT || 0), df:u.dgf || 0 };
     c.send(S); }
@@ -4222,6 +4223,8 @@ try {
     const now = performance.now(), dt = bgLast ? Math.min(.1, (now - bgLast) / 1000) : .05; bgLast = now;
     update(dt); NET.sendT -= dt; if (NET.sendT <= 0){ NET.sendT = .05; netBroadcast(); } };
 } catch(e){}
+// convidado avisa que continua aqui a cada 2 s (mesmo no menu, escolhendo Pokémon); o anfitrião só derruba quem some de verdade
+setInterval(() => { if (NET.on && !NET.host && NET.conn && NET.conn.open) netSend({ t:'hb' }); }, 2000);
 $('#mkRoom').onclick = netHost;
 $('#joinRoom').onclick = netJoin;
 $('#nick').value = store.get('nt-pick') || store.get('nt-nick') || '';
