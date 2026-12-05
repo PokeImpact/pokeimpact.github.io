@@ -148,6 +148,9 @@ th{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase
 .sc .hd{display:flex;gap:10px;align-items:center}
 #bgm{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:4px;align-items:center;background:rgba(20,14,28,.88);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px}
 #bgm[hidden]{display:none}#bgm button{background:none;border:0;font-size:18px;cursor:pointer;width:32px;height:32px;padding:0}#bgm input{width:92px;accent-color:#9be36a}
+.bcfg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}.bcfg:first-child{border-top:0}.bcfg>b{width:44px}.bpk,.bdf{display:flex;gap:4px;flex-wrap:wrap}
+.pkmini.sm{width:34px;height:34px;padding:1px;border-radius:9px;font-size:16px;display:flex;align-items:center;justify-content:center}.chip.sm{font-size:12px;padding:5px 10px}
+#nbotcfg{flex:1;min-width:0}
 .rhead .rref{font-size:12px;padding:4px 10px;margin-left:auto}
 .pkq{gap:6px;flex-wrap:wrap}.pkmini{width:46px;height:46px;padding:2px;border-radius:12px;background:#1a1323;border:2px solid var(--line);cursor:pointer}
 .pkmini img{width:100%;height:100%;image-rendering:pixelated;border-radius:9px;display:block}.pkmini[aria-pressed="true"]{border-color:#9be36a;box-shadow:0 0 0 2px rgba(155,227,106,.35)}
@@ -191,7 +194,7 @@ th{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase
 .mhead h1 small{font-family:var(--font-b);font-size:13px;color:var(--dim);letter-spacing:0;text-shadow:none;vertical-align:middle}
 .back{background:transparent;border:0;color:var(--dim);padding:4px 0;font-size:14px;align-self:flex-start}
 .back:hover{color:var(--fg)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.hero{display:grid;grid-template-columns:1fr;gap:12px}
 .heroPk{display:flex;gap:14px;align-items:center;background:#1a1323;border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left}
 .heroPk:hover{border-color:var(--gas)}
 .heroPk img{width:84px;height:84px;image-rendering:pixelated;border-radius:12px;background:#0e0a13;flex:none}
@@ -319,10 +322,10 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v97 · 28/11</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
+      <div class="mhead"><h1>Poke Impact <small>v99 · 28/11</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
       <p class="sub">Empurre todo mundo para a névoa tóxica e seja o último em pé na arena.</p>
       <div class="hero">
-        <button class="heroPk" data-go="poke"><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
+        <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
         <div class="meBox"><div class="row" style="justify-content:space-between;gap:6px"><small id="nickL">Seu nome</small><button class="link" id="nickEdit" hidden style="padding:0;font-size:12px">✏️ trocar nome</button></div><input id="nick" placeholder="Digite seu nome" maxlength="12"><div id="accRow" hidden><div id="accBox"></div></div></div>
       </div>
       <div class="modes">
@@ -354,12 +357,14 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
       <button class="back" id="cfgBack" data-go="back">‹ Voltar</button>
       <h2 id="cfgT">Partida contra bots</h2>
       <div id="lobby" hidden></div>
-      <div class="mini"><img id="miniImg" alt=""><span><small>Seu Pokémon</small><b id="miniName"></b></span><button class="ghost" data-go="poke">Trocar</button></div>
+      <div class="row pkq" id="soloPk"></div>
+      <div class="mini" hidden><img id="miniImg" alt=""><span><small>Seu Pokémon</small><b id="miniName"></b></span><button class="ghost" data-go="poke">Trocar</button></div>
       <div class="cfgg" id="cfgRows">
         <div class="row"><span class="lbl">Modo</span><span class="row" id="ncat"></span></div>
         <div class="row"><span class="lbl">Formato</span><span class="row" id="nfmt"></span></div>
         <div class="row" id="botsRow"><span class="lbl">Oponentes (bots)</span><span class="row" id="nbots"></span></div>
-        <div class="row" id="difRow"><span class="lbl">Dificuldade</span><span class="row" id="ndif"></span></div>
+        <div class="row" id="difRow"><span class="lbl">Dificuldade (todos)</span><span class="row" id="ndif"></span></div>
+        <div class="row" id="botCfgRow"><span class="lbl">Cada bot</span><div id="nbotcfg"></div></div>
         <div class="row" id="livesRow"><span class="lbl">Vidas</span><span class="row" id="nlives"></span></div>
         <div class="row" id="mapRow"><span class="lbl">Mapa</span><span id="nmap"></span></div>
       </div>
@@ -437,7 +442,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 </div>
 
 <div id="bgm" hidden><button id="bgmB" title="Música: liga e desliga">🔊</button><input id="bgmV" type="range" min="0" max="100" aria-label="Volume da música"></div>
-<script src="sprites.js?v=97"></script>
+<script src="sprites.js?v=99"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -1645,19 +1650,20 @@ function newMatch(){
   G.me = makeUnit(CFG.map === 'dg' ? 50 : CFG.sp, NET.on ? NET.nick : 'Você', true, 0); G.me.skin = mySkin(); G.units.push(G.me);
   if (NET.on) for (const c of NET.peers){ const u = makeUnit(CFG.map === 'dg' ? 50 : c.sp, c.nick, true, G.units.length); u.remote = c; c.u = u; u.skin = c.skin || null; G.units.push(u); }
   const ids = Object.keys(POKE).map(Number).filter(n => n !== 129 && n !== 50), dgm = CFG.map === 'dg', spOf = sp => dgm ? 50 : sp;
+  const bc = i => (CFG.botCfg || [])[i] || {}, botSp = i => POKE_ORDER.includes(bc(i).sp) ? bc(i).sp : pick(ids), mkBot = i => { const b = makeUnit(spOf(botSp(i)), BOTNAMES[i], false, G.units.length); b.diff = bc(i).df || null; return b; };
   if (G.fmt){   // times: primeiro quem escolheu, depois os "automático" no time menor, e os bots completam
     G.me.pref = NET.on ? (NET.tm ?? -1) : -1; for (const c of NET.peers) if (c.u) c.u.pref = c.tm ?? -1;
     const n = [0, 0]; for (const u of G.units) if (u.pref === 0 || u.pref === 1){ u.team = u.pref; n[u.team]++; }
     for (const u of G.units) if (u.team == null){ u.team = n[0] <= n[1] ? 0 : 1; n[u.team]++; }
-    let bi = 0; for (const t of [0, 1]) while (n[t] < G.fmt && G.units.length < 8){ const b = makeUnit(spOf(pick(ids)), BOTNAMES[bi++], false, G.units.length); b.team = t; n[t]++; G.units.push(b); }
+    let bi = 0; for (const t of [0, 1]) while (n[t] < G.fmt && G.units.length < 8){ const b = mkBot(bi++); b.team = t; n[t]++; G.units.push(b); }
     const tc = [0, 0]; for (const u of G.units) u.col = TEAMCOL[rt(u.team)][tc[u.team]++ % 4];
   } else {
     const nb = Math.min(NET.on ? CFG.bots : Math.max(1, CFG.bots), 8 - G.units.length);
-    for (let i = 0; i < nb; i++) G.units.push(makeUnit(spOf(pick(ids)), BOTNAMES[i], false, G.units.length));
+    for (let i = 0; i < nb; i++) G.units.push(mkBot(i));
     G.units.forEach((u, i) => u.team = i);
   }
   if (NET.on) netStartMsg();
-  G.round = 0; G.t = 0; G.kv = {}; G.rv = {}; G.diff = CFG.diff || 'normal'; G.ranked = NET.on && CFG.ranked !== false;
+  G.round = 0; G.t = 0; G.kv = {}; G.rv = {}; G.diff = CFG.diff || 'normal'; { const L = ['easy','normal','hard'], ds = G.units.filter(u => !u.human).map(u => L.indexOf(u.diff || G.diff)); G.rewDiff = ds.length ? L[Math.floor(ds.reduce((a, b) => a + b, 0) / ds.length)] : G.diff; }   // moedas: pela média dos bots G.ranked = NET.on && CFG.ranked !== false;
   G.me.uid = AUTH.user ? AUTH.user.id : null; if (NET.on) for (const c of NET.peers) if (c.u) c.u.uid = c.uid || null;
   const pm = CFG.map === 'rand' ? pick(modePool()) : CFG.map;
   G.randMap = CFG.map === 'rand' && G.mode !== 'pb' && modePool().length > 1 ? modePool().slice() : null; G.lastPm = pm; G.prevMapR = null;   // sorteado: troca de mapa a cada rodada
@@ -1849,7 +1855,7 @@ function botDgShop(u){ const now = DGK[dgK(u)].price, ok = DGF.filter(sp => sp !
 function botShop(u){
   for (let n = 0; n < 6; n++){
     const opts = [];
-    const hard = G.diff === 'hard';
+    const hard = (u.diff || G.diff) === 'hard';
     for (const s of u.sk){ const d = SK[s.id]; if (s.lvl === 0) opts.push(['sk', s.id, hard ? 8 : 5]); else if (s.lvl < 3) opts.push(['sk', s.id, hard && (s.id === u.sk[0].id || d.ult) ? 3 : 1]); }
     for (const id in ITEMS) if (!u.items[id]) opts.push(['it', id, hard ? (id === 'ferro' || id === 'balao' ? 3 : .8) : 1.5]);
     const ok = opts.filter(o => (o[0] === 'sk' ? skPrice(u.sk.find(s => s.id === o[1])) : ITEMS[o[1]].price) <= u.gold);
@@ -1867,7 +1873,7 @@ const DIF = {
   normal: { think:[.12, .2], err:.2,  lead:.8, dodge:.35, cdr:[.7, 1.3],  escape:.6, smart:.6,  holdUlt:.5 },
   hard:   { think:[.06, .1], err:.05, lead:1,  dodge:.8,  cdr:[.25, .55],  escape:.9, smart:.95, holdUlt:.9 },
 };
-const dif = () => DIF[G.diff] || DIF.normal;
+const dif = u => DIF[(u && u.diff) || G.diff] || DIF.normal;   // cada bot pode ter a sua dificuldade
 // personalidade: que distância gosta de manter e em quem mira
 const PERS = { agro:[1.6, 2.4], snipe:[5, 6.5], hunter:[2.6, 3.6], calm:[3.6, 4.6] };
 function botInit(u){ u.ai.pers = pick(Object.keys(PERS)); u.ai.want = rnd(...PERS[u.ai.pers]); }
@@ -1877,7 +1883,7 @@ function shotBlocked(u, ax, ay, dist){
   return G.obs.some(o => { if (o.down > 0) return false; const ox = o.x - u.x, oy = o.y - u.y, t = ox * nx + oy * ny; return t > 0 && t < Math.min(dist, l) && Math.abs(ox * ny - oy * nx) < o.r + .25; });
 }
 function botThink(u, dt){
-  const D = dif();
+  const D = dif(u);
   u.ai.cdr -= dt; u.ai.t -= dt;
   if (u.ai.t > 0) return;
   if (G.map === 'dg'){ u.ai.t = D.dodge > .5 ? rnd(.13, .2) : D.dodge > .2 ? rnd(.2, .3) : rnd(.3, .42); return dgBot(u, D); }
@@ -3572,6 +3578,8 @@ const MODES = [['nv','🌫️ Névoa','Empurre todo mundo para a névoa tóxica'
   ['nav','⚓ Batalha de navios','Melhor com 6 a 8 jogadores (ou em times)', ['pt','ab']],
   ['gb','🌿 Grande Batalha','Mapa enorme, mato, caixas e golpes mais fortes', ['gb']],
   ['dv','🎯 Desvie','Minigame: todo mundo de Diglett. Um tiro e você cai, e aí vira atirador.', ['dg']]];
+// quantos bots a partida vai ter (para mostrar uma linha por bot)
+function botSlots(){ const hum = NET.on ? 1 + NET.peers.length : 1; return Math.max(0, CFG.fmt ? Math.min(8, CFG.fmt * 2) - hum : Math.min(NET.on ? CFG.bots : Math.max(1, CFG.bots), 8 - hum)); }
 const modeOf = m => (MODES.find(M => M[3].includes(m)) || MODES[0])[0];
 const modePool = () => (MODES.find(M => M[0] === (CFG.cat || 'nv')) || MODES[0])[3];   // o Luquitarp saiu do menu (era só zoeira)
 const POKE_TAG = { 6:'Alcance', 9:'Controle', 65:'Truques', 76:'Tanque', 94:'Fantasma', 123:'Dano' };
@@ -3621,7 +3629,14 @@ function renderMenu(){
   if (!CFG.cat) CFG.cat = CFG.map && CFG.map !== 'rand' ? modeOf(CFG.map) : 'nv';
   $('#ncat').innerHTML = MODES.map(([k, n, h]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === CFG.cat}" title="${h}">${n}</button>`).join('') + `<small style="color:var(--dim);font-weight:700;width:100%">${MODES.find(M => M[0] === CFG.cat)[2]}</small>`;
   const pool = modePool(); if (CFG.map !== 'rand' && !pool.includes(CFG.map)) CFG.map = pool.length > 1 ? 'rand' : pool[0];
-  $('#mapRow').hidden = pool.length < 2; $('#scCfg .mini').hidden = CFG.cat === 'dv' || NET.on;   // na sala, a escolha fica dentro da sala
+  $('#mapRow').hidden = pool.length < 2; $('#soloPk').hidden = CFG.cat === 'dv' || NET.on;   // contra bots: escolhe aqui; na sala, a escolha fica dentro da sala
+  $('#soloPk').innerHTML = `<span class="lbl">Seu Pokémon</span>${POKE_ORDER.map(sp => `<button class="pkmini" data-sp="${sp}" aria-pressed="${sp === CFG.sp}" title="${POKE[sp].n} · ${POKE_TAG[sp]}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}<button class="ghost" data-go="poke" style="font-size:13px;padding:6px 12px">ver golpes</button>`;
+  // cada bot: Pokémon (ou sorteado) e dificuldade
+  const nbc = botSlots(), dgc = CFG.cat === 'dv'; CFG.botCfg = Array.isArray(CFG.botCfg) ? CFG.botCfg : [];
+  $('#botCfgRow').hidden = !nbc;
+  $('#nbotcfg').innerHTML = Array.from({ length:nbc }, (_, i) => { const b = CFG.botCfg[i] || {}, df = b.df || CFG.diff || 'normal';
+    return `<div class="bcfg"><b>${BOTNAMES[i]}</b>${dgc ? '<small style="color:var(--dim)">Diglett (no Desvie todos são)</small>' : `<span class="bpk"><button class="pkmini sm" data-bi="${i}" data-bsp="0" aria-pressed="${!POKE_ORDER.includes(b.sp)}" title="Sorteado">🎲</button>${POKE_ORDER.map(sp => `<button class="pkmini sm" data-bi="${i}" data-bsp="${sp}" aria-pressed="${b.sp === sp}" title="${POKE[sp].n}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}</span>`}
+      <span class="bdf">${[['easy','Fácil'],['normal','Normal'],['hard','Difícil']].map(([k, n]) => `<button class="chip sm" data-bi="${i}" data-bdf="${k}" aria-pressed="${k === df}">${n}</button>`).join('')}</span></div>`; }).join('');
   $('#nmap').innerHTML = [['rand','🎲 Sorteado'],['sq','🏟️ Quadrado'],['rd','🧊 Redondo'],['vt','⚡ Voltorbs'],['fl','🌲 Floresta'],['pt','⛵ Navios'],['ab','🏴‍☠️ Abordagem'],['gb','🌿 Grande Batalha'],['ar','🏝️ Arquipélago'],['pn','🐸 Pântano'],['sn','😴 Snorlax'],['dg','🎯 Desvie']].filter(([k]) => k === 'rand' || pool.includes(k)).map(([k, n]) => `<button class="chip" data-mp="${k}" aria-pressed="${k === CFG.map}">${n}</button>`).join('');
 }
 $('#menu').addEventListener('click', e => {
@@ -3635,7 +3650,8 @@ $('#menu').addEventListener('click', e => {
   if (b.dataset.nb) CFG.bots = +b.dataset.nb;
   if (b.dataset.nl) CFG.lives = +b.dataset.nl;
   if (b.dataset.mp) CFG.map = b.dataset.mp;
-  if (b.dataset.df) CFG.diff = b.dataset.df;
+  if (b.dataset.df){ CFG.diff = b.dataset.df; for (const c of CFG.botCfg || []) if (c) c.df = null; }   // dificuldade de todos: zera as escolhas de cada bot
+  if (b.dataset.bi != null){ const i = +b.dataset.bi, c = (CFG.botCfg = CFG.botCfg || [])[i] = CFG.botCfg[i] || {}; if (b.dataset.bsp != null) c.sp = +b.dataset.bsp || 0; if (b.dataset.bdf) c.df = b.dataset.bdf; }
   if (b.dataset.cat){ CFG.cat = b.dataset.cat; CFG.map = modePool().length > 1 ? 'rand' : modePool()[0]; }
   if (b.dataset.tm != null){ NET.tm = +b.dataset.tm; if (isClient()){ netSend({ t:'tm', tm:NET.tm }); b.parentNode.querySelectorAll('[data-tm]').forEach(x => x.setAttribute('aria-pressed', x === b)); } else if (NET.on) netLobby(); return; }
   if (b.dataset.rk){ CFG.ranked = CFG.ranked === false; store.set('nt-cfg', CFG); netLobby(); return; }
@@ -3874,7 +3890,7 @@ async function botReward(){ const el = $('#endCoins'); el.hidden = true;
   if (NET.on || !AUTH.ok || !AUTH.user || !G.me) return;
   const won = G.me.place === 1, secs = Math.round((performance.now() - (G.matchStart || performance.now())) / 1000);
   try { const md = modeOf(G.matchMap), mn = { nv:'Névoa', nav:'Navios', gb:'Grande Batalha', dv:'Desvie' }[md] || 'Névoa';
-    const { data, error } = await AUTH.sb.rpc('pi_bot_reward', { p_mode:md, p_diff:G.diff || 'normal', p_won:won, p_secs:secs }); if (error || !data) return;
+    const { data, error } = await AUTH.sb.rpc('pi_bot_reward', { p_mode:md, p_diff:G.rewDiff || G.diff || 'normal', p_won:won, p_secs:secs }); if (error || !data) return;
     if (data.gained > 0){ el.innerHTML = `🪙 +${data.gained} moedas<small>hoje no ${mn} contra bots: ${data.today} de ${data.cap} · cada modo tem o seu limite</small>`; if (AUTH.prof) AUTH.prof.coins += data.gained; renderAcc(); }
     else if (data.why === 'limite') el.innerHTML = `🪙 Limite de hoje no ${mn} alcançado (${data.cap}).<small>Jogue outro modo contra bots, ou online, para ganhar mais hoje.</small>`;
     else return;
@@ -3926,6 +3942,7 @@ function netLobby(){
   NET.rk = CFG.ranked !== false;
   NET.fm = CFG.fmt || 0;
   for (const c of NET.peers) if (c.open) c.send({ t:'lobby', list, code:NET.code, fm:NET.fm, rk:NET.rk, cat:CFG.cat || 'nv' });
+  if (G.phase === 'menu') renderMenu();   // entrou/saiu gente: muda quantos bots aparecem
   renderLobby(list); roomsTrack();
 }
 function renderLobby(list){
@@ -3951,7 +3968,7 @@ function netHostRecv(c, m){
     NET.peers.push(c); netLobby(); peerSkin(c); return;
   }
   if (m.t === 'skin'){ peerSkin(c); return; }   // trocou o visual na sala: busca de novo
-  if (m.t === 'sp' && POKE[m.sp]){ c.sp = m.sp; if (G.phase === 'menu' && !c.wait) netLobby(); return; }
+  if (m.t === 'sp' && POKE[m.sp]){ const mud = c.sp !== m.sp; c.sp = m.sp; if (G.phase === 'menu' && !c.wait) netLobby(); else if (mud && G.phase === 'over') feed(`${c.nick} vai de ${POKE[m.sp].n} na próxima`, '#9fd8ff'); return; }
   if (m.t === 'tm'){ c.tm = [0, 1].includes(m.tm) ? m.tm : -1; if (G.phase === 'menu') netLobby(); return; }
   const u = c.u; if (!u || u.remote !== c) return;
   if (m.t === 'in' && Array.isArray(m.mv)){ const l = Math.hypot(m.mv[0], m.mv[1]); u.mvx = l > 1 ? m.mv[0] / l : +m.mv[0] || 0; u.mvy = l > 1 ? m.mv[1] / l : +m.mv[1] || 0;
@@ -3995,7 +4012,8 @@ function netBroadcast(){
   };
   NET.ev = [];
   const now = performance.now();
-  for (const c of NET.peers.slice()) if (c.u && c.seen && now - c.seen > 8000){ try { c.close(); } catch(e){} netDrop(c); }
+  const live = G.phase === 'play' || G.phase === 'count' || G.phase === 'roundEnd' || G.phase === 'shop';   // fora da partida (fim de jogo, sala) quem está escolhendo Pokémon não é derrubado
+  for (const c of NET.peers.slice()) if (live && c.u && c.seen && now - c.seen > 15000){ try { c.close(); } catch(e){} netDrop(c); }
   for (const c of NET.peers){ if (!c.open || !c.u) continue; const u = c.u;
     S.me = { g:u.gold, sk:u.sk.map(k => [k.lvl, r2(k.cd)]), it:Object.keys(u.items), rdy:u.ready ? 1 : 0, gs:r2(u.gshT || 0), df:u.dgf || 0 };
     c.send(S); }
@@ -4207,6 +4225,8 @@ try {
     const now = performance.now(), dt = bgLast ? Math.min(.1, (now - bgLast) / 1000) : .05; bgLast = now;
     update(dt); NET.sendT -= dt; if (NET.sendT <= 0){ NET.sendT = .05; netBroadcast(); } };
 } catch(e){}
+// convidado avisa que continua aqui a cada 2 s (mesmo no menu, escolhendo Pokémon); o anfitrião só derruba quem some de verdade
+setInterval(() => { if (NET.on && !NET.host && NET.conn && NET.conn.open) netSend({ t:'hb' }); }, 2000);
 $('#mkRoom').onclick = netHost;
 $('#joinRoom').onclick = netJoin;
 $('#nick').value = store.get('nt-pick') || store.get('nt-nick') || '';
