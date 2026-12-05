@@ -66,6 +66,7 @@ h2{font-family:var(--font-d);font-weight:400;font-size:24px;margin:0;color:var(-
 .pc{display:grid;grid-template-columns:30px 1fr;gap:2px 6px;align-items:center;background:rgba(21,15,28,.8);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:3px 6px;position:relative;font-size:12px}
 .pc img{width:30px;height:30px;grid-row:span 2;image-rendering:pixelated;border-radius:5px}
 .pc .nm{font-weight:800;display:flex;justify-content:space-between;gap:4px;overflow:hidden;white-space:nowrap}
+.dgh{font-size:11px;font-weight:800;color:#ffd76a;background:rgba(21,15,28,.8);border-radius:8px;padding:3px 8px}.pc .dgt{grid-column:2;display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:800;color:#cfc4dd}.pc .dgt b{color:#ffd76a}
 .pc .hp{height:5px;background:#3a2b44;border-radius:3px;overflow:hidden}
 .pc .hp i{display:block;height:100%;background:var(--gas)}
 .pc.dead{opacity:.55}
@@ -322,7 +323,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v100 · 05/12</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
+      <div class="mhead"><h1>Poke Impact <small>v101 · 05/12</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
       <p class="sub">Empurre todo mundo para a névoa tóxica e seja o último em pé na arena.</p>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
@@ -442,7 +443,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 </div>
 
 <div id="bgm" hidden><button id="bgmB" title="Música: liga e desliga">🔊</button><input id="bgmV" type="range" min="0" max="100" aria-label="Volume da música"></div>
-<script src="sprites.js?v=100"></script>
+<script src="sprites.js?v=101"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -1613,8 +1614,13 @@ function cannonSnd(x, far){ if (CFG.mute) return;
   } catch(e){} }
 function sndEv(k, x){ if (k === 'can') cannonSnd(x); else if (k === 'canf') cannonSnd(x, 1); if (NET.on && NET.host) NET.ev.push(['s', k, +x.toFixed(1)]); }
 function scare(){ if (!SUSTO_ON) return; ughh(); const el = $('#susto'); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
+const dgSolo = () => G.map === 'dg' && !teamOn();   // Desvie todos contra todos: vale quem fica mais tempo vivo
+const fmtS = v => (Math.round((v || 0) * 10) / 10).toFixed(1).replace('.', ',') + ' s';
 function die(e){
-  e.alive = false; e.hp = 0; if (respawns()) e.resp = 3; else e.lives--;
+  const lastDg = dgSolo() && G.phase === 'play' && !G.units.some(u => u !== e && u.alive);   // o último a cair vence a rodada
+  if (G.map === 'dg' && G.phase === 'play'){ e.dgT = G.playT || 0; e.dgSum = (e.dgSum || 0) + e.dgT; if (e.dgT > (e.dgBest || 0)){ e.dgBest = e.dgT; if (e.dgT > 3 && G.round > 1) txt(e.x, e.y - 1.4, 'recorde! ' + fmtS(e.dgT), '#ffd76a'); }
+    if (e === G.me && e.dgT > (store.get('nt-dgbest') || 0)){ store.set('nt-dgbest', +e.dgT.toFixed(1)); G.dgNewPb = true; } if (lastDg) G.dgWin = e; }
+  e.alive = false; e.hp = 0; if (respawns()) e.resp = 3; else if (!lastDg) e.lives--;
   G.fx.push({ ring:1, x:e.x, y:e.y, r:1.1, t:0, life:.8, col:e.col, st:'ko' });
   if (e.pow > 0) for (let k = 0; k < e.pow; k++) G.picks.push({ x:e.x + rnd(-.7, .7), y:e.y + rnd(-.7, .7) });   // solta os doces
   if (e === G.me && e.human && G.map !== 'dg') scare();
@@ -1624,7 +1630,7 @@ function die(e){
   const k = e.last && e.last.by !== e ? e.last.by : null;   // quem bateu por último leva a derrubada, mesmo se a névoa terminou o serviço
   if (k && G.kv){ const key = G.units.indexOf(k) + '>' + G.units.indexOf(e); G.kv[key] = (G.kv[key] || 0) + 1; }
   if (k){ k.kills++; k.roundKills++; k.gold += respawns() ? 2 : 5; feed(`${k.name} derrubou ${e.name}`, k.col); if (!k.human && Math.random() < .5) emote(k, pick(['😂','😎','🔥'])); }
-  else feed(`${e.name} sumiu na névoa`, e.col);
+  else feed(G.map === 'dg' && e.dgT != null && G.phase === 'play' ? `${e.name} caiu com ${fmtS(e.dgT)}` : `${e.name} sumiu na névoa`, e.col);
   if (!e.human && Math.random() < .5) setTimeout(() => emote(e, pick(['😭','😭','👋'])), 600);
   if (!respawns() && e.lives <= 0){ e.out = true; e.place = G.units.filter(u => !u.out).length + 1; feed(`${e.name} foi eliminado`, '#ff6a3d'); }
 }
@@ -1680,13 +1686,13 @@ function startRound(){
   G.R = SIZE / 2 + .45; G.pat = isZona() || isPb() ? 'anel' : pickPat(G.map); G.seed = 1 + Math.floor(Math.random() * 1e9); buildStages(); G.decals = []; G.picks = []; G.oranT = 12; G.drop = null; G.dropN = 0; G.tent = null; G.tentCd = 12; G.sdT = 3; G.dmgMul = G.map === 'gb' ? 3 : 1; if (G.map === 'gb') G.shrinkIn = 30; makeObstacles();
   G.shots = []; G.zones = []; G.marks = []; G.waves = []; G.decoys = []; G.portals = []; G.chains = []; G.falling = []; G.fx = []; G.txt = [];
   const live = G.units.filter(u => !u.out), n = live.length, off = Math.random() * Math.PI * 2;
-  for (const u of live){ u.rounds = (u.rounds || 0) + 1; u._w0 = u.wins; } G.inRound = live.slice(); G.playT = 0;
+  for (const u of live){ u.rounds = (u.rounds || 0) + 1; u._w0 = u.wins; } G.inRound = live.slice(); G.playT = 0; G.dgWin = null;
   G.spawnOff = off; makeCaps(); G.ball = null;
   if (isPb()){ G.obs = []; G.ice = []; G.goals = [0, 0]; G.pbT = PBTIME; G.ball = { x:SIZE / 2, y:SIZE / 2, vx:0, vy:0, r:.42, rot:0 }; }
   live.forEach((u, k) => {
     const mates = live.filter(e => e.team === u.team), [px, py] = teamOn() ? spawnAt(u, mates.indexOf(u), mates.length) : spawnAt(u, k, n);
     if (u.powHp){ u.maxhp -= u.powHp; u.powHp = 0; } u.pow = 0;
-    Object.assign(u, { x:px, y:py, resp:0, vx:0, vy:0, hp:u.maxhp, alive:true, b:{}, air:null, dash:null, wind:null, orbs:null, roll:null, fuse:null, sash:false, mt:null, last:null, roundKills:0, rdmg:0, acc:0, ready:false, gshade:false, gshT:5, pcd:0 });
+    Object.assign(u, { x:px, y:py, resp:0, vx:0, vy:0, hp:u.maxhp, alive:true, b:{}, air:null, dash:null, wind:null, orbs:null, roll:null, fuse:null, sash:false, mt:null, last:null, roundKills:0, rdmg:0, acc:0, ready:false, gshade:false, gshT:5, pcd:0, dgT:0 });
     u.face = Math.atan2(SIZE / 2 - u.y, SIZE / 2 - u.x);
     for (const s of u.sk) s.cd = 0;
     if (u.ai){ u.ai.home = [px, py]; u.ai.open = rnd(1.5, 3.5); u.ai.tgt = null; }   // começo da rodada: cada bot fica um pouco no seu canto
@@ -1708,6 +1714,8 @@ function startRound(){
 function endRound(){
   G.phase = 'roundEnd'; G.timer = 2.8;
   const alive = G.units.filter(u => u.alive);
+  if (dgSolo() && G.dgWin){ const w = G.dgWin; for (const u of G.units) if (!u.out){ u.gold += 8; if (u !== w) u.gold += 3; } w.wins++; w.gold += 5;   // Desvie: venceu quem ficou mais tempo de pé
+    banner(`${w.name} venceu a rodada ${G.round}`, `ficou ${fmtS(w.dgT)} de pé · +5 de ouro`, 2.4); if (!w.human) emote(w, '😎'); return; }
   if (!isZona() && !isPb()) for (const u of alive) G.fx.push({ ring:1, x:u.x, y:u.y, r:1.5, t:0, life:2.4, col:u.col, st:'win' });
   for (const u of G.units) if (!u.out){ u.gold += 8; if (!u.alive) u.gold += 3; } else if (G.map === 'dg') u.gold += 4;   // no Desvie quem foi eliminado continua atirando
   const top = G.units.filter(u => !u.out && u.rdmg > 0).sort((a, b) => b.rdmg - a.rdmg)[0];
@@ -1735,7 +1743,7 @@ function closeShop(){ $('#shopOv').hidden = true; startRound(); }
 const accTxt = u => u.fired ? `${u.hits || 0}/${u.fired} · ${Math.round((u.hits || 0) / u.fired * 100)}%` : '—';
 // painel de quem morreu: tabela ao vivo
 function specPanel(){
-  const el = $('#spec'), show = G.me && !G.me.alive && !respawns() && (G.phase === 'play' || G.phase === 'roundEnd');
+  const el = $('#spec'), show = G.map !== 'dg' && G.me && !G.me.alive && !respawns() && (G.phase === 'play' || G.phase === 'roundEnd');   // no Desvie o placar de tempo fica na lista da esquerda
   if (!show){ if (!el.hidden) el.hidden = true; return; }
   el.hidden = false; const now = performance.now(); if (now - (specPanel.t || 0) < 500) return; specPanel.t = now;   // relógio real: o G.t zera a cada partida
   const rows = G.units.slice().sort((a, b) => b.dmg - a.dmg);
@@ -1753,7 +1761,11 @@ function gameOver(){
   else { w = G.units.find(u => !u.out); if (w) w.place = 1; }
   const rows = G.units.slice().sort((a, b) => a.place - b.place || b.dmg - a.dmg);
   $('#endT').textContent = !w ? 'Fim de jogo' : teamOn() ? (G.me && G.me.team === w.team ? `Seu time (${TEAMNAME[rt(w.team)]}) venceu!` : `Time ${TEAMNAME[rt(w.team)]} venceu`) : w === G.me ? 'Você venceu!' : `${w.name} venceu`;
-  $('#endTb').innerHTML = '<tr><th>#</th><th>Jogador</th><th>Pokémon</th><th>Vitórias</th><th>Derrubou</th><th>Dano</th><th>Dano/rodada</th><th>Acerto</th></tr>' +
+  if (G.map === 'dg'){ const pb = store.get('nt-dgbest');
+    $('#endTb').innerHTML = '<tr><th>#</th><th>Jogador</th><th>Rodadas vencidas</th><th>🏆 Recorde</th><th>Tempo total de pé</th><th>Derrubou (atirando)</th></tr>' +
+      rows.map(u => `<tr><td>${u.place}º</td><td style="color:${u.col};font-weight:800">${u.name}</td><td>${u.wins}</td><td>${u.dgBest ? fmtS(u.dgBest) : '—'}</td><td>${fmtS(u.dgSum)}</td><td>${u.kills}</td></tr>`).join('') +
+      (pb ? `<tr><td colspan="6" style="text-align:left;color:#ffd76a">${G.dgNewPb ? '✨ Novo recorde seu de todos os tempos: ' : 'Seu recorde de todos os tempos (neste aparelho): '}${fmtS(pb)}</td></tr>` : ''); G.dgNewPb = false; }
+  else $('#endTb').innerHTML = '<tr><th>#</th><th>Jogador</th><th>Pokémon</th><th>Vitórias</th><th>Derrubou</th><th>Dano</th><th>Dano/rodada</th><th>Acerto</th></tr>' +
     rows.map(u => `<tr><td>${u.place}º</td><td style="color:${u.col};font-weight:800">${u.name}</td><td>${POKE[u.sp].n}</td><td>${u.wins}</td><td>${u.kills}</td><td>${Math.round(u.dmg)}</td><td>${(u.dmg / Math.max(1, u.rounds || 1)).toFixed(1).replace('.', ',')}</td><td>${accTxt(u)}</td></tr>`).join('');
   renderPodium(w, rows);
   if (!isClient()) rankReport();
@@ -2209,7 +2221,7 @@ function updateWorld(dt){
   G.zones = G.zones.filter(z => z.t > 0);
   portalStep(dt); chainStep(dt);
 
-  if (!respawns() && (teamOn() ? new Set(G.units.filter(u => u.alive).map(u => u.team)).size <= 1 : G.units.filter(u => u.alive).length <= 1)) endRound();
+  if (!respawns() && (teamOn() ? new Set(G.units.filter(u => u.alive).map(u => u.team)).size <= 1 : G.units.filter(u => u.alive).length <= (dgSolo() ? 0 : 1))) endRound();
 }
 function shadowSplit(s){
   const u = s.o, f = !!u.gshade, d = f ? SK.sombra2f : SK.sombra2, sp = Math.hypot(s.vx, s.vy) || 1, ux = s.vx / sp, uy = s.vy / sp;
@@ -3451,6 +3463,11 @@ function hudBar(){
   }
 }
 function hudList(force){
+  if (G.map === 'dg' && G.phase !== 'menu'){   // Desvie: placar de tempo no lugar da barra de vida
+    const best = Math.max(0, ...G.units.map(u => u.dgBest || 0)), now = u => u.alive && (G.phase === 'play' || G.phase === 'roundEnd') ? (G.playT || 0) : (u.dgT || 0);
+    const html = '<div class="dgh">⏱ desta rodada · 🏆 recorde</div>' + G.units.map(u => `<div class="pc ${u.out ? 'out' : !u.alive ? 'dead' : ''}" style="--c:${u.col}"><img src="${IMG[u.sp] ? IMG[u.sp].por : ''}" alt=""><span class="nm"><span>${best > 0 && u.dgBest === best ? '👑 ' : ''}${u.name}</span><span>${u.out ? '💀' : '❤'.repeat(Math.min(5, u.lives))}</span></span>
+      <span class="dgt"><span>${u.out ? 'atirando' : '⏱ ' + fmtS(now(u))}</span><b>🏆 ${u.dgBest ? fmtS(u.dgBest) : '—'}</b></span>${u.emo ? `<span class="em">${u.emo.e}</span>` : ''}</div>`).join('');
+    if (force || html !== hudList.last){ $('#plist').innerHTML = html; hudList.last = html; } return; }
   const html = G.units.map(u => `<div class="pc ${u.out ? 'out' : !u.alive ? 'dead' : ''}" style="--c:${u.col}"><img src="${IMG[u.sp] ? IMG[u.sp].por : ''}" alt=""><span class="nm"><span>${u.name}</span><span>${u.out ? '💀' : '❤'.repeat(Math.min(5, u.lives))}</span></span><span class="hp"><i style="width:${Math.max(0, u.hp / u.maxhp * 100)}%;background:${u.col}"></i></span>${u.emo ? `<span class="em">${u.emo.e}</span>` : ''}</div>`).join('');
   if (force || html !== hudList.last){ $('#plist').innerHTML = html; hudList.last = html; }
 }
@@ -3578,7 +3595,7 @@ const POKE_ORDER = [6, 9, 65, 76, 94, 123];
 const MODES = [['nv','🌫️ Névoa','Empurre todo mundo para a névoa tóxica', ['sq','rd','vt','fl','ar','pn','sn']],
   ['nav','⚓ Batalha de navios','Melhor com 6 a 8 jogadores (ou em times)', ['pt','ab']],
   ['gb','🌿 Grande Batalha','Mapa enorme, mato, caixas e golpes mais fortes', ['gb']],
-  ['dv','🎯 Desvie','Minigame: todo mundo de Diglett. Um tiro e você cai, e aí vira atirador.', ['dg']]];
+  ['dv','🎯 Desvie','Minigame: todo mundo de Diglett. Um tiro e você cai e vira atirador. A rodada só acaba quando o último cair: vale quem fica mais tempo de pé.', ['dg']]];
 // quantos bots a partida vai ter (para mostrar uma linha por bot)
 function botSlots(){ const hum = NET.on ? 1 + NET.peers.length : 1; return Math.max(0, CFG.fmt ? Math.min(8, CFG.fmt * 2) - hum : Math.min(NET.on ? CFG.bots : Math.max(1, CFG.bots), 8 - hum)); }
 const modeOf = m => (MODES.find(M => M[3].includes(m)) || MODES[0])[0];
@@ -3993,11 +4010,11 @@ function netBroadcast(){
   const fxs = [];
   for (const f of G.fx) if ((f.ring || f.beam) && !f.sent){ f.sent = 1; fxs.push(f.ring ? ['r', r2(f.x), r2(f.y), r2(f.r), f.life, f.col, f.st || 0, f.ep || 0] : ['b', r2(f.x), r2(f.y), r2(f.dx), r2(f.dy), f.len, f.w, f.life, f.col]); }
   const S = {
-    t:'s', ph:G.phase, tm:r2(G.timer), rd:G.round, si:r2(G.shrinkIn), st:G.step, pa:[G.pat, G.seed], SZ:SIZE,
+    t:'s', ph:G.phase, tm:r2(G.timer), pt:r2(G.playT || 0), rd:G.round, si:r2(G.shrinkIn), st:G.step, pa:[G.pat, G.seed], SZ:SIZE,
     u:G.units.map(u => { const b = u.b, fl = (b.inv > 0 ? 1 : 0) | (b.shell > 0 ? 2 : 0) | (b.refl > 0 ? 4 : 0) | (b.sd > 0 ? 8 : 0) | (b.slow > 0 ? 16 : 0) | (b.burn > 0 ? 32 : 0) | (Math.hypot(u.rvx, u.rvy) > .3 ? 64 : 0) | (b.conf > 0 ? 128 : 0) | (b.sleep > 0 ? 256 : 0) | (b.fear > 0 ? 512 : 0) | (u.gshade ? 1024 : 0) | (u.roll ? 2048 : 0) | (b.curl > 0 ? 4096 : 0) | (b.ghost > 0 ? 8192 : 0) | (b.dig > 0 ? 16384 : 0);
       return [r2(u.x), r2(u.y), r2(u.face), Math.round(u.hp * 10) / 10, u.maxhp, u.alive ? 1 : 0, u.out ? 1 : 0, u.lives, ANIMS.indexOf(u.anim.n), r2(u.anim.t), fl,
         u.air ? r2(Math.min(1, u.air.t / u.air.dur)) : -1, u.emo ? u.emo.e : '', u.wins, u.kills, Math.round(u.dmg), u.place,
-        u.wind ? (u.wind.nova ? [0, 0, 0, 0, u.wind.d.rad, r2(u.wind.t), u.wind.d.windup] : [r2(u.wind.dx), r2(u.wind.dy), u.wind.d.len, u.wind.d.w]) : 0, u.human ? 1 : 0, u.fired || 0, u.hits || 0, u.rounds || 0, Math.round(u.rdmg || 0), u.air && u.air.sink ? 1 : 0, r2(u.gshT || 0), u.whip ? [r2(u.whip.t), G.units.indexOf(u.whip.o)] : 0, u.b.chain > 0 ? [r2(u.b.ax), r2(u.b.ay)] : 0, u.fuse ? [r2(u.fuse.t), u.fuse.d.rad] : 0, u.pow || 0, u.dgf || 0]; }),
+        u.wind ? (u.wind.nova ? [0, 0, 0, 0, u.wind.d.rad, r2(u.wind.t), u.wind.d.windup] : [r2(u.wind.dx), r2(u.wind.dy), u.wind.d.len, u.wind.d.w]) : 0, u.human ? 1 : 0, u.fired || 0, u.hits || 0, u.rounds || 0, Math.round(u.rdmg || 0), u.air && u.air.sink ? 1 : 0, r2(u.gshT || 0), u.whip ? [r2(u.whip.t), G.units.indexOf(u.whip.o)] : 0, u.b.chain > 0 ? [r2(u.b.ax), r2(u.b.ay)] : 0, u.fuse ? [r2(u.fuse.t), u.fuse.d.rad] : 0, u.pow || 0, u.dgf || 0, G.map === 'dg' ? [r2(u.dgT || 0), r2(u.dgBest || 0), r2(u.dgSum || 0)] : 0]; }),
     s:G.shots.filter(x => !x.dead).map(x => [skId(x.d), r2(x.x), r2(x.y), r2(x.vx), r2(x.vy), x.lob ? [r2(x.tx), r2(x.ty), r2(x.left), r2(x.tot)] : 0, x.d.fade ? r2(x.left) : null, G.units.indexOf(x.o)]),
     z:G.zones.map(z => [skId(z.d), r2(z.x), r2(z.y), z.rad, G.units.indexOf(z.o)]),
     m:G.marks.map(m => [skId(m.d), r2(m.x), r2(m.y), r2(m.t), m.d.core || .35, G.units.indexOf(m.o)]),
@@ -4144,7 +4161,7 @@ function applySnap(S){
   // plataforma encolheu: anima as casas caindo
   if (S.rd !== G.round || S.mp !== G.map || !G.pa || G.pa[0] !== S.pa[0] || G.pa[1] !== S.pa[1] || G.pa[2] !== SIZE){ G.map = S.mp; G.pat = S.pa[0]; G.seed = S.pa[1]; G.pa = [S.pa[0], S.pa[1], SIZE]; G.step = S.st; buildStages(); G.decals = []; }
   else if (S.st !== G.step){ const b = platCells(); G.step = S.st; addFalling(b, platCells()); }
-  Object.assign(G, { phase:S.ph, timer:S.tm, round:S.rd, shrinkIn:S.si, step:S.st, map:S.mp, R:S.R });
+  G.playT = S.pt || 0; Object.assign(G, { phase:S.ph, timer:S.tm, round:S.rd, shrinkIn:S.si, step:S.st, map:S.mp, R:S.R });
   G.mud = (S.md || []).map(a => ({ x:a[0], y:a[1], r:a[2] })); G.picks = (S.pk || []).map(a => ({ x:a[0], y:a[1], k:a[2] || 0 })); G.tent = S.tn ? { x0:S.tn[0], y0:S.tn[1], dx:S.tn[2], dy:S.tn[3], t:S.tn[4], ph:S.tn[5], len:S.tn[6] } : null; G.drop = S.dp ? { x:S.dp[0], y:S.dp[1], t:S.dp[2], dur:S.dp[3] } : null; G.cballs = (S.cb || []).map(a => ({ sx:a[0], sy:a[1], tx:a[2], ty:a[3], t:a[4], dur:a[5] })); G.cshots = (S.cs || []).map(a => ({ x:a[0], y:a[1], vx:a[2] })); G.dshots = (S.ds || []).map(a => ({ x:a[0], y:a[1], vx:a[2], vy:a[3], r:a[4], sp:a[5] })); G.gust = S.gu ? { dx:S.gu[0], dy:S.gu[1], warn:S.gu[2], t:S.gu[3] } : null;
   const obPar = a => ({ k:a[0], x:a[1], y:a[2], r:OBR[a[0]], face:a[3], charge:a[4], aim:a[5], hitT:a[6] ? .3 : 0, anim:a[7] ? .3 : 0, chg:a[8], boom:a[9], down:a[10], frenzy:a[11], r:a[12] || OBR[a[0]], dr:a[13] || 0, main:a[0] === 'mast' && !a[13] ? 1 : 0 });
   if (S.os) G.obsStatic = S.os.map(obPar);
@@ -4160,7 +4177,7 @@ function applySnap(S){
     const fl = a[10]; u.b = { inv:fl & 1 ? 1 : 0, shell:fl & 2 ? 1 : 0, refl:fl & 4 ? 1 : 0, sd:fl & 8 ? 1 : 0, slow:fl & 16 ? 1 : 0, burn:fl & 32 ? 1 : 0, conf:fl & 128 ? 1 : 0, sleep:fl & 256 ? 1 : 0, fear:fl & 512 ? 1 : 0, curl:fl & 4096 ? 1 : 0, ghost:fl & 8192 ? 1 : 0, dig:fl & 16384 ? 1 : 0 }; u.gshade = !!(fl & 1024); u.roll = fl & 2048 ? {} : null;
     u.rvx = fl & 64 ? 1 : 0; u.rvy = 0;
     u.air = a[11] >= 0 ? { t:a[11], dur:1, sink:a[23] ? 1 : 0 } : null;
-    u.gshT = a[24] || 0; u.whip = a[25] ? { t:a[25][0], o:G.units[a[25][1]] } : null; if (a[26]){ u.b.chain = 1; u.b.ax = a[26][0]; u.b.ay = a[26][1]; } u.fuse = a[27] ? { t:a[27][0], d:{ rad:a[27][1] } } : null; u.pow = a[28] || 0; u.dgf = a[29] || 0;
+    u.gshT = a[24] || 0; u.whip = a[25] ? { t:a[25][0], o:G.units[a[25][1]] } : null; if (a[26]){ u.b.chain = 1; u.b.ax = a[26][0]; u.b.ay = a[26][1]; } u.fuse = a[27] ? { t:a[27][0], d:{ rad:a[27][1] } } : null; u.pow = a[28] || 0; u.dgf = a[29] || 0; if (a[30]){ u.dgT = a[30][0]; u.dgBest = a[30][1]; u.dgSum = a[30][2]; }
     if (a[12]){ if (!u.emo || u.emo.e !== a[12]) u.emo = { e:a[12], t:2.6 }; } else u.emo = null;
     u.wins = a[13]; u.kills = a[14]; u.dmg = a[15]; u.place = a[16];
     u.wind = !a[17] ? null : a[17][4] ? { nova:1, t:a[17][5], d:{ rad:a[17][4], windup:a[17][6] } } : { dx:a[17][0], dy:a[17][1], d:{ len:a[17][2], w:a[17][3] } }; u.human = !!a[18]; u.fired = a[19]; u.hits = a[20]; u.rounds = a[21]; u.rdmg = a[22]; });
