@@ -153,6 +153,7 @@ th{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase
 .bcfg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}.bcfg:first-child{border-top:0}.bcfg>b{width:44px}.bpk,.bdf{display:flex;gap:4px;flex-wrap:wrap}
 .pkmini.sm{width:34px;height:34px;padding:1px;border-radius:9px;font-size:16px;display:flex;align-items:center;justify-content:center}.chip.sm{font-size:12px;padding:5px 10px}
 #nbotcfg{flex:1;min-width:0}
+#skinOv{z-index:25}
 .rhead .rref{font-size:12px;padding:4px 10px;margin-left:auto}
 .pkq{gap:6px;flex-wrap:wrap}.pkmini{width:46px;height:46px;padding:2px;border-radius:12px;background:#1a1323;border:2px solid var(--line);cursor:pointer}
 .pkmini img{width:100%;height:100%;image-rendering:pixelated;border-radius:9px;display:block}.pkmini[aria-pressed="true"]{border-color:#9be36a;box-shadow:0 0 0 2px rgba(155,227,106,.35)}
@@ -338,7 +339,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v101 · 05/12 · TESTE</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
+      <div class="mhead"><h1>Poke Impact <small>v102 · 05/12 · TESTE</small></h1><button class="ghost" id="cfgBtn2">⚙ Teclas</button></div>
       <p class="sub">Empurre todo mundo para a névoa tóxica e seja o último em pé na arena.</p>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
@@ -371,7 +372,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
     <!-- 4. configurar a partida (sozinho ou sala) -->
     <section class="scr" id="scCfg" hidden>
       <button class="back" id="cfgBack" data-go="back">‹ Voltar</button>
-      <h2 id="cfgT">Partida contra bots</h2>
+      <div class="row" style="justify-content:space-between;gap:8px"><h2 id="cfgT">Partida contra bots</h2><button class="ghost" data-shop="1" id="cfgShop">🛍 Loja de visuais</button></div>
       <div id="lobby" hidden></div>
       <div class="row pkq" id="soloPk"></div>
       <div class="mini" hidden><img id="miniImg" alt=""><span><small>Seu Pokémon</small><b id="miniName"></b></span><button class="ghost" data-go="poke">Trocar</button></div>
@@ -453,12 +454,12 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
     <div style="overflow-x:auto"><table id="endTb"></table></div>
     <div id="endWait" hidden></div>
     <div id="endCoins" hidden></div>
-    <div class="row" style="justify-content:flex-end"><button class="ghost" id="toMenu">Trocar Pokémon</button><button class="go" id="again">Jogar de novo</button></div>
+    <div class="row" style="justify-content:flex-end"><button class="ghost" id="endShop">🛍 Loja</button><button class="ghost" id="toMenu">Trocar Pokémon</button><button class="go" id="again">Jogar de novo</button></div>
   </div>
 </div>
 
 <div id="bgm" hidden><button id="bgmB" title="Música: liga e desliga">🔊</button><input id="bgmV" type="range" min="0" max="100" aria-label="Volume da música"></div>
-<script src="sprites.js?v=101"></script>
+<script src="sprites.js?v=102"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -3649,6 +3650,7 @@ function renderMenu(){
     <div class="mvs">${me.kit.map((id, i) => { const d = SK[id]; return `<div class="mv"><span>${d.ic}</span><b>${d.n}<span class="kb">${keyName(kk[i])}</span>${i === 0 ? ' <small style="color:var(--gas)">· já começa com</small>' : d.ult ? ' <small style="color:var(--gold)">· especial</small>' : ''}</b><small>${d.desc}</small></div>`; }).join('')}</div>`;
   // partida
   const cl = isClient();
+  $('#cfgShop').hidden = !AUTH.ok; $('#endShop').hidden = !AUTH.ok;   // loja de visuais também dentro da sala e no fim da partida
   $('#cfgT').textContent = NET.on ? (NET.host ? 'Sua sala' : NET.hostNick ? 'Sala de ' + NET.hostNick : 'Sala ' + NET.code) : 'Partida contra bots';
   $('#cfgBack').textContent = NET.on ? '‹ Sair da sala' : '‹ Voltar';
   $('#cfgRows').hidden = cl;
@@ -3677,6 +3679,7 @@ $('#menu').addEventListener('click', e => {
   if (b.dataset.go) return menuScreen(b.dataset.go);
   if (b.dataset.room) return roomPick(b.dataset.room, b.dataset.lock === '1');
   if (b.dataset.rref) return roomsRefresh();
+  if (b.dataset.shop) return openSkins();
   if (b.dataset.reload) return location.reload();
   if (b.dataset.pv){ NET.pwOn = b.dataset.pv === '1'; if (!NET.pwOn) NET.pw = ''; netLobby(); if (NET.pwOn) setTimeout(() => { const i = $('#lobbyPw'); if (i) i.focus(); }, 0); return; }
   if (b.dataset.sp){ CFG.sp = +b.dataset.sp; if (isClient()){ netSend({ t:'sp', sp:CFG.sp }); document.querySelectorAll('#lobby .pkmini').forEach(x => x.setAttribute('aria-pressed', x === b)); } else if (NET.on) netLobby(); }
@@ -3704,6 +3707,7 @@ $('#nick').addEventListener('blur', () => { if (NICKED) nickSave(true); });
 $('#roomPw').addEventListener('keydown', e => { if (e.key === 'Enter') netJoin(); });
 $('#menu').addEventListener('input', e => { if (e.target.id === 'lobbyPw'){ NET.pw = e.target.value.trim().slice(0, 12); roomsTrackSoon(); } });
 $('#play').onclick = () => { if (!isClient()) newMatch(); };
+$('#endShop').onclick = () => openSkins();
 $('#again').onclick = () => { if (isClient()){ banner('Esperando o anfitrião', 'Ele começa a próxima partida', 3); return; } newMatch(); };
 // volta para a tela inicial (no online, para a sala): dá para trocar de Pokémon, mapa, vidas
 function goMenu(){
