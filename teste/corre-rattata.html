@@ -11,8 +11,8 @@
 html,body{ margin:0; height:100%; background:var(--bg); color:var(--tx); font-family:Nunito,system-ui,'Segoe UI',sans-serif; overflow:hidden; user-select:none }
 canvas{ display:block }
 .hide{ display:none !important }
-#prog{ position:fixed; left:50%; top:10px; transform:translateX(-50%); width:min(760px,70vw); height:30px; display:flex; gap:3px; z-index:5 }
-#prog .sg{ position:relative; flex:var(--f); background:rgba(35,26,46,.85); border:1px solid var(--bd); border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:15px; overflow:hidden }
+#prog{ gap:2px; position:fixed; left:50%; top:10px; transform:translateX(-50%); width:min(940px,62vw); height:30px; display:flex; gap:3px; z-index:5 }
+#prog .sg{ position:relative; flex:var(--f); background:rgba(35,26,46,.85); border:1px solid var(--bd); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:13px; overflow:hidden }
 #prog .sg.pad{ flex:var(--f); background:rgba(94,143,69,.35) }
 #prog .sg.cur{ border-color:var(--ok) }
 #prog .dot{ position:absolute; top:50%; width:11px; height:11px; margin:-5px 0 0 -5px; border-radius:50%; border:2px solid #150f1c; z-index:2 }
@@ -161,9 +161,18 @@ const TR = [
   { k:'cemit',   n:'Cemitério dos Gastlys', ic:'👻', sp:92,  dir:'D', L:20, tip:'Está escuro. Gastly persegue quem chega perto.' },
   { k:'gelo',    n:'Lago congelado',        ic:'❄️', sp:0,   dir:'R', L:22, tip:'No gelo você escorrega. Não caia nos buracos.' },
   { k:'rio',     n:'Rio da Lapras',         ic:'🌊', sp:131, dir:'R', L:20, tip:'Suba nas costas da Lapras. A água derruba.' },
+  { k:'cerca',   n:'Cerca dos Magnemites',  ic:'⚡', sp:81,  dir:'D', L:18, tip:'Os raios ligam e desligam. Passe quando apagar.' },
+  { k:'zubat',   n:'Caverna dos Zubats',    ic:'🦇', sp:41,  dir:'L', L:22, tip:'Os Zubats voam fazendo um oito. Espere ele ir para o outro lado.' },
+  { k:'koffing', n:'Pântano dos Koffings',  ic:'☁️', sp:109, dir:'L', L:22, tip:'Koffing incha antes de soltar o gás. Saia de perto.' },
+  { k:'rhyhorn', n:'Trilha dos Rhyhorns',   ic:'🦏', sp:111, dir:'D', L:20, tip:'A faixa fica vermelha antes do Rhyhorn passar correndo.' },
+  { k:'gelo', mix:['ladeira'], gI:.85, n:'Descida gelada', ic:'🧊', sp:74, dir:'R', L:22, tip:'Gelo e Geodudes juntos. Escorregue com cuidado.' },
+  { k:'pasto', mix:['toca'], n:'Pasto esburacado', ic:'🏁', sp:51, dir:'R', L:24, tip:'Tauros e Digletts juntos. É a reta final!' },
 ];
 const DV = { R:[1, 0], L:[-1, 0], D:[0, 1], U:[0, -1] };
 let SEGS = [], PADS = [], SOLIDS = [], TREES = [], TOTAL = 0;
+const keysOf = s => s.mix ? [s.k, ...s.mix] : [s.k];
+const KILLMSG = { pasto:'foi atropelado por um Tauros', ladeira:'foi atropelado por um Geodude', toca:'foi pego por um Diglett', gruta:'levou uma rabada do Onix', rio:'caiu no rio', gelo:'caiu num buraco no gelo',
+  cerca:'levou um choque dos Magnemites', zubat:'foi pego por um Zubat', koffing:'respirou o gás do Koffing', rhyhorn:'foi atropelado por um Rhyhorn' };
 const toW = (s, a, b) => [s.sx + s.dx * a + s.px * b, s.sy + s.dy * a + s.py * b];
 const toL = (s, x, y) => [(x - s.sx) * s.dx + (y - s.sy) * s.dy, (x - s.sx) * s.px + (y - s.sy) * s.py];
 function build(){
@@ -173,7 +182,7 @@ function build(){
     const s = Object.assign({}, d, { i, dx, dy, px:-dy, py:dx, sx:c[0] + dx * W / 2, sy:c[1] + dy * W / 2, cum });
     SEGS.push(s); cum += d.L + W; c = [s.sx + dx * (d.L + W / 2), s.sy + dy * (d.L + W / 2)]; PADS.push({ x:c[0], y:c[1] }); });
   TOTAL = cum;
-  for (const s of SEGS) HZ[s.k].init(s);
+  for (const s of SEGS) for (const k of keysOf(s)) HZ[k].init(s);
   // árvores escuras em volta do caminho (só enfeite)
   TREES = []; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const p of PADS){ x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
@@ -202,8 +211,8 @@ function prog(x, y){   // quanto da pista já foi percorrido
   const s = SEGS[Math.min(k, SEGS.length - 1)]; return s.cum + toL(s, x, y)[0];
 }
 function near(x, y, fn){ for (const s of SEGS){ const [a, b] = toL(s, x, y); if (a > -2 && a < s.L + 2 && Math.abs(b) < W / 2 + 2){ const r = fn(s, a, b); if (r) return r; } } return null; }
-const hzKill = (x, y, t) => near(x, y, (s, a, b) => HZ[s.k].kill(s, a, b, t, 0));
-const danger = (x, y, t) => near(x, y, (s, a, b) => HZ[s.k].danger(s, a, b, t, t - G.t));
+const hzKill = (x, y, t) => near(x, y, (s, a, b) => keysOf(s).find(k => HZ[k].kill(s, a, b, t, 0)));
+const danger = (x, y, t) => near(x, y, (s, a, b) => keysOf(s).some(k => HZ[k].danger(s, a, b, t, t - G.t)));
 const onIce = (x, y) => !!near(x, y, (s, a, b) => s.k === 'gelo' && a > .6 && a < s.L - .6 && Math.abs(b) <= W / 2);
 function rideAt(x, y, t){ return near(x, y, (s, a, b) => { if (s.k !== 'rio' || !HZ.rio.water(s, a, b)) return null; const p = HZ.rio.ride(s, a, b, t); return p ? { vx:s.dx * p.v, vy:s.dy * p.v } : null; }); }
 
@@ -226,7 +235,7 @@ HZ.pasto = {
 };
 // 2) Geodudes rolando ladeira abaixo (vêm contra quem sobe)
 HZ.ladeira = {
-  init(s){ s.I = .5; },
+  init(s){ s.I = s.gI || .5; },
   rk(s, k){ return { b:(hash(k * 7.13 + s.i) - .5) * (W - 1.1), v:3 + hash(k * 3.7 + 1) * 2.3, t0:k * s.I }; },
   each(s, t, fn){ const k1 = Math.floor(t / s.I), k0 = Math.floor((t - (s.L + 1) / 3) / s.I) - 1;
     for (let k = k0; k <= k1; k++){ const g = this.rk(s, k), a = s.L - (t - g.t0) * g.v; if (a > -1.2 && a <= s.L) if (fn(a, g.b, g, k)) return true; } return false; },
@@ -247,8 +256,8 @@ HZ.toca = {
   st(s, h, t){ const u = ((t + h.ph) % s.P + s.P) % s.P; return u < .7 ? 1 : u < 1.45 ? 2 : 0; },
   kill(s, a, b, t, m){ for (const h of s.holes){ if (Math.abs(a - h.a) > 1.6) continue; if (this.st(s, h, t) === 2 && Math.hypot(a - h.a, b - h.b) < (h.big ? .8 : .52) + R * .6 + m) return true; } return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .1) || this.kill(s, a, b, t + .15, .1); },
-  ground(s, t){ cx.fillStyle = '#6a4e33'; cx.fillRect(0, -W / 2, s.L, W);
-    for (const h of s.holes){ const st = this.st(s, h, t), r = h.big ? .62 : .44, sh = st === 1 ? Math.sin(t * 60) * .05 : 0;
+  ground(s, t){ cx.fillStyle = '#6a4e33'; cx.fillRect(0, -W / 2, s.L, W); this.marks(s, t); },
+  marks(s, t){ for (const h of s.holes){ const st = this.st(s, h, t), r = h.big ? .62 : .44, sh = st === 1 ? Math.sin(t * 60) * .05 : 0;
       cx.fillStyle = '#4a3420'; cx.beginPath(); cx.ellipse(h.a + sh, h.b, r + .14, r + .1, 0, 0, 7); cx.fill();
       cx.fillStyle = '#20150c'; cx.beginPath(); cx.ellipse(h.a + sh, h.b, r, r * .8, 0, 0, 7); cx.fill();
       if (st === 1){ cx.fillStyle = 'rgba(150,110,70,.8)'; for (let i = 0; i < 5; i++){ const an = i * 1.3 + t * 9; cx.beginPath(); cx.arc(h.a + Math.cos(an) * (r + .15), h.b + Math.sin(an) * (r + .1), .07, 0, 7); cx.fill(); } } } },
@@ -339,8 +348,8 @@ HZ.cemit = {
 };
 // 7) Lago congelado: escorrega; buracos derrubam; pedras seguram
 HZ.gelo = {
-  init(s){ s.holes = [[5, -1.3, .62], [5.4, 1.7, .55], [8.6, .2, .7], [11.6, -2, .58], [12, 2.1, .55], [14.8, .5, .68], [17.8, -1.6, .66], [18.4, 1.9, .5]].map(([a, b, r]) => ({ a, b, r }));
-    s.rocks = [[3, 2.2], [7, -2.3], [10.3, 2.3], [13.4, -.4], [16.4, -2.4], [19.6, .9], [9, -1.6]].map(([a, b]) => ({ a, b }));
+  init(s){ const fl = s.i > 7 ? -1 : 1; s.holes = [[5, -1.3, .62], [5.4, 1.7, .55], [8.6, .2, .7], [11.6, -2, .58], [12, 2.1, .55], [14.8, .5, .68], [17.8, -1.6, .66], [18.4, 1.9, .5]].map(([a, b, r]) => ({ a, b:b * fl, r }));
+    s.rocks = [[3, 2.2], [7, -2.3], [10.3, 2.3], [13.4, -.4], [16.4, -2.4], [19.6, .9], [9, -1.6]].map(([a, b]) => ({ a, b:b * fl }));
     for (const r of s.rocks){ const [x, y] = toW(s, r.a, r.b); SOLIDS.push({ x, y, r:.45 }); } },
   unsafe(s, a, b){ for (const h of s.holes) if (Math.hypot(a - h.a, b - h.b) < h.r + .35) return true; return false; },
   kill(s, a, b, t, m){ for (const h of s.holes) if (Math.hypot(a - h.a, b - h.b) < h.r + m) return true; return false; },
@@ -377,6 +386,66 @@ HZ.rio = {
   terrain: true,
 };
 
+// 9) Cerca elétrica: dois Magnemites ligam um raio de parede a parede (pisca antes)
+HZ.cerca = {
+  init(s){ s.P = 2.8; s.gates = []; let i = 0; for (let a = 3; a < s.L - 1.5; a += 3, i++) s.gates.push({ a, ph:(i * .75 + hash(i * 3.3 + s.i) * .5) % s.P }); },
+  st(s, g, t){ const u = ((t + g.ph) % s.P + s.P) % s.P; return u < .6 ? 1 : u < 1.5 ? 2 : 0; },
+  kill(s, a, b, t, m){ for (const g of s.gates) if (Math.abs(a - g.a) < .2 + R + m && this.st(s, g, t) === 2) return true; return false; },
+  danger(s, a, b, t){ return this.kill(s, a, b, t, .12) || this.kill(s, a, b, t + .12, .1); },
+  ground(s, t){ cx.fillStyle = '#474c58'; cx.fillRect(0, -W / 2, s.L, W);
+    cx.strokeStyle = 'rgba(0,0,0,.2)'; cx.lineWidth = .04; for (let a = 1.5; a < s.L; a += 1.5){ cx.beginPath(); cx.moveTo(a, -W / 2); cx.lineTo(a, W / 2); cx.stroke(); }
+    for (const g of s.gates){ const st = this.st(s, g, t);
+      cx.fillStyle = 'rgba(0,0,0,.25)'; cx.fillRect(g.a - .2, -W / 2, .4, W);
+      if (st === 1 && Math.floor(t * 16) % 2){ cx.strokeStyle = 'rgba(255,240,140,.45)'; cx.lineWidth = .05; cx.setLineDash([.2, .2]); cx.beginPath(); cx.moveTo(g.a, -W / 2 + .5); cx.lineTo(g.a, W / 2 - .5); cx.stroke(); cx.setLineDash([]); }
+      if (st === 2){ const seed = Math.floor(t * 24);
+        for (const [w, c] of [[.55, 'rgba(255,230,90,.22)'], [.16, '#fff6a8']]){ cx.strokeStyle = c; cx.lineWidth = w; cx.beginPath();
+          for (let j = 0; j <= 10; j++){ const b = -W / 2 + .5 + j * (W - 1) / 10, a = g.a + (j % 10 ? (hash(seed * 7 + j + g.a) - .5) * .3 : 0); j ? cx.lineTo(a, b) : cx.moveTo(a, b); } cx.stroke(); } } } },
+  sprites(s, t, L){ for (const g of s.gates) for (const sd of [-1, 1]){ const [x, y] = toW(s, g.a, sd * (W / 2 - .4));
+    L.push({ y, f:() => { shadow(x, y, .3); spr(81, 'Idle', t + g.a, Math.PI / 2, x, y - .25 + Math.sin(t * 4 + g.a) * .06, 1.2); } }); } },
+};
+// 10) Caverna: Zubats voando em oito pelo corredor
+HZ.zubat = {
+  init(s){ s.bats = []; for (let i = 0; i < 7; i++) s.bats.push({ ca:2.6 + i * (s.L - 5.2) / 6, ra:.55 + hash(i * 2.1 + s.i) * .5, rb:W / 2 - .55, w:(1.05 + hash(i * 5.3) * .6) * (i % 2 ? -1 : 1), ph:hash(i * 9.7) * 6 }); },
+  pos(z, t){ const q = z.ph + z.w * t; return [z.ca + z.ra * Math.sin(2 * q), z.rb * Math.sin(q)]; },
+  kill(s, a, b, t, m){ for (const z of s.bats){ if (Math.abs(a - z.ca) > 2) continue; const [za, zb] = this.pos(z, t); if (Math.hypot(a - za, b - zb) < .36 + R + m) return true; } return false; },
+  danger(s, a, b, t){ return this.kill(s, a, b, t, .15) || this.kill(s, a, b, t + .1, .12); },
+  ground(s, t){ cx.fillStyle = '#2f3542'; cx.fillRect(0, -W / 2, s.L, W);
+    for (let i = 0; i < 45; i++){ cx.fillStyle = i % 3 ? 'rgba(0,0,0,.22)' : 'rgba(150,170,210,.07)'; cx.beginPath(); cx.arc(hash(i * 4.9 + s.i) * s.L, (hash(i * 3.1) - .5) * W, .06 + hash(i * 7) * .2, 0, 7); cx.fill(); } },
+  sprites(s, t, L){ for (const z of s.bats){ const [a, b] = this.pos(z, t), [a2, b2] = this.pos(z, t + .05), [x, y] = toW(s, a, b), [x2, y2] = toW(s, a2, b2);
+    L.push({ y:y + .6, f:() => { shadow(x, y + .3, .28); spr(41, 'Idle', t * 1.5 + z.ph, Math.atan2(y2 - y, x2 - x), x, y - .3, 1.15); } }); } },
+};
+// 11) Pântano: Koffings flutuam; incham e soltam uma nuvem de gás que fica um tempo
+HZ.koffing = {
+  init(s){ s.P = 3.4; s.kf = []; for (let i = 0; i < 5; i++) s.kf.push({ ca:3 + i * (s.L - 6) / 4, cb:(i % 2 ? 1 : -1) * 1.1, ph:hash(i * 4.4 + s.i) * s.P, wa:.5 + hash(i + 1) * .4, wb:.7 + hash(i * 3 + 2) * .5 }); },
+  pos(k, t){ return [k.ca + Math.sin(t * k.wa + k.ph) * 1.1, clamp(k.cb + Math.sin(t * k.wb + k.ph * 2) * 1.4, -W / 2 + .6, W / 2 - .6)]; },
+  cyc(s, k, t){ const u = ((t + k.ph) % s.P + s.P) % s.P; return { u, t0:t - u }; },   // u < .8 incha; .8 a 2.1 gás
+  kill(s, a, b, t, m){ for (const k of s.kf){ if (Math.abs(a - k.ca) > 3.5) continue; const [ka, kb] = this.pos(k, t); if (Math.hypot(a - ka, b - kb) < .42 + R + m) return true;
+    const c = this.cyc(s, k, t); if (c.u >= .8 && c.u < 2.1){ const [ga, gb] = this.pos(k, c.t0 + .8); if (Math.hypot(a - ga, b - gb) < 1.3 + R * .4 + m) return true; } } return false; },
+  danger(s, a, b, t){ return this.kill(s, a, b, t, .12) || this.kill(s, a, b, t + .15, .1); },
+  ground(s, t){ cx.fillStyle = '#3d4934'; cx.fillRect(0, -W / 2, s.L, W);
+    for (let i = 0; i < 14; i++){ cx.fillStyle = 'rgba(40,55,45,.6)'; cx.beginPath(); cx.ellipse(hash(i * 6.1 + s.i) * s.L, (hash(i * 2.7) - .5) * (W - 1), .5 + hash(i) * .5, .3 + hash(i * 3) * .25, 0, 0, 7); cx.fill(); }
+    for (const k of s.kf){ const c = this.cyc(s, k, t); if (c.u < .8){ const [ka, kb] = this.pos(k, t); cx.strokeStyle = 'rgba(190,140,255,' + (.15 + c.u * .35) + ')'; cx.lineWidth = .05; cx.setLineDash([.2, .15]); cx.beginPath(); cx.arc(ka, kb, 1.3, 0, 7); cx.stroke(); cx.setLineDash([]); } } },
+  sprites(s, t, L){ for (const k of s.kf){ const [a, b] = this.pos(k, t), [x, y] = toW(s, a, b), c = this.cyc(s, k, t), sw = c.u < .8 ? 1 + c.u * .3 : 1;
+    L.push({ y:y + .5, f:() => { shadow(x, y + .3, .35); spr(109, 'Idle', t + k.ph, Math.PI / 2, x, y - .35, 1.15 * sw); } });
+    if (c.u >= .8 && c.u < 2.1){ const [ga, gb] = this.pos(k, c.t0 + .8), [gx, gy] = toW(s, ga, gb), al = Math.min(1, (c.u - .8) * 5, (2.1 - c.u) * 3);
+      L.push({ y:gy + 1.4, f:() => { for (let j = 0; j < 7; j++){ const an = j * .9 + t * .6, r = j ? .7 : .9, d = j ? .7 : 0; cx.fillStyle = 'rgba(150,90,200,' + (.32 * al) + ')'; cx.beginPath(); cx.arc(sx(gx + Math.cos(an) * d), sy(gy + Math.sin(an) * d), r * T, 0, 7); cx.fill(); } } }); } } },
+};
+// 12) Trilha: Rhyhorns passam correndo numa das 3 faixas (a faixa fica vermelha antes)
+HZ.rhyhorn = {
+  init(s){ s.I = 1.15; s.lanes = [-2, 0, 2]; s.wn = .9; s.v = 8.5; },
+  ch(s, k){ return { b:s.lanes[Math.floor(hash(k * 3.7 + s.i) * 3)], t0:k * s.I }; },
+  each(s, t, fn){ const k1 = Math.floor(t / s.I), k0 = Math.floor((t - s.wn - (s.L + 3) / s.v) / s.I) - 1;
+    for (let k = k0; k <= k1; k++){ const g = this.ch(s, k), dt = t - g.t0; if (dt < 0) continue; const a = dt < s.wn ? null : s.L + 1.5 - (dt - s.wn) * s.v; if (a !== null && a < .2) continue; if (fn(g, a)) return true; } return false; },   // some antes da clareira
+  kill(s, a, b, t, m){ return this.each(s, t, (g, ga) => ga !== null && ga <= s.L + .6 && Math.abs(a - ga) < .8 + R + m && Math.abs(b - g.b) < .65 + R + m); },
+  danger(s, a, b, t){ return this.kill(s, a, b, t, .15) || this.kill(s, a, b, t + .15, .1); },
+  ground(s, t){ cx.fillStyle = '#86765a'; cx.fillRect(0, -W / 2, s.L, W);
+    for (const b of s.lanes){ cx.fillStyle = 'rgba(60,45,30,.22)'; cx.fillRect(0, b - .6, s.L, 1.2); }
+    this.each(s, t, (g, ga) => { if (ga === null){ cx.fillStyle = Math.floor(t * 10) % 2 ? 'rgba(255,70,50,.3)' : 'rgba(255,70,50,.16)'; cx.fillRect(0, g.b - .65, s.L, 1.3); }
+      else { cx.fillStyle = 'rgba(255,70,50,.1)'; cx.fillRect(0, g.b - .65, Math.max(0, Math.min(s.L, ga)), 1.3); } return false; }); },
+  sprites(s, t, L){ this.each(s, t, (g, ga) => { if (ga === null || ga > s.L + .4) return false; const [x, y] = toW(s, ga, g.b), face = Math.atan2(-s.dy, -s.dx);
+    L.push({ y, f:() => { shadow(x, y, .55); spr(111, 'Walk', t * 2.2, face, x, y, 1.45); } }); return false; }); },
+};
+
 /* ---------- partida ---------- */
 const COLS = ['#9be36a', '#ff6a3d', '#5ab0ff', '#ffd23d'], NAMES = ['Você', 'Ratão', 'Ratinha', 'Roedor'];
 const CFG = { start:0, bots:3 };
@@ -388,7 +457,7 @@ function newRun(){
   for (let i = 0; i <= CFG.bots; i++){ const u = { name:NAMES[i], col:COLS[i], bot:i > 0, skill:[1, .985, .975, .965][i], x:0, y:0, vx:0, vy:0, ix:0, iy:0, face:Math.PI / 2, alive:true, inv:1, cp:CFG.start, saves:0, falls:0, think:0, tgt:null, seg:-1, rnd:hash(i * 9.1) };
     G.units.push(u); }
   G.me = G.units[0]; spawnAt(CFG.start);
-  for (const s of SEGS) HZ[s.k].reset && HZ[s.k].reset(s);
+  for (const s of SEGS) keysOf(s).forEach(k => HZ[k].reset && HZ[k].reset(s));
   G.t = CFG.start ? 0 : 0;
   cam.x = G.me.x; cam.y = G.me.y;
   buildProg(); show('#prog,#info,#list,#hint');
@@ -468,7 +537,7 @@ function myInput(u){
 function update(dt){
   if (G.phase !== 'play') return;
   G.t += dt; G.clock += dt;
-  for (const s of SEGS) HZ[s.k].update && HZ[s.k].update(s, dt, G.t);
+  for (const s of SEGS) for (const k of keysOf(s)) HZ[k].update && HZ[k].update(s, dt, G.t);
   for (const u of G.units){
     if (!u.alive) continue;
     if (u.inv > 0) u.inv -= dt;
@@ -478,7 +547,7 @@ function update(dt){
     stepU(u, ix, iy, dt, G.t);
     if (ix || iy) u.face = Math.atan2(iy, ix);
     u.moving = !!(ix || iy) || Math.hypot(u.vx, u.vy) > .6;
-    if (u.inv <= 0 && hzKill(u.x, u.y, G.t)){ const s = segAt(u.x, u.y); die(u, s && s.k === 'rio' ? 'caiu no rio' : s && s.k === 'gelo' ? 'caiu num buraco no gelo' : s ? { pasto:'foi atropelado por um Tauros', ladeira:'foi atropelado por um Geodude', toca:'foi pego por um Diglett', gruta:'levou uma rabada do Onix' }[s.k] || 'caiu' : 'caiu'); continue; }
+    const hk = u.inv <= 0 && hzKill(u.x, u.y, G.t); if (hk){ die(u, KILLMSG[hk] || 'caiu'); continue; }
     const k = padAt(u.x, u.y); if (k > u.cp){ u.cp = k; if (k > G.cp){ G.cp = k; if (k < PADS.length - 1) feed('🚩 Bandeira ' + k + ': o time volta daqui se todo mundo cair.'); } }
     if (k === PADS.length - 1){ finish(u); return; }
   }
@@ -486,7 +555,7 @@ function update(dt){
   if (!G.units.some(u => u.alive)){
     if (!G.wipe){ G.wipe = 2; G.wipes++; feed('😵 Todo mundo caiu! Voltando para a bandeira ' + G.cp + '…'); }
   }
-  if (G.wipe){ G.wipe -= dt; if (G.wipe <= 0){ G.wipe = 0; spawnAt(G.cp); for (const s of SEGS) HZ[s.k].reset && HZ[s.k].reset(s); } }
+  if (G.wipe){ G.wipe -= dt; if (G.wipe <= 0){ G.wipe = 0; spawnAt(G.cp); for (const s of SEGS) keysOf(s).forEach(k => HZ[k].reset && HZ[k].reset(s)); } }
   // trecho atual (para a faixa de aviso)
   const ref = G.me.alive ? G.me : G.units.find(u => u.alive) || G.me, s = segAt(ref.x, ref.y);
   if (s && s.i !== G.curSeg){ G.curSeg = s.i; banner(s); }
@@ -519,7 +588,7 @@ function draw(){
     cx.fillStyle = '#577f40'; cx.fillRect(X, Y, W * T, W * T);
     for (let i = 0; i < 30; i++){ cx.fillStyle = 'rgba(120,170,80,.35)'; cx.fillRect(X + hash(i * 3 + k) * W * T, Y + hash(i * 7 + k * 2) * W * T, T * .1, T * .28); }
     if (k === PADS.length - 1){ for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) if ((i + j) % 2){ cx.fillStyle = 'rgba(255,255,255,.16)'; cx.fillRect(X + i * T, Y + j * T, T, T); } } });
-  for (const s of SEGS){ if (!segVisible(s)) continue; setLocal(s); HZ[s.k].ground(s, t); cx.fillStyle = 'rgba(0,0,0,.25)'; cx.fillRect(0, -W / 2, s.L, .12); cx.fillRect(0, W / 2 - .12, s.L, .12); }
+  for (const s of SEGS){ if (!segVisible(s)) continue; setLocal(s); HZ[s.k].ground(s, t); for (const m of s.mix || []) HZ[m].marks && HZ[m].marks(s, t); cx.fillStyle = 'rgba(0,0,0,.25)'; cx.fillRect(0, -W / 2, s.L, .12); cx.fillRect(0, W / 2 - .12, s.L, .12); }
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   // árvores
   for (const tr of TREES){ const X = sx(tr.x), Y = sy(tr.y); if (X < -60 || X > VW + 60 || Y < -60 || Y > VH + 60) continue;
@@ -529,7 +598,7 @@ function draw(){
     const X = sx(p.x + W / 2 - 1), Y = sy(p.y - W / 2 + 1.3); cx.fillStyle = '#ddd'; cx.fillRect(X, Y - T * .9, 2, T * .9); cx.fillStyle = k <= G.cp ? '#9be36a' : '#c9c1d3'; cx.beginPath(); cx.moveTo(X + 2, Y - T * .9); cx.lineTo(X + T * .55, Y - T * .72); cx.lineTo(X + 2, Y - T * .54); cx.fill(); txt(String(k), p.x + W / 2 - 1.5, p.y - W / 2 + 1.25, 12, 'rgba(255,255,255,.6)'); });
   // tudo que tem altura, em ordem de y
   const L = [];
-  for (const s of SEGS) if (segVisible(s) && HZ[s.k].sprites) HZ[s.k].sprites(s, t, L);
+  for (const s of SEGS) if (segVisible(s)) for (const k of keysOf(s)) HZ[k].sprites && HZ[k].sprites(s, t, L);
   for (const u of G.units) L.push({ y:u.y, f:() => drawUnit(u, t) });
   L.sort((p, q) => p.y - q.y); for (const d of L) d.f();
   // escuridão do cemitério
