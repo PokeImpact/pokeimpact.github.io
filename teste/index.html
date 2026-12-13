@@ -212,7 +212,7 @@ th{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase
 #accBox button{padding:6px 10px;font-size:13px}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gtit{margin:2px 0 -4px;font-family:var(--font-d);font-weight:400;font-size:22px;letter-spacing:.5px}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.games{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .game{display:flex;flex-direction:column;gap:4px;padding:0 0 10px;border-radius:14px;border:2px solid var(--line);background:#1a1323;text-align:left;overflow:hidden;transition:transform .12s,border-color .12s}
 .game img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0e0a13}
 .game b{font-family:var(--font-d);font-weight:400;font-size:19px;padding:2px 10px 0;line-height:1.1}
@@ -220,7 +220,7 @@ th{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase
 .game:hover{transform:translateY(-2px);border-color:#6a5780}
 .game[aria-pressed=true]{border-color:var(--gas);box-shadow:0 0 0 3px rgba(155,227,106,.25)}
 .game[aria-pressed=true] b{color:var(--gas)}
-@media (max-width:760px){.games{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.games{grid-template-columns:1fr 1fr}.game:last-child:nth-child(odd){grid-column:1/-1}}
 .news{max-width:620px}.nlist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;line-height:1.45}.nlist b{color:var(--fg)}.nlist li{color:var(--dim)}
 .mode{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;border-radius:14px;padding:16px;border:2px solid var(--line);background:#1a1323}
 .mode span{grid-row:span 2;font-size:34px}
@@ -350,7 +350,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v105 · 06/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
+      <div class="mhead"><h1>Poke Impact <small>v106 · 13/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
         <div class="meBox"><div class="row" style="justify-content:space-between;gap:6px"><small id="nickL">Seu nome</small><button class="link" id="nickEdit" hidden style="padding:0;font-size:12px">✏️ trocar nome</button></div><input id="nick" placeholder="Digite seu nome" maxlength="12"><div id="accRow" hidden><div id="accBox"></div></div></div>
@@ -391,7 +391,6 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
       <div class="cfgg" id="cfgRows">
         <div class="row"><span class="lbl">Jogo</span><span class="row" id="ngame"></span></div>
         <div class="row" id="catRow"><span class="lbl">Modo</span><span class="row" id="ncat"></span></div>
-        <div class="row" id="pqvRow"><span class="lbl">Quem é pego</span><span class="row" id="npqv"></span></div>
         <div class="row"><span class="lbl">Formato</span><span class="row" id="nfmt"></span></div>
         <div class="row" id="botsRow"><span class="lbl">Oponentes (bots)</span><span class="row" id="nbots"></span></div>
         <div class="row" id="difRow"><span class="lbl">Dificuldade (todos)</span><span class="row" id="ndif"></span></div>
@@ -430,7 +429,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 <div class="ov" id="newsOv" hidden>
   <div class="box news">
-    <h2>📰 Nota de Atualização · v105</h2>
+    <h2>📰 Nota de Atualização · v106</h2>
     <div id="newsBody"></div>
     <div class="row" style="justify-content:flex-end"><button class="go" id="newsOk">Bora jogar!</button></div>
   </div>
@@ -522,7 +521,7 @@ const SK = {
   pqPid:    { n:'Pidgey', ic:'🐦', k:'pq', cd:20, price:0, col:'#e0b070', desc:'Manda um Pidgey até onde você mirou (até 15 casas). Por 5 s ele vê embaixo das árvores e dentro do mato.' },
   pqOlho:   { n:'Olho Psíquico', ic:'🔮', k:'pq', cd:70, price:0, col:'#c4b5fd', ult:1, desc:'Por 2 s você vê todos os escondidos do mapa.' },
   pqRun:    { n:'Correr', ic:'💨', k:'pq', cd:9, price:0, col:'#d8cbb0', desc:'+70% de velocidade por 1,8 s.' },
-  pqDis:    { n:'Transformação', ic:'🪄', k:'pq', cd:8, price:0, col:'#c995e0', desc:'Vira o objeto que você mirar com o mouse (moita, pedra, toco, tronco, cogumelos ou até árvore); sem mirar, o mais perto. Vale enquanto ficar parado: mexeu, desfez.' },
+  pqDis:    { n:'Transformação', ic:'🪄', k:'pq', cd:8, price:0, col:'#c995e0', desc:'Vira o objeto do mapa que você mirar com o mouse; sem mirar, o mais perto. Vale enquanto ficar parado: mexeu, desfez.' },
   pqSub:    { n:'Substituto', ic:'🪆', k:'pq', cd:16, price:0, col:'#e9e2f5', desc:'Uma cópia sua sai correndo para onde você mirou e você some por 2 s. Quem pegar a cópia fica tonto 1 s.' },
   pqSand:   { n:'Ataque de Areia', ic:'🟤', k:'pq', cd:20, price:0, col:'#c9a46a', desc:'Joga areia (6,5 casas). Acertou o pegador: ele quase não enxerga por 3 s.' },
   pqTele:   { n:'Teleporte', ic:'🌀', k:'pq', cd:60, price:0, col:'#c4b5fd', ult:1, desc:'Concentra 1 s (brilhando) e aparece longe dos pegadores, perto de um esconderijo.' },
@@ -1200,12 +1199,73 @@ const PQ = { base:2.05, hide:15, time:210, spdH:1.3, spdS:1.38, visS:7, visH:8.5
   bote:{ len:2.6, spd:13 }, faro:{ dur:6, age:10 }, rug:{ r:6.5, dur:1.8 }, pid:{ rng:15, spd:10, dur:5, r:4.5 }, olho:{ dur:2 },
   run:{ dur:1.8, k:1.7 }, sub:{ inv:2, dur:3, spd:5.2, stun:1 }, sand:{ rng:6.5, spd:13, blind:3, br:1.8 }, tele:{ ch:1, inv:2 },
   nSeek:n => n >= 7 ? 3 : n >= 5 ? 2 : 1, goal:n => ({ 2:3, 3:3, 4:7, 5:5, 6:9, 7:10, 8:12 })[n] || 7, nBall:h => h >= 6 ? 3 : 2,   // pegadores e meta de Pokébolas pelo total de jogadores (testado com bots: perto de 50% para cada lado)
-  hero:{ spd:1.15, cd:.7 }, vira:{ stun:4, time:180, nSeek:n => n >= 7 ? 2 : 1, goal:n => ({ 2:3, 3:3, 4:4, 5:5, 6:5, 7:6, 8:8 })[n] || 5 }, pts:{ ball:2, save:3, free:1, freeT:20, cap:3, win:3 } };
+  hero:{ spd:1.15, cd:.7 }, vira:{ stun:4, time:180, nSeek:n => n >= 7 ? 2 : 1, goal:n => ({ 2:3, 3:3, 4:4, 5:5, 6:5, 7:6, 8:8 })[n] || 5 }, ph:{ hide:20, get time(){ const n = G.units.length; return n <= 4 ? 130 : n <= 6 ? 180 : 210; }, radar:60, nSeek:() => 1, goal:n => ({ 2:3, 3:3, 4:3, 5:4, 6:4, 7:5, 8:6 })[n] || 4 }, pts:{ ball:2, save:3, free:1, freeT:20, cap:3, win:3 } };
 const PQK = [['pqRun','pqDis','pqSub','pqSand','pqTele'], ['pqBote','pqFaro','pqRug','pqPid','pqOlho']];   // [escondido, pegador]
-const PQPK = ['', 'pbush', 'prock', 'pstump', 'tree', 'plog', 'pmush'];   // Transformação do Ditto: iguais aos objetos de verdade do mapa
-const PQR = { pbush:.38, prock:.42, pstump:.32, tree:.3, plog:.42, pmush:.3 };
+// ---------- Prop Hunt: objetos novos (desenhados aqui; 1 = uma casa, base do objeto em 0,0 e altura para cima = y negativo) ----------
+// z = região onde aparece (v vila, f fazenda, a acampamento, r ruínas, p praia, m mato), r = tamanho da batida, h = altura, g = grande (mais difícil de esconder)
+const pe_ = (g, x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+const pb_ = (g, x, y, w, h, c, r) => { g.fillStyle = c; if (r){ g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); } else g.fillRect(x, y, w, h); };
+const pp_ = (g, P, c) => { g.fillStyle = c; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); };
+const pl_ = (g, P, c, w) => { g.strokeStyle = c; g.lineWidth = w || .03; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); };
+const pw_ = (g, x, y, r) => { pe_(g, x, y, r, r, '#3a2614'); pe_(g, x, y, r * .74, r * .74, '#8a6238'); for (let q = 0; q < 4; q++){ const a = q * Math.PI / 4; pl_(g, [[x - Math.cos(a) * r * .7, y - Math.sin(a) * r * .7], [x + Math.cos(a) * r * .7, y + Math.sin(a) * r * .7]], '#4a311a', .035); } pe_(g, x, y, r * .2, r * .2, '#3a2614'); };   // roda
+const PHO = {
+  // vila
+  qbarril: { n:'Barril', z:'v', r:.32, h:.8, d(g){ pp_(g, [[-.25, 0], [-.32, -.34], [-.25, -.68], [.25, -.68], [.32, -.34], [.25, 0]], '#7d5228'); pe_(g, 0, 0, .25, .08, '#7d5228'); pp_(g, [[-.25, 0], [-.32, -.34], [-.25, -.68], [-.1, -.68], [-.14, -.34], [-.1, 0]], '#9a6a36');
+    for (const x of [-.1, .06, .18]) pl_(g, [[x, -.66], [x * 1.2, -.34], [x, .04]], 'rgba(40,22,8,.5)', .02); for (const y of [-.54, -.14]) pl_(g, [[-.29, y], [0, y + .05], [.29, y]], '#4d5258', .06); pe_(g, 0, -.68, .25, .09, '#5a3a1c'); pe_(g, 0, -.68, .2, .065, '#b98a52'); } },
+  qcaixa: { n:'Caixote', z:'v', r:.34, h:.75, d(g){ pb_(g, -.32, -.46, .64, .48, '#9c6f3c'); pp_(g, [[-.32, -.46], [-.24, -.66], [.24, -.66], [.32, -.46]], '#c79a5e'); pl_(g, [[-.3, -.22], [.3, -.22]], 'rgba(50,28,10,.5)', .025);
+    pl_(g, [[-.27, -.02], [.27, -.42]], '#b98850', .07); pl_(g, [[-.29, -.43], [.29, -.43], [.29, -.01], [-.29, -.01], [-.29, -.43]], '#6e4a24', .06); pl_(g, [[-.14, -.46], [-.11, -.66]], 'rgba(50,28,10,.45)', .02); pl_(g, [[.12, -.46], [.09, -.66]], 'rgba(50,28,10,.45)', .02); } },
+  qbanco: { n:'Banco', z:'v', r:.4, h:.7, d(g){ for (const x of [-.36, .3]) pb_(g, x, -.28, .07, .3, '#4a311a'); for (const x of [-.34, .28]) pb_(g, x, -.6, .06, .36, '#5a3d22'); pb_(g, -.43, -.62, .86, .1, '#a8763f', .03); pb_(g, -.43, -.48, .86, .1, '#946534', .03); pb_(g, -.45, -.32, .9, .14, '#b98850', .03); pl_(g, [[-.43, -.25], [.43, -.25]], 'rgba(50,28,10,.4)', .02); } },
+  qplaca: { n:'Placa', z:'v', r:.22, h:.95, d(g){ pb_(g, -.05, -.82, .1, .84, '#5a3d22'); pp_(g, [[-.32, -.82], [.24, -.82], [.38, -.67], [.24, -.52], [-.32, -.52]], '#b98850'); pl_(g, [[-.32, -.82], [.24, -.82], [.38, -.67], [.24, -.52], [-.32, -.52], [-.32, -.82]], '#6e4a24', .035); for (const y of [-.72, -.63]) pl_(g, [[-.22, y], [.16, y]], '#5a3d22', .035); pe_(g, 0, .01, .13, .05, '#4f8a3a'); } },
+  qpoco: { n:'Poço', z:'v', r:.5, h:1.4, g:1, d(g){ pb_(g, -.46, -.36, .92, .36, '#7b8188'); pe_(g, 0, 0, .46, .16, '#7b8188'); for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) pl_(g, [[-.42 + x * .22 + (y % 2) * .1, -.3 + y * .13], [-.28 + x * .22 + (y % 2) * .1, -.28 + y * .13]], '#565c63', .03);
+    pe_(g, 0, -.36, .46, .16, '#a4abb2'); pe_(g, 0, -.36, .35, .11, '#16303f'); for (const x of [-.4, .33]) pb_(g, x, -1.02, .07, .7, '#5a3d22'); pl_(g, [[0, -.95], [0, -.6]], '#d9c49a', .025); pb_(g, -.09, -.62, .18, .16, '#8a6238', .03); pp_(g, [[-.56, -.94], [0, -1.32], [.56, -.94]], '#a3402f'); pp_(g, [[-.56, -.94], [0, -1.32], [0, -.94]], '#c2553f'); } },
+  qcarroca: { n:'Carroça', z:'v', r:.5, h:.95, g:1, d(g){ pl_(g, [[.4, -.3], [.74, -.12]], '#5a3d22', .06); pb_(g, -.52, -.56, .98, .3, '#9c6f3c', .03); pl_(g, [[-.5, -.46], [.44, -.46]], 'rgba(50,28,10,.45)', .02); pl_(g, [[-.5, -.36], [.44, -.36]], 'rgba(50,28,10,.45)', .02); pb_(g, -.54, -.6, 1.02, .07, '#6e4a24', .02);
+    for (const [x, c] of [[-.34, '#d8b24a'], [-.08, '#e0c060'], [.2, '#d0a840']]) pe_(g, x, -.64, .19, .15, c); pw_(g, -.28, -.17, .2); pw_(g, .24, -.17, .2); } },
+  qvaso: { n:'Vaso de flor', z:'v', r:.24, h:.7, d(g){ for (const [x, y] of [[-.15, -.4], [.15, -.42], [0, -.52]]) pl_(g, [[0, -.24], [x, y]], '#3f8e33', .04); pe_(g, -.1, -.32, .13, .07, '#4fa03f'); pe_(g, .11, -.33, .13, .07, '#3f8e33'); pp_(g, [[-.2, -.28], [.2, -.28], [.14, .02], [-.14, .02]], '#b5613a'); pb_(g, -.23, -.31, .46, .08, '#cf7a4c', .02);
+    for (const [x, y, c] of [[-.16, -.45, '#ff8fb0'], [.16, -.47, '#ffd45e'], [0, -.58, '#ff6b6b']]){ for (let q = 0; q < 5; q++) pe_(g, x + Math.cos(q * 1.257) * .055, y + Math.sin(q * 1.257) * .055, .045, .045, c); pe_(g, x, y, .035, .035, '#fff4c8'); } } },
+  qcorreio: { n:'Caixa de correio', z:'v', r:.22, h:.9, d(g){ pb_(g, -.045, -.5, .09, .52, '#6e4a24'); pb_(g, -.22, -.78, .44, .32, '#c23b3b', .1); pb_(g, -.22, -.6, .44, .14, '#9c2c2c', .02); pb_(g, -.14, -.7, .28, .05, '#3a1212'); pb_(g, .22, -.82, .04, .2, '#ffd45e'); pb_(g, .22, -.84, .13, .08, '#ffd45e'); pe_(g, 0, .01, .12, .045, '#4f8a3a'); } },
+  qposte: { n:'Lampião', z:'v', r:.2, h:1.4, d(g){ pe_(g, 0, 0, .15, .06, '#2b2f36'); pb_(g, -.04, -1.02, .08, 1.02, '#3a4049'); pb_(g, -.1, -.1, .2, .1, '#2b2f36', .02); pe_(g, 0, -1.14, .24, .24, 'rgba(255,214,110,.22)'); pp_(g, [[-.11, -1.02], [.11, -1.02], [.15, -1.26], [-.15, -1.26]], '#ffe08a'); pl_(g, [[-.11, -1.02], [-.15, -1.26]], '#2b2f36', .03); pl_(g, [[.11, -1.02], [.15, -1.26]], '#2b2f36', .03); pp_(g, [[-.19, -1.26], [0, -1.4], [.19, -1.26]], '#2b2f36'); } },
+  // fazenda
+  qfeno: { n:'Fardo de feno', z:'f', r:.4, h:.7, d(g){ pb_(g, -.4, -.5, .8, .52, '#c99a34', .08); pp_(g, [[-.38, -.46], [-.28, -.64], [.3, -.64], [.38, -.46]], '#ecca66'); for (let q = 0; q < 14; q++){ const x = -.34 + (q * .37 % 1) * .64, y = -.42 + (q * .53 % 1) * .38; pl_(g, [[x, y], [x + .09, y - .03]], q % 2 ? '#e8c45c' : '#9c7420', .022); } for (const x of [-.18, .16]) pl_(g, [[x * .85, -.64], [x, -.46], [x, 0]], '#8a3a24', .04); } },
+  qabobora: { n:'Abóbora', z:'f', r:.3, h:.55, d(g){ for (const [x, w, c] of [[-.19, .14, '#c9601a'], [.19, .14, '#c9601a'], [-.1, .15, '#e0751f'], [.1, .15, '#e0751f'], [0, .12, '#f08d33']]) pe_(g, x, -.2, w, .21, c); pb_(g, -.035, -.5, .08, .14, '#4d7a2c', .02); pl_(g, [[.03, -.42], [.16, -.48], [.2, -.4]], '#4d7a2c', .03); } },
+  qespanta: { n:'Espantalho', z:'f', r:.26, h:1.3, d(g){ pb_(g, -.035, -.5, .07, .52, '#6e4a24'); pl_(g, [[-.44, -.74], [.44, -.74]], '#6e4a24', .06); pp_(g, [[-.36, -.84], [.36, -.84], [.36, -.64], [.19, -.64], [.22, -.28], [-.22, -.28], [-.19, -.64], [-.36, -.64]], '#b5453a'); pb_(g, .02, -.5, .13, .13, '#4f78b0'); for (const x of [-.42, .42]) for (const d of [-.05, .02, .08]) pl_(g, [[x, -.74], [x + Math.sign(x) * .08, -.74 + d]], '#e8c45c', .025);
+    for (const x of [-.15, -.05, .06, .16]) pl_(g, [[x, -.28], [x * 1.2, -.19]], '#e8c45c', .03); pe_(g, 0, -.98, .16, .16, '#e6cf9a'); pe_(g, -.06, -1, .025, .03, '#2b1a0c'); pe_(g, .06, -1, .025, .03, '#2b1a0c'); pl_(g, [[-.06, -.91], [0, -.89], [.06, -.91]], '#2b1a0c', .02); pe_(g, 0, -1.09, .27, .07, '#8a6238'); pp_(g, [[-.15, -1.1], [.02, -1.36], [.15, -1.1]], '#a8763f'); } },
+  qcarrinho: { n:'Carrinho de mão', z:'f', r:.36, h:.6, d(g){ pl_(g, [[-.18, -.2], [.46, -.36]], '#6e4a24', .05); pl_(g, [[.2, -.2], [.23, .01]], '#4d5258', .05); pe_(g, -.04, -.42, .25, .12, '#5c3d20'); pe_(g, -.1, -.47, .11, .08, '#73502c'); pp_(g, [[-.36, -.44], [.26, -.44], [.17, -.16], [-.22, -.16]], '#3f7d5a'); pl_(g, [[-.36, -.44], [.26, -.44]], '#5aa87b', .045); pe_(g, -.28, -.1, .13, .13, '#24282e'); pe_(g, -.28, -.1, .055, .055, '#aab2ba'); } },
+  qcesta: { n:'Cesta de frutas', z:'f', r:.27, h:.55, d(g){ g.strokeStyle = '#8a6238'; g.lineWidth = .05; g.beginPath(); g.ellipse(0, -.3, .2, .27, 0, Math.PI, 0); g.stroke(); for (const [x, y, c] of [[-.15, -.32, '#d8343a'], [.02, -.36, '#e84a4a'], [.17, -.32, '#f0a030'], [-.06, -.3, '#5a7fe0'], [.09, -.29, '#d8343a']]){ pe_(g, x, y, .09, .09, c); pe_(g, x - .03, y - .03, .025, .025, 'rgba(255,255,255,.6)'); } pp_(g, [[-.27, -.28], [.27, -.28], [.2, .02], [-.2, .02]], '#b98850'); for (const y of [-.2, -.11, -.03]) pl_(g, [[-.24, y], [.24, y]], '#8a6238', .025); for (const x of [-.13, 0, .13]) pl_(g, [[x * 1.15, -.27], [x, 0]], '#8a6238', .02); pb_(g, -.29, -.31, .58, .06, '#cf9e62', .02); } },
+  qcerca: { n:'Pedaço de cerca', z:'f', r:.4, h:.65, d(g){ for (const y of [-.44, -.2]) pb_(g, -.45, y, .9, .08, '#cdb892', .02); for (const x of [-.36, -.06, .24]) pp_(g, [[x, .01], [x, -.52], [x + .06, -.62], [x + .12, -.52], [x + .12, .01]], '#e9dcc0'); for (const x of [-.3, 0, .3]) for (const y of [-.4, -.16]) pe_(g, x, y, .016, .016, '#6e5a3a'); } },
+  // acampamento
+  qbarraca: { n:'Barraca', z:'a', r:.52, h:1.05, g:1, d(g){ pp_(g, [[-.62, .02], [-.12, -.94], [.2, -.86], [.64, -.06]], '#2f6f8f'); pp_(g, [[-.62, .02], [-.12, -.94], [.36, .02]], '#4a9ac0'); pp_(g, [[-.3, .02], [-.12, -.68], [.08, .02]], '#12303f'); pp_(g, [[-.12, -.68], [.08, .02], [.2, .02]], '#7cc4e2'); pl_(g, [[-.62, .02], [-.12, -.94], [.36, .02]], '#dcebf2', .03); pl_(g, [[-.12, -.94], [-.12, -1.04]], '#6e4a24', .04); } },
+  qfogueira: { n:'Fogueira', z:'a', r:.32, h:.6, d(g){ pe_(g, 0, -.02, .33, .15, '#2b2320'); for (let q = 0; q < 9; q++){ const a = q / 9 * 6.283; pe_(g, Math.cos(a) * .31, -.02 + Math.sin(a) * .14, .08, .06, q % 2 ? '#7b8188' : '#99a1a8'); } pl_(g, [[-.2, .02], [.16, -.16]], '#6b4a2a', .08); pl_(g, [[.2, .02], [-.16, -.16]], '#7d5830', .08);
+    pp_(g, [[-.17, -.08], [-.14, -.32], [-.05, -.24], [.02, -.52], [.09, -.28], [.16, -.34], [.16, -.08]], '#f0692a'); pp_(g, [[-.09, -.08], [-.06, -.22], [.02, -.36], [.09, -.2], [.09, -.08]], '#ffc83e'); } },
+  qmochila: { n:'Mochila', z:'a', r:.26, h:.6, d(g){ pb_(g, -.27, -.32, .12, .26, '#8a3a24', .05); pb_(g, .15, -.32, .12, .26, '#8a3a24', .05); pb_(g, -.2, -.5, .4, .52, '#c2553f', .12); pb_(g, -.2, -.5, .4, .2, '#d8705a', .1); pb_(g, -.13, -.24, .26, .2, '#a3402f', .04); pb_(g, -.035, -.34, .07, .12, '#ffd45e', .02); pb_(g, -.24, -.63, .48, .13, '#4f78b0', .06); pe_(g, .24, -.565, .04, .065, '#8fb0dc'); } },
+  qlenha: { n:'Pilha de lenha', z:'a', r:.38, h:.6, d(g){ const t = (x, y) => { pe_(g, x, y, .13, .12, '#5a3d22'); pe_(g, x, y, .095, .085, '#d1a56a'); pe_(g, x, y, .045, .04, '#a87a42'); }; t(-.26, -.1); t(0, -.1); t(.26, -.1); t(-.13, -.3); t(.13, -.3); t(0, -.49); } },
+  qcadeira: { n:'Cadeira de praia', z:'a', r:.28, h:.65, d(g){ pl_(g, [[-.22, .02], [.2, -.26]], '#8d969e', .045); pl_(g, [[.22, .02], [-.2, -.26]], '#8d969e', .045); pp_(g, [[-.22, -.6], [.22, -.6], [.2, -.26], [-.2, -.26]], '#3f7d5a'); for (const x of [-.12, .06]) pp_(g, [[x, -.6], [x + .07, -.6], [x + .06, -.26], [x, -.26]], '#e9f2e4'); pp_(g, [[-.2, -.28], [.2, -.28], [.25, -.16], [-.25, -.16]], '#2f6146'); } },
+  // ruínas
+  qcoluna: { n:'Coluna quebrada', z:'r', r:.34, h:1.1, d(g){ pb_(g, -.32, -.12, .64, .14, '#8d9088', .02); pb_(g, -.27, -.2, .54, .1, '#b4b7ac', .02); pp_(g, [[-.2, -.18], [-.2, -.86], [-.08, -.96], [.02, -.84], [.12, -1], [.2, -.8], [.2, -.18]], '#c3c6ba'); for (const x of [-.12, 0, .12]) pl_(g, [[x, -.8], [x, -.2]], '#8d9088', .03); pb_(g, .1, -.8, .1, .6, 'rgba(60,65,60,.25)'); pe_(g, -.13, -.28, .1, .05, '#6f9a50'); } },
+  qestatua: { n:'Estátua', z:'r', r:.46, h:1.35, g:1, d(g){ pb_(g, -.4, -.24, .8, .26, '#7f837c', .03); pb_(g, -.34, -.34, .68, .12, '#a5a99f', .02); pe_(g, 0, -.58, .27, .28, '#b4b8ac'); pe_(g, .08, -.54, .18, .24, '#9ca094'); pe_(g, 0, -.94, .22, .2, '#bfc3b7'); pp_(g, [[-.2, -1.02], [-.24, -1.36], [-.06, -1.1]], '#bfc3b7'); pp_(g, [[.2, -1.02], [.24, -1.36], [.06, -1.1]], '#a5a99f'); pe_(g, -.08, -.95, .03, .04, '#5b6058'); pe_(g, .08, -.95, .03, .04, '#5b6058'); pl_(g, [[-.05, -.85], [0, -.83], [.05, -.85]], '#5b6058', .02); pe_(g, -.2, -.35, .13, .05, '#6f9a50'); pl_(g, [[.1, -.75], [.16, -.6], [.1, -.48]], '#6b7068', .02); } },
+  qurna: { n:'Urna antiga', z:'r', r:.26, h:.7, d(g){ pe_(g, 0, -.02, .14, .05, '#7a3f24'); pp_(g, [[-.13, 0], [-.26, -.32], [-.14, -.54], [.14, -.54], [.26, -.32], [.13, 0]], '#b5613a'); pp_(g, [[-.13, 0], [-.26, -.32], [-.14, -.54], [-.05, -.54], [-.12, -.32], [-.05, 0]], '#cf7a4c'); pl_(g, [[-.24, -.36], [-.12, -.28], [0, -.36], [.12, -.28], [.24, -.36]], '#f0d9b0', .035); pb_(g, -.17, -.62, .34, .09, '#8f4a2b', .03); pe_(g, 0, -.62, .15, .045, '#2b140a'); } },
+  qlapide: { n:'Pedra escrita', z:'r', r:.3, h:.85, d(g){ pp_(g, [[-.27, .02], [-.25, -.62], [-.12, -.78], [.14, -.76], [.26, -.58], [.28, .02]], '#70786f'); pp_(g, [[-.2, 0], [-.19, -.58], [-.1, -.7], [.1, -.69], [.19, -.55], [.2, 0]], '#929b90'); g.strokeStyle = '#4d564d'; g.lineWidth = .03; g.beginPath(); g.arc(0, -.5, .07, 0, 7); g.stroke(); for (const y of [-.32, -.22, -.12]) pl_(g, [[-.11, y], [-.02, y], [.03, y - .03], [.11, y]], '#4d564d', .028); pe_(g, .16, 0, .15, .06, '#5d8a44'); } },
+  qcristal: { n:'Cristal', z:'r', r:.3, h:.9, d(g){ pe_(g, 0, -.01, .31, .1, '#5b6068'); pp_(g, [[-.28, -.02], [-.32, -.34], [-.21, -.48], [-.1, -.32], [-.08, 0]], '#8a7fe0'); pp_(g, [[.08, 0], [.12, -.42], [.23, -.56], [.31, -.36], [.27, -.02]], '#7a6fd0'); pp_(g, [[-.13, .02], [-.16, -.62], [0, -.86], [.14, -.6], [.12, .02]], '#a99ff5'); pp_(g, [[-.13, .02], [-.16, -.62], [0, -.86], [-.03, .02]], '#cdc6ff'); pl_(g, [[-.1, -.56], [-.09, -.3]], '#fff', .025); } },
+  // praia
+  qguarda: { n:'Guarda-sol', z:'p', r:.46, h:1.4, g:1, d(g){ pe_(g, 0, 0, .14, .05, '#c9ad72'); pb_(g, -.03, -1.16, .06, 1.17, '#e9e2d0'); const C = ['#e5484d', '#fff3e0']; for (let q = 0; q < 6; q++){ const a = Math.PI + q * Math.PI / 6, b = a + Math.PI / 6 + .01; pp_(g, [[0, -1.36], [Math.cos(a) * .64, -.86 + Math.sin(a) * .2], [Math.cos((a + b) / 2) * .64, -.82 + Math.sin((a + b) / 2) * .42], [Math.cos(b) * .64, -.86 + Math.sin(b) * .2]], C[q % 2]); } pp_(g, [[-.64, -.86], [-.45, -1.14], [0, -1.36], [.45, -1.14], [.64, -.86], [.43, -.8], [.21, -.86], [0, -.8], [-.21, -.86], [-.43, -.8]], 'rgba(255,255,255,.06)');
+    for (let q = 0; q < 6; q++){ const x0 = -.64 + q * 1.28 / 6, x1 = x0 + 1.28 / 6; pp_(g, [[0, -1.36], [x0, -.86], [(x0 + x1) / 2, -.8], [x1, -.86]], C[q % 2]); } pe_(g, 0, -1.37, .045, .045, '#ffd45e'); } },
+  qbarco: { n:'Barco a remo', z:'p', r:.54, h:.6, g:1, d(g){ pp_(g, [[-.68, -.4], [.68, -.4], [.46, .04], [-.46, .04]], '#8a4a2a'); pe_(g, 0, -.4, .68, .15, '#b5703f'); pe_(g, 0, -.39, .57, .105, '#4a2a16'); for (const x of [-.22, .2]) pb_(g, x - .06, -.49, .12, .19, '#c98d55', .02); pl_(g, [[-.62, -.27], [.62, -.27]], '#f0e2c6', .045); pl_(g, [[-.5, -.58], [.3, -.28]], '#d9b98a', .045); pe_(g, -.54, -.6, .1, .05, '#d9b98a'); } },
+  qconcha: { n:'Concha', z:'p', r:.24, h:.4, d(g){ pp_(g, [[-.06, 0], [-.27, -.16], [-.2, -.33], [0, -.4], [.2, -.33], [.27, -.16], [.06, 0]], '#f2b8a6'); for (const [x, y] of [[-.2, -.17], [-.11, -.3], [0, -.35], [.11, -.3], [.2, -.17]]) pl_(g, [[0, -.02], [x, y]], '#d98a76', .03); pe_(g, 0, -.01, .1, .05, '#ffd9cc'); } },
+  qcastelo: { n:'Castelo de areia', z:'p', r:.36, h:.8, d(g){ pe_(g, 0, 0, .4, .13, '#c9a867'); pb_(g, -.3, -.34, .6, .34, '#e0c48a'); for (const [x, w, h] of [[-.36, .2, .5], [.16, .2, .5], [-.11, .22, .62]]){ pb_(g, x, -h, w, h, x === -.11 ? '#ecd39c' : '#d8ba7c'); for (let q = 0; q < 2; q++) pb_(g, x + q * w * .62, -h - .07, w * .38, .08, '#ecd39c'); } pb_(g, -.06, -.2, .12, .2, '#8a6a3a', .05); pl_(g, [[0, -.66], [0, -.84]], '#6e4a24', .025); pp_(g, [[0, -.84], [.14, -.79], [0, -.74]], '#e5484d'); } },
+  qbalde: { n:'Balde', z:'p', r:.24, h:.5, d(g){ g.strokeStyle = '#e9e2d0'; g.lineWidth = .035; g.beginPath(); g.ellipse(0, -.34, .19, .19, 0, Math.PI, 0); g.stroke(); pp_(g, [[-.21, -.34], [.21, -.34], [.15, .02], [-.15, .02]], '#3d8fd8'); pp_(g, [[-.21, -.34], [-.08, -.34], [-.07, .02], [-.15, .02]], '#66b0ee'); pe_(g, 0, -.34, .21, .06, '#e0c48a'); pe_(g, .07, -.17, .05, .05, '#ffd45e'); pl_(g, [[.1, -.34], [.2, -.5]], '#e5484d', .045); } },
+  // mato
+  qflor: { n:'Flor gigante', z:'m', r:.34, h:.6, d(g){ for (const [x, y] of [[-.28, -.05], [.28, -.05], [0, .03]]) pe_(g, x, y, .17, .08, '#3f7d33'); for (let q = 0; q < 5; q++){ const a = q * 1.257 - 1.57, x = Math.cos(a) * .21, y = -.24 + Math.sin(a) * .15; pe_(g, x, y, .17, .13, '#c43a48'); pe_(g, x * 1.1, y - .02, .05, .035, '#f6c9c0'); pe_(g, x * .8 + .05, y + .05, .025, .02, '#f6c9c0'); } pe_(g, 0, -.25, .13, .1, '#e8a23c'); pe_(g, 0, -.25, .08, .06, '#5a2412'); } },
+  qcupim: { n:'Cupinzeiro', z:'m', r:.34, h:.9, d(g){ pp_(g, [[-.36, .03], [-.27, -.36], [-.14, -.5], [-.08, -.82], [.05, -.86], [.13, -.54], [.26, -.4], [.36, .03]], '#8f5f3c'); pp_(g, [[-.36, .03], [-.27, -.36], [-.14, -.5], [-.08, -.82], [0, -.84], [-.05, -.4], [-.12, .03]], '#b07a50'); for (const [x, y] of [[-.1, -.2], [.1, -.34], [.02, -.6], [.2, -.1], [-.22, -.06]]) pe_(g, x, y, .04, .05, '#3a2212'); } }
+};
+const PQN = { pbush:'Moita', prock:'Pedra', pstump:'Toco', tree:'Árvore', plog:'Tronco caído', pmush:'Cogumelos' }; for (const k in PHO) PQN[k] = PHO[k].n;
+const PHS = {};   // cada objeto é desenhado uma vez numa imagem e depois só copiado
+function phSprite(k, px){ const key = k + px; if (PHS[key]) return PHS[key]; const ks = Object.keys(PHS); if (ks.length > 200) for (const a of ks) delete PHS[a];
+  const c = document.createElement('canvas'); c.width = Math.ceil(px * 1.7); c.height = Math.ceil(px * 1.8); const g = c.getContext('2d'); g.translate(px * .85, px * 1.55); g.scale(px, px); PHO[k].d(g); return PHS[key] = c; }
+function phBlit(k, x, y){ const X = sx(x), Y = sy(y); if (X < -T * 1.2 || X > W + T * 1.2 || Y < -T || Y > H + T * 2) return; const d = devicePixelRatio || 1, px = Math.max(8, Math.round(T * d)), c = phSprite(k, px), s = T / px, sm = cx.imageSmoothingEnabled; cx.imageSmoothingEnabled = true; cx.drawImage(c, X - px * .85 * s, Y - px * 1.55 * s, c.width * s, c.height * s); cx.imageSmoothingEnabled = sm; }
+const PQPK = ['', 'pbush', 'prock', 'pstump', 'tree', 'plog', 'pmush', ...Object.keys(PHO)];   // Transformação do Ditto: iguais aos objetos de verdade do mapa
+const PQR = { pbush:.38, prock:.42, pstump:.32, tree:.3, plog:.42, pmush:.3 }; for (const k in PHO) PQR[k] = PHO[k].r;
 const PQD4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], PQD8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 function pqKit(u, role){ u.pqR = role ? 1 : 0; u.sp = u.pqR ? 58 : 132; u.sk = PQK[u.pqR].map(id => ({ id, lvl:1, cd:0 })); }
+const pqNm = () => G.pqPH ? '📦 Prop Hunt' : '🙈 Pique-Esconde';
 const pqCell = (x, y) => { const L = G.pqL; if (!L) return -1; const i = Math.floor(x), j = Math.floor(y); return i < 0 || j < 0 || i >= L.N || j >= L.N ? -1 : j * L.N + i; };
 // dá para ir da casa a para a vizinha b? mesmo nível, ou pela rampa (a rampa tem mureta dos lados)
 function pqPass(L, a, b){ if (!L.wk[a] || !L.wk[b]) return false; const ra = L.rp[a], rb = L.rp[b];
@@ -1229,29 +1289,77 @@ function pqBFS(L, s, maxD, av){ const N = L.N, NN = N * N, dist = new Int16Array
       else if (!pqPass(L, a, b)) continue;
       dist[b] = dist[a] + 1; par[b] = a; q[t++] = b; } }
   return { dist, par }; }
+// ---------- Prop Hunt: regiões do mapa grande ----------
+// 0 mato, 1 vila (no meio), 2 fazenda, 3 acampamento, 4 ruínas, 5 praia. As cinco de fora trocam de lugar a cada mapa.
+const PHD = 11;   // um objeto a cada tantas casas, nas regiões
+const PHZ = [['Mato','🌲'], ['Vila','🏘️'], ['Fazenda','🌾'], ['Acampamento','⛺'], ['Ruínas','🏛️'], ['Praia','🏖️']], PHZK = { v:1, f:2, a:3, r:4, p:5, m:0 };
+function phZones(R, N){ const NN = N * N, c = N / 2, z = new Uint8Array(NN), road = new Uint8Array(NN), a0 = R() * 6.283, ord = [0, 2, 3, 4, 5], s1 = R() * 9, s2 = R() * 9;
+  for (let q = 4; q > 0; q--){ const w = Math.floor(R() * (q + 1)); [ord[q], ord[w]] = [ord[w], ord[q]]; }
+  const ctr = []; ctr[1] = { x:c, y:c, a:0 }; ord.forEach((k, q) => { const a = a0 + (q + .5) * 1.2566; ctr[k] = { x:c + Math.cos(a) * N * .33, y:c + Math.sin(a) * N * .33, a }; });
+  for (let k = 0; k < NN; k++){ const dx = k % N + .5 - c, dy = ((k / N) | 0) + .5 - c, d = Math.hypot(dx, dy); let a = Math.atan2(dy, dx) + Math.sin(d * .35 + s1) * .13 + Math.sin(d * .9 + s2) * .04; a = ((a - a0) % 6.283 + 6.283) % 6.283;
+    z[k] = d < N * .21 + Math.sin(Math.atan2(dy, dx) * 5 + s1) * .9 ? 1 : ord[Math.min(4, Math.floor(a / 1.2566))]; }
+  for (const k of ord){ const C = ctr[k], len = N * (k === 5 ? .27 : .36), px = -Math.sin(C.a), py = Math.cos(C.a); for (let d = 2.4; d < len; d += .4){ const w = Math.sin(d * .33 + k * 2) * 1.1 * Math.min(1, d / 8), x = c + Math.cos(C.a) * d + px * w, y = c + Math.sin(C.a) * d + py * w;
+      for (let i = Math.floor(x - 1); i <= x + 1; i++) for (let j = Math.floor(y - 1); j <= y + 1; j++) if (i > 0 && j > 0 && i < N - 1 && j < N - 1 && Math.hypot(i + .5 - x, j + .5 - y) < .95) road[j * N + i] = 1; } }
+  return { z, road, ctr }; }
+// casas da vila e o celeiro da fazenda: ocupam casas do mapa (não dá para atravessar), com folga em volta
+function phHouses(R, N, Z, okCell, hsA){ const hs = [], c = N / 2; const put = (zn, w, h, k, n, d0, d1) => { for (let at = 0, q = 0; at < 500 && q < n; at++){ const C = Z.ctr[zn], a = R() * 6.283, d = d0 + R() * (d1 - d0), x = Math.round(C.x + Math.cos(a) * d - w / 2), y = Math.round(C.y + Math.sin(a) * d - h / 2); let ok = true;
+      for (let i = x - 1; i <= x + w && ok; i++) for (let j = y - 1; j <= y + h; j++) if (!okCell(i, j, i >= x && i < x + w && j >= y && j < y + h) || Math.hypot(i + .5 - c, j + .5 - c) < 4.6){ ok = false; break; }
+      if (!ok || hs.some(o => x < o.x + o.w + 2 && o.x < x + w + 2 && y < o.y + o.h + 2 && o.y < y + h + 2)) continue;
+      hs.push({ x, y, w, h, k, c:Math.floor(R() * 4) }); for (let i = x; i < x + w; i++) for (let j = y; j < y + h; j++) hsA[j * N + i] = 1; q++; } };
+  put(1, 3, 3, 'casa', N >= 50 ? 5 : 4, 5.5, N * .21); put(2, 4, 3, 'celeiro', 1, 0, 6); return hs; }
+const phNoise = (i, j) => (hsh(i, j) - .5) * 14;
+function phColor(L, k, i, j, hi){ const z = L.Z.z[k], v = phNoise(i, j), w = (hsh(i + 91, j) - .5) * 8;
+  if (L.Z.road[k] && !hi) return [146 + v, 118 + v, 78 + v * .6];
+  const b = [null, [104, 122, 74], [116, 112, 56], [70, 106, 52], [108, 118, 92], [204, 180, 126]][z]; if (!b) return null;
+  const u = hi ? 26 : 0; return [b[0] + v * .7 + u, b[1] + v * .7 + w * .5 + u, b[2] + v * .5 + u * .5]; }
+function phGround(g, L, P){ const N = L.N, Z = L.Z;
+  for (let k = 0; k < N * N; k++){ if (L.bd[k] || L.wt[k] || L.rp[k] >= 0) continue; const i = k % N, j = (k / N) | 0, X = i * P, Y = j * P, z = Z.z[k], h = hsh(i * 3 + 1, j * 7 + 2), rd = Z.road[k] && !L.H[k];
+    if (rd){ g.fillStyle = 'rgba(90,66,38,.35)'; for (let q = 0; q < 2; q++){ g.beginPath(); g.ellipse(X + P * hsh(i + q, j), Y + P * hsh(i, j + q), P * .07, P * .045, 0, 0, 7); g.fill(); } }
+    else if (z === 1 && h < .5){ g.fillStyle = 'rgba(176,170,150,.4)'; g.beginPath(); g.roundRect(X + P * .12, Y + P * .16, P * .42, P * .3, P * .08); g.fill(); g.beginPath(); g.roundRect(X + P * .5, Y + P * .56, P * .38, P * .28, P * .08); g.fill(); }
+    else if (z === 2 && Math.sin(i * .55 + 1) + Math.sin(j * .45) > -.3){ g.fillStyle = 'rgba(92,62,32,.55)'; for (const f of [.12, .46, .8]) g.fillRect(X, Y + P * f, P + 1, P * .14); if (h < .55){ g.fillStyle = '#7fae3e'; for (const f of [.1, .44, .78]){ g.beginPath(); g.ellipse(X + P * (.2 + hsh(i, j * 9 + f * 10) * .6), Y + P * f, P * .07, P * .1, 0, 0, 7); g.fill(); } } }
+    else if (z === 3 && h < .35){ g.fillStyle = 'rgba(128,104,62,.35)'; g.beginPath(); g.ellipse(X + P * .5, Y + P * .5, P * .46, P * .3, 0, 0, 7); g.fill(); }
+    else if (z === 4 && h < .5){ g.fillStyle = 'rgba(168,172,158,.55)'; g.fillRect(X + P * .06, Y + P * .06, P * .88, P * .88); g.strokeStyle = 'rgba(60,66,56,.5)'; g.lineWidth = Math.max(1, P * .03); g.strokeRect(X + P * .06, Y + P * .06, P * .88, P * .88); if (h < .2){ g.beginPath(); g.moveTo(X + P * .2, Y + P * .1); g.lineTo(X + P * .5, Y + P * .5); g.lineTo(X + P * .4, Y + P * .9); g.stroke(); } }
+    else if (z === 5){ g.strokeStyle = 'rgba(160,132,82,.35)'; g.lineWidth = Math.max(1, P * .03); g.beginPath(); g.arc(X + P * .5, Y + P * (.9 + h * .3), P * .6, Math.PI * 1.25, Math.PI * 1.75); g.stroke(); } }
+  for (const o of L.hs) phHouse(g, o, P); }
+function phHouse(g, o, P){ const X = o.x * P, Y = o.y * P, w = o.w * P, h = o.h * P, barn = o.k === 'celeiro', wall = barn ? '#a3402f' : ['#e4d3b0','#d8dcc8','#e6c9a8','#cfd6dc'][o.c], roof = barn ? ['#5b5f66','#777c84'] : [['#a8483a','#c65f4c'],['#3f6f92','#5690b6'],['#5c7a3c','#7a9c52'],['#8a5a34','#ad7646']][o.c], ry = Y + h * .58;
+  g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(X + P * .1, Y + h - P * .02, w, P * .2); g.fillStyle = wall; g.fillRect(X + P * .12, ry - P * .1, w - P * .24, h * .42 + P * .1);
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(X + P * .12, ry, w - P * .24, P * .14);
+  g.fillStyle = roof[0]; g.beginPath(); g.moveTo(X - P * .04, ry + P * .04); g.lineTo(X + P * .3, Y + P * .04); g.lineTo(X + w - P * .3, Y + P * .04); g.lineTo(X + w + P * .04, ry + P * .04); g.closePath(); g.fill();
+  g.strokeStyle = roof[1]; g.lineWidth = P * .07; for (let q = 1; q < 5; q++){ const f = q / 5, y = Y + P * .04 + (ry - Y) * f, s = P * .3 * (1 - f); g.beginPath(); g.moveTo(X + s, y); g.lineTo(X + w - s, y); g.stroke(); }
+  const dw = barn ? P * 1.3 : P * .5, dh = h * .42 - P * .14, dx = X + w / 2 - dw / 2, dy = Y + h - dh; g.fillStyle = barn ? '#f0e2c6' : '#5a3d22'; g.fillRect(dx, dy, dw, dh);
+  if (barn){ g.strokeStyle = '#8a3324'; g.lineWidth = P * .07; g.strokeRect(dx, dy, dw, dh); g.beginPath(); g.moveTo(dx, dy); g.lineTo(dx + dw, dy + dh); g.moveTo(dx + dw, dy); g.lineTo(dx, dy + dh); g.stroke(); }
+  else { g.fillStyle = '#ffd45e'; g.beginPath(); g.arc(dx + dw * .78, dy + dh * .55, P * .04, 0, 7); g.fill(); for (const s of [.2, .8]){ const wx = X + w * s - P * .2, wy = ry + P * .34; g.fillStyle = '#6b4a2a'; g.fillRect(wx - P * .04, wy - P * .04, P * .48, P * .42); g.fillStyle = '#ffe39a'; g.fillRect(wx, wy, P * .4, P * .34); g.fillStyle = '#6b4a2a'; g.fillRect(wx + P * .18, wy, P * .04, P * .34); }
+    g.fillStyle = '#7b8188'; g.fillRect(X + w * .72, Y - P * .06, P * .26, P * .42); } }
+// a fonte no meio da vila (no lugar da jaula: no Prop Hunt ninguém fica preso)
+function phFont(){ const cg = G.pqL.cage, X = sx(cg.x), Y = sy(cg.y), R = PQ.cageR * T, c = (r, cl, dy = 0) => { cx.fillStyle = cl; cx.beginPath(); cx.arc(X, Y + dy, r, 0, 7); cx.fill(); };
+  c(R * 1.02, 'rgba(0,0,0,.3)', T * .12); c(R, '#6f757b'); c(R * .96, '#a9b0b6', -T * .06); c(R * .78, '#4b5258', -T * .04); c(R * .75, '#2f7ea8');
+  cx.strokeStyle = 'rgba(200,235,255,.45)'; cx.lineWidth = Math.max(1, T * .035); for (let q = 0; q < 3; q++){ const f = (G.t * .35 + q / 3) % 1; cx.globalAlpha = 1 - f; cx.beginPath(); cx.arc(X, Y, R * (.28 + f * .45), 0, 7); cx.stroke(); } cx.globalAlpha = 1;
+  cx.strokeStyle = 'rgba(70,78,84,.55)'; for (let q = 0; q < 12; q++){ const a = q / 12 * 6.283; cx.beginPath(); cx.moveTo(X + Math.cos(a) * R * .79, Y - T * .05 + Math.sin(a) * R * .79); cx.lineTo(X + Math.cos(a) * R * .95, Y - T * .05 + Math.sin(a) * R * .95); cx.stroke(); }
+  c(T * .42, '#8d949a', T * .04); const r = T * .34, y = Y - T * .32; cx.fillStyle = '#f2f2f2'; cx.beginPath(); cx.arc(X, y, r, 0, 7); cx.fill(); cx.fillStyle = '#d8453f'; cx.beginPath(); cx.arc(X, y, r, Math.PI, 0); cx.fill(); cx.strokeStyle = '#2a2a2a'; cx.lineWidth = T * .06; cx.beginPath(); cx.moveTo(X - r, y); cx.lineTo(X + r, y); cx.stroke(); cx.beginPath(); cx.arc(X, y, r, 0, 7); cx.stroke(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(X, y, r * .28, 0, 7); cx.fill(); cx.stroke(); }
 // ---------- mapa (pela semente) ----------
 const PQL = { key:'', v:null };
-function pqLayout(seed, N){ const key = seed + ':' + N; if (PQL.key === key) return PQL.v;
-  let out = null; for (let tr = 0; tr < 40 && !out; tr++) out = pqTry(rng32(((seed ^ 0x51ce) + tr * 7919) >>> 0), N, false);
-  if (!out) out = pqTry(rng32(seed >>> 0), N, true);
+function pqLayout(seed, N, ph = !!G.pqPH){ const key = seed + ':' + N + (ph ? 'h' : ''); if (PQL.key === key) return PQL.v;
+  let out = null; for (let tr = 0; tr < 40 && !out; tr++) out = pqTry(rng32(((seed ^ 0x51ce) + tr * 7919) >>> 0), N, false, ph);
+  if (!out) out = pqTry(rng32(seed >>> 0), N, true, ph);
   PQL.key = key; PQL.v = out; return out; }
-function pqTry(R, N, flat){
+function pqTry(R, N, flat, ph){
   const NN = N * N, c = N / 2, id = (i, j) => j * N + i, inb = (i, j) => i >= 0 && j >= 0 && i < N && j < N;
   const H = new Uint8Array(NN), wt = new Uint8Array(NN), bd = new Uint8Array(NN), rp = new Int8Array(NN).fill(-1), nearCage = (i, j, r) => Math.hypot(i + .5 - c, j + .5 - c) < r;
+  const Z = ph ? phZones(R, N) : null, hsA = new Uint8Array(NN); let hs = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (i < 1 || j < 1 || i >= N - 1 || j >= N - 1) bd[id(i, j)] = 1;   // borda: mata fechada
   // platôs altos (cada um junta 2 a 4 retângulos), longe do meio
-  if (!flat){ const np = N >= 38 ? 4 : 3, a0 = R() * 6.283;
-    for (let p = 0; p < np; p++){ const a = a0 + p * 6.283 / np + (R() - .5) * .7, dist = N * (.25 + R() * .1), pcx = c + Math.cos(a) * dist, pcy = c + Math.sin(a) * dist, nr = 2 + Math.floor(R() * 3);
+  if (!flat){ const hz = [0, 3, 4], np = ph ? 6 : N >= 38 ? 4 : 3, a0 = R() * 6.283;
+    for (let p = 0; p < np; p++){ const a = ph ? Z.ctr[hz[p % 3]].a + (p < 3 ? -.28 : .3) + (R() - .5) * .2 : a0 + p * 6.283 / np + (R() - .5) * .7, dist = ph ? N * (p < 3 ? .27 + R() * .05 : .37 + R() * .05) : N * (.25 + R() * .1), pcx = c + Math.cos(a) * dist, pcy = c + Math.sin(a) * dist, nr = 2 + Math.floor(R() * 3);
       for (let r = 0; r < nr; r++){ const w = 4 + Math.floor(R() * 5), h = 3 + Math.floor(R() * 4), x0 = Math.round(pcx + (R() - .5) * 5 - w / 2), y0 = Math.round(pcy + (R() - .5) * 4 - h / 2);
         for (let i = Math.max(3, x0); i < Math.min(N - 3, x0 + w); i++) for (let j = Math.max(3, y0); j < Math.min(N - 3, y0 + h); j++) H[id(i, j)] = 1; } }
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (nearCage(i, j, 6.5)) H[id(i, j)] = 0;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (nearCage(i, j, 6.5) || (Z && (Z.z[id(i, j)] === 1 || Z.z[id(i, j)] === 2 || Z.z[id(i, j)] === 5 || Z.road[id(i, j)]))) H[id(i, j)] = 0;
     for (let pass = 0; pass < 3; pass++) for (let i = 1; i < N - 1; i++) for (let j = 1; j < N - 1; j++){ let n = 0; for (const [a, b] of PQD4) n += H[id(i + a, j + b)]; const k = id(i, j);
-      if (H[k] && n < 2) H[k] = 0; else if (!H[k] && n >= 3 && !nearCage(i, j, 6.5) && i >= 3 && j >= 3 && i < N - 3 && j < N - 3) H[k] = 1; } }
+      if (H[k] && n < 2) H[k] = 0; else if (!H[k] && n >= 3 && !nearCage(i, j, 6.5) && i >= 3 && j >= 3 && i < N - 3 && j < N - 3 && !(Z && Z.road[k])) H[k] = 1; } }
   // lago (oval, no nível de baixo, longe do paredão e do meio)
-  for (let l = 0, at = 0, nl = flat ? 1 : N >= 36 ? 2 : 1; l < nl && at < 80; at++){ const x = 4 + R() * (N - 8), y = 4 + R() * (N - 8), rr = 1.6 + R() * 1.3; if (Math.hypot(x - c, y - c) < 9.5) continue;
+  for (let l = 0, at = 0, nl = flat ? 1 : N >= 36 ? 2 : 1; l < nl && at < 80; at++){ const bc = Z && !l ? Z.ctr[5] : null, x = bc ? bc.x + Math.cos(bc.a) * 2 + (R() - .5) * 3 : 4 + R() * (N - 8), y = bc ? bc.y + Math.sin(bc.a) * 2 + (R() - .5) * 3 : 4 + R() * (N - 8), rr = bc ? 2.6 + R() * .9 : 1.6 + R() * 1.3; if (Z && l && Z.z[id(Math.floor(x), Math.floor(y))] !== 0) continue; if (Math.hypot(x - c, y - c) < 9.5) continue;
     let ok = true; for (let i = Math.floor(x - rr - 3); i <= x + rr + 3 && ok; i++) for (let j = Math.floor(y - rr - 3); j <= y + rr + 3; j++){ if (!inb(i, j) || (H[id(i, j)] && Math.hypot(i + .5 - x, j + .5 - y) < rr + 2.5)){ ok = false; break; } }
     if (!ok) continue;
-    for (let i = Math.floor(x - rr * 1.3); i <= x + rr * 1.3; i++) for (let j = Math.floor(y - rr); j <= y + rr; j++) if (inb(i, j) && !bd[id(i, j)] && Math.hypot((i + .5 - x) / 1.25, j + .5 - y) < rr) wt[id(i, j)] = 1;
+    for (let i = Math.floor(x - rr * 1.3); i <= x + rr * 1.3; i++) for (let j = Math.floor(y - rr); j <= y + rr; j++) if (inb(i, j) && !bd[id(i, j)] && !(Z && Z.road[id(i, j)]) && Math.hypot((i + .5 - x) / 1.25, j + .5 - y) < rr) wt[id(i, j)] = 1;
     l++; }
   // rampas de 2 casas na beira de cada platô
   const comp = new Int16Array(NN).fill(-1), comps = [];
@@ -1275,31 +1383,38 @@ function pqTry(R, N, flat){
       if (mine.some(q => Math.hypot(q[0] % N - x, ((q[0] / N) | 0) - y) < 7)) continue;
       rp[r] = rp[r2] = cd[2]; mine.push(cd); ramps.push(cd); }
     if (!mine.length) for (const k of L2) H[k] = 0; }
-  const wk = new Uint8Array(NN); for (let k = 0; k < NN; k++) wk[k] = !bd[k] && !wt[k] ? 1 : 0;
+  if (Z) hs = phHouses(R, N, Z, (i, j, core) => inb(i, j) && !bd[id(i, j)] && !wt[id(i, j)] && !H[id(i, j)] && rp[id(i, j)] < 0 && !(core && Z.road[id(i, j)]), hsA);
+  const wk = new Uint8Array(NN); for (let k = 0; k < NN; k++) wk[k] = !bd[k] && !wt[k] && !hsA[k] ? 1 : 0;
   const free = k => wk[k] && rp[k] < 0;
   // mato alto: manchas de 4 a 12 casas, no mesmo nível
   const bush = new Set(), bushA = new Uint8Array(NN), nb = Math.round(NN / 70);
-  for (let b = 0, at = 0; b < nb && at < nb * 25; at++){ const i = 2 + Math.floor(R() * (N - 4)), j = 2 + Math.floor(R() * (N - 4)), k0 = id(i, j); if (!free(k0) || nearCage(i, j, 5.5)) continue;
+  for (let b = 0, at = 0; b < nb && at < nb * 25; at++){ const i = 2 + Math.floor(R() * (N - 4)), j = 2 + Math.floor(R() * (N - 4)), k0 = id(i, j); if (!free(k0) || nearCage(i, j, 5.5) || (Z && (Z.road[k0] || Z.z[k0] === 1 || Z.z[k0] === 5))) continue;
     const lvl = H[k0], cells = [k0], sz = 4 + Math.floor(R() * 9);
     for (let q = 0; q < 50 && cells.length < sz; q++){ const a = cells[Math.floor(R() * cells.length)], [di, dj] = PQD4[Math.floor(R() * 4)], bi = a % N + di, bj = ((a / N) | 0) + dj; if (!inb(bi, bj)) continue; const k = id(bi, bj);
-      if (free(k) && H[k] === lvl && !nearCage(bi, bj, 5) && !cells.includes(k)) cells.push(k); }
+      if (free(k) && H[k] === lvl && !(Z && Z.road[k]) && !nearCage(bi, bj, 5) && !cells.includes(k)) cells.push(k); }
     for (const k of cells){ bushA[k] = 1; bush.add(ck(k % N, (k / N) | 0)); } b++; }
   // árvores (a copa esconde), pedras, tocos e moitas (o Disfarce imita esses três)
   const obs = [], blk = new Uint8Array(NN), occ = [];
-  const place = (k, n, minD, okF) => { for (let q = 0, at = 0; q < n && at < n * 40; at++){ const i = 1 + Math.floor(R() * (N - 2)), j = 1 + Math.floor(R() * (N - 2)), kk = id(i, j);
-      if (!free(kk) || blk[kk] || nearCage(i, j, 4.6) || (okF && !okF(kk))) continue;
+  const place = (k, n, minD, okF) => { for (let q = 0, at = 0; q < n && at < n * 40 + (ph ? 900 : 0); at++){ const i = 1 + Math.floor(R() * (N - 2)), j = 1 + Math.floor(R() * (N - 2)), kk = id(i, j);
+      if (!free(kk) || blk[kk] || nearCage(i, j, 4.6) || (okF && !okF(kk)) || (Z && Z.road[kk])) continue;
       let nr = false; for (let a = -1; a <= 1 && !nr; a++) for (let b2 = -1; b2 <= 1; b2++){ if (inb(i + a, j + b2) && rp[id(i + a, j + b2)] >= 0){ nr = true; break; } } if (nr) continue;   // não tampa rampa
-      const x = i + .3 + R() * .4, y = j + .3 + R() * .4; if (occ.some(o => Math.hypot(o[0] - x, o[1] - y) < minD)) continue;
+      const ct = PQR[k] > .42 && k[0] === 'q', x = ct ? i + .5 : i + .3 + R() * .4, y = ct ? j + .5 : j + .3 + R() * .4; if (occ.some(o => Math.hypot(o[0] - x, o[1] - y) < minD)) continue;
       occ.push([x, y]); obs.push({ k, x, y, r:k === 'tree' ? .3 : PQR[k], pq:1 }); blk[kk] = 1; q++; } };
-  place('tree', Math.round(NN / 34), 2.1, kk => !bushA[kk] || R() < .3);
-  place('prock', Math.round(NN / 120), 1.8); place('pstump', Math.round(NN / 150), 1.8); place('pbush', Math.round(NN / 120), 1.8, kk => !bushA[kk]); place('plog', Math.round(NN / 200), 1.8, kk => !bushA[kk]); place('pmush', Math.round(NN / 200), 1.6);
+  if (Z){ const TZ = [1, .12, .16, .5, .35, .08]; place('tree', Math.round(NN / 46), 2.1, kk => R() < TZ[Z.z[kk]] && (!bushA[kk] || R() < .3));
+    const cnt = [0, 0, 0, 0, 0, 0]; for (let k = 0; k < NN; k++) if (free(k) && !Z.road[k]) cnt[Z.z[k]]++;
+    const old = { prock:[0, 3, 4, 5], pstump:[0, 2, 3], pbush:[0, 1, 2, 3, 4], plog:[0, 3], pmush:[0, 4] };
+    const todo = []; for (const k in PHO){ const z = PHZK[PHO[k].z], nk = Object.values(PHO).filter(o => o.z === PHO[k].z).length; todo.push([k, Math.max(2, Math.round(cnt[z] / (z ? PHD : 60) / nk * (PHO[k].g ? .7 : 1))), [z]]); }
+    for (const k in old) todo.push([k, Math.round(old[k].reduce((a, z) => a + cnt[z], 0) / 105), old[k]]);
+    todo.sort((a, b) => PQR[b[0]] - PQR[a[0]]); for (const ps of [0, 1]) for (const [k, n, zs] of todo) place(k, ps ? n - 2 : 2, ps ? (PHO[k] && PHO[k].g ? 1.9 : 1.5) : 1.2, kk => zs.includes(Z.z[kk]) && (k !== 'pbush' || !bushA[kk])); }   // primeiro dois de cada, para nenhum faltar; depois o resto
+  else { place('tree', Math.round(NN / 34), 2.1, kk => !bushA[kk] || R() < .3);
+  place('prock', Math.round(NN / 120), 1.8); place('pstump', Math.round(NN / 150), 1.8); place('pbush', Math.round(NN / 120), 1.8, kk => !bushA[kk]); place('plog', Math.round(NN / 200), 1.8, kk => !bushA[kk]); place('pmush', Math.round(NN / 200), 1.6); }
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++){ const k = id(i, j); if (!wk[k] || nearCage(i, j, PQ.cageR + .35)) blk[k] = 1; }
   // lugares das Pokébolas: alguns no alto, todos longe da jaula e uns dos outros
   const spots = [];
   for (let pass = 0; pass < 2; pass++) for (let at = 0; at < 900 && spots.length < (pass ? 14 : 5); at++){ const i = 2 + Math.floor(R() * (N - 4)), j = 2 + Math.floor(R() * (N - 4)), k = id(i, j);
     if (!free(k) || blk[k] || bushA[k] || nearCage(i, j, 8) || (!pass && !H[k])) continue; const x = i + .5, y = j + .5; if (spots.some(s => Math.hypot(s[0] - x, s[1] - y) < (N >= 36 ? 6 : 5.2))) continue; spots.push([x, y]); }
   if (spots.length < 8) return null;
-  const L = { N, H, wk, rp, wt, bd, bush, bushA, obs, blk, spots, cage:{ x:c, y:c }, trees:obs.filter(o => o.k === 'tree') };
+  const L = { N, H, wk, rp, wt, bd, bush, bushA, obs, blk, spots, Z, hs, hsA, cage:{ x:c, y:c }, trees:obs.filter(o => o.k === 'tree') };
   // dá para chegar em (quase) tudo a partir da jaula?
   const B = pqBFS(L, id(Math.floor(c), Math.floor(c + PQ.cageR + 1)));
   let tot = 0, got = 0; for (let k = 0; k < NN; k++) if (wk[k] && !blk[k]){ tot++; if (B.dist[k] >= 0) got++; }
@@ -1308,7 +1423,7 @@ function pqTry(R, N, flat){
   const cover = [];
   for (let k = 0; k < NN; k++) if (bushA[k] && !blk[k] && B.dist[k] >= 0) cover.push({ x:k % N + .5, y:((k / N) | 0) + .5, q:3 });
   for (const t of L.trees){ const x = t.x, y = t.y - .66, i = Math.floor(x), j = Math.floor(y); if (inb(i, j) && B.dist[id(i, j)] >= 0 && !blk[id(i, j)]) cover.push({ x, y, q:3, tree:1 }); }
-  for (const o of obs) if (o.k !== 'tree') for (const [a, b2] of PQD4){ const i = Math.floor(o.x) + a, j = Math.floor(o.y) + b2; if (!inb(i, j)) continue; const k = id(i, j); if (free(k) && !blk[k] && B.dist[k] >= 0 && !nearCage(i, j, 5)) cover.push({ x:i + .5, y:j + .5, q:1.5, prop:o.k }); }
+  for (const o of obs) if (o.k !== 'tree') for (const [a, b2] of PQD4){ const i = Math.floor(o.x) + a, j = Math.floor(o.y) + b2; if (!inb(i, j)) continue; const k = id(i, j); if (free(k) && !blk[k] && B.dist[k] >= 0 && !nearCage(i, j, 5)) cover.push({ x:i + .5, y:j + .5, q:ph ? 3.2 : 1.5, prop:o.k }); }
   L.cover = cover; return L; }
 // ---------- regras ----------
 const pqHigh = u => { const L = G.pqL, c = pqCell(u.x, u.y); return !!L && c >= 0 && L.H[c] === 1 && L.rp[c] < 0; };
@@ -1346,7 +1461,7 @@ function pqClamp(u, ox, oy){ const L = G.pqL; if (!L) return; const cg = L.cage,
   u.x = ox; u.y = oy; u.vx = u.vy = 0; }
 function pqPut(u, x, y){ u.x = x; u.y = y; u._sx = x; u._sy = y; u.vx = u.vy = 0; u._fpx = undefined; u.mt = null; if (u.ai) u.ai.path = null; }
 // começo da partida: quem pega em cada rodada (as pessoas primeiro, uma por rodada; a 1ª rodada é dos bots para você aprender escondendo)
-function pqMatchInit(){ const n = G.units.length, ns = (G.pqVira ? PQ.vira.nSeek : PQ.nSeek)(n), R = Math.min(4, Math.ceil(n / ns)), shuf = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+function pqMatchInit(){ const n = G.units.length, ns = (G.pqPH ? PQ.ph : G.pqVira ? PQ.vira : PQ).nSeek(n), R = Math.min(4, Math.ceil(n / ns)), shuf = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
   const L = shuf(G.units.filter(u => u.human)).concat(shuf(G.units.filter(u => !u.human))).map(u => G.units.indexOf(u)), seek = Array.from({ length:R }, () => []);
   L.forEach((i, k) => { for (let q = 0; q < R; q++){ const r = (k + q + (R > 1 ? 1 : 0)) % R; if (seek[r].length < ns){ seek[r].push(i); break; } } });
   for (const S of seek) while (S.length < ns){ const i = L[Math.floor(Math.random() * L.length)]; if (!S.includes(i)) S.push(i); }
@@ -1355,7 +1470,7 @@ function pqRoles(){ const seek = new Set((G.pqSeek || [[0]])[(G.round - 1) % Mat
   G.units.forEach((u, i) => { pqKit(u, seek.has(i) ? 1 : 0); Object.assign(u, { pqC:false, pqD:0, pqDT:0, pqRun:0, pqInv:0, pqRv:0, pqBl:0, pqI:0, pqF:0, pqTp:0, pqHero:false, pqFT:0, pqDash:null, _fpx:undefined });
     if (u.ai) Object.assign(u.ai, { path:null, mode:null, spot:null, mem:{}, last:null, ball:null, ballAt:0, seenT:G.t, relo:0 }); });
   const nH = G.units.filter(u => !u.pqR).length;
-  Object.assign(G, { pqHide:PQ.hide, pqT:G.pqVira ? PQ.vira.time : PQ.time, pqN:0, pqGoal:(G.pqVira ? PQ.vira.goal : PQ.goal)(G.units.length), pqB:[], pqBQ:[], pqUsed:[], pqFp:[], pqRad:[], pqRadT:PQ.radar, pqPg:[], pqDc:[], pqSd:[], pqOl:0, pqSv:0, pqWin:null, pqWhy:'', pqHeroAnn:false });
+  Object.assign(G, { pqHide:G.pqPH ? PQ.ph.hide : PQ.hide, pqT:(G.pqPH ? PQ.ph : G.pqVira ? PQ.vira : PQ).time, pqN:0, pqGoal:(G.pqPH ? PQ.ph : G.pqVira ? PQ.vira : PQ).goal(G.units.length), pqB:[], pqBQ:[], pqUsed:[], pqFp:[], pqRad:[], pqRadT:(G.pqPH ? PQ.ph : PQ).radar, pqPg:[], pqDc:[], pqSd:[], pqOl:0, pqSv:0, pqWin:null, pqWhy:'', pqHeroAnn:false });
   for (let k = 0, nb = PQ.nBall(nH); k < nb; k++) pqSpawnBall(true); }
 function pqSpawn(u){ const cg = G.pqL.cage;
   if (u.pqR){ const S = G.units.filter(e => e.pqR), i = S.indexOf(u); return [cg.x + (i - (S.length - 1) / 2) * 1.3, cg.y + PQ.cageR + .9]; }
@@ -1474,7 +1589,7 @@ function pqStep(dt){ if (G.map !== 'pq' || G.phase !== 'play' || !G.pqL) return;
   if (sv){ if (G.pqSv <= 0) feed(`🔔 ${sv.name} está salvando os presos!`, '#ffd23f'); G.pqSv += dt / PQ.saveT; sv.pqRv = Math.max(sv.pqRv, .4); sv.pqD = 0; if (G.pqSv >= 1) pqFreeAll(sv, caged, S); }
   else G.pqSv = Math.max(0, G.pqSv - dt * 1.5);
   // radar: um círculo perto de cada escondido livre (ninguém fica parado o jogo todo)
-  if (hunt && G.pqRadT <= 0){ G.pqRadT = PQ.radar; const fr = H.filter(u => !u.pqC); G.pqRad = fr.map(u => { const a = rnd(0, 6.283), r = rnd(.6, PQ.radarR * .65); return { x:u.x + Math.cos(a) * r, y:u.y + Math.sin(a) * r, r:PQ.radarR, t:PQ.radarDur }; });
+  if (hunt && G.pqRadT <= 0){ G.pqRadT = (G.pqPH ? PQ.ph : PQ).radar; const fr = H.filter(u => !u.pqC); G.pqRad = fr.map(u => { const a = rnd(0, 6.283), r = rnd(.6, PQ.radarR * .65); return { x:u.x + Math.cos(a) * r, y:u.y + Math.sin(a) * r, r:PQ.radarR, t:PQ.radarDur }; });
     if (fr.length) feed('📡 Radar! Os pegadores viram uma área perto de cada escondido. Mude de lugar!', '#7fd8ff'); }
   for (const c of G.pqRad) c.t -= dt; G.pqRad = G.pqRad.filter(c => c.t > 0);
   // último livre: modo herói
@@ -1621,7 +1736,7 @@ function pqPar(P){ G.pqB = P.b.map(a => ({ x:a[0], y:a[1], p:a[2] })); Object.as
   G.pqFp = P.fp ? P.fp.map(a => ({ x:a[0], y:a[1], a:a[2], t:(G.playT || 0) - a[3], s:a[4] })) : []; }
 // ---------- textos ----------
 function pqCountSub(){ const me = G.me, r = me && me.pqR ? 1 : 0, sk = G.units.filter(u => u.pqR).map(u => u.name).join(' e '), ks = PQK[r].map((id, i) => `${keyName(curKeys()[i])} ${SK[id].n.toLowerCase()}`).join(' · ');
-  return `Rodada ${G.round} de ${G.pqRounds || '?'} · 🙈 Pique-Esconde<br><span style="color:${r ? '#ff8a8a' : '#9be36a'}">${r ? '🔦 Você é o PEGADOR: encoste em quem se esconde' : '🙈 Você se ESCONDE · pegador: ' + sk}</span><br><span>${ks}</span>${G.pqVira ? '<br><span style="color:#ffb070">🐕 Quem é pego vira Growlithe · os Dittos vencem se alguém sobrar até o fim</span>' : ''}`; }
+  return `Rodada ${G.round} de ${G.pqRounds || '?'} · ${pqNm()}<br><span style="color:${r ? '#ff8a8a' : '#9be36a'}">${r ? '🔦 Você é o PEGADOR: encoste em quem se esconde' : '🙈 Você se ESCONDE · pegador: ' + sk}</span><br><span>${ks}</span>${G.pqVira ? '<br><span style="color:#ffb070">🐕 Quem é pego vira Growlithe · os Dittos vencem se alguém sobrar até o fim</span>' : ''}`; }
 // ---------- desenho ----------
 const PQC = { key:'', c:null, px:0 }, PQBG = { px:0, pat:null }, PQM = { key:'', c:null }, FOGC = document.createElement('canvas');
 function pqTuft(g, X, Y, P, h){ const r = P * (.62 + h * .3); for (const [cl, k, ox, oy] of [['#0d2012', 1.08, 0, .06], ['#16381c', .95, 0, 0], ['#214f28', .66, -.12, -.14], ['#2d6633', .3, -.22, -.26]]){ g.fillStyle = cl; g.beginPath(); g.arc(X + ox * r, Y + oy * r, r * k, 0, 7); g.fill(); } }
@@ -1631,8 +1746,9 @@ function pqPaint(L, P){ const N = L.N, c = document.createElement('canvas'); c.w
     if (L.bd[k]){ g.fillStyle = '#12241a'; g.fillRect(X, Y, P + 1, P + 1); continue; }
     if (L.wt[k]){ g.fillStyle = '#1f5674'; g.fillRect(X, Y, P + 1, P + 1); continue; }
     if (L.rp[k] >= 0) continue;
-    const v = (hsh(i, j) - .5) * 14, w = (hsh(i + 91, j) - .5) * 8, cc = L.H[k] ? [104 + v, 136 + v + w, 66 + v * .5] : [48 + v, 94 + v + w, 46 + v * .5];
+    const v = (hsh(i, j) - .5) * 14, w = (hsh(i + 91, j) - .5) * 8, zc = L.Z && phColor(L, k, i, j, L.H[k]), cc = zc ? zc : L.H[k] ? [104 + v, 136 + v + w, 66 + v * .5] : [48 + v, 94 + v + w, 46 + v * .5];
     g.fillStyle = `rgb(${cc[0] | 0},${cc[1] | 0},${cc[2] | 0})`; g.fillRect(X, Y, P + 1, P + 1);
+    if (zc && (L.Z.z[k] === 5 || L.Z.road[k])) continue;
     g.strokeStyle = L.H[k] ? 'rgba(160,190,100,.5)' : 'rgba(90,150,70,.45)'; g.lineWidth = Math.max(1, P * .03); g.beginPath();
     for (let q = 0; q < 3; q++){ const bx = X + P * hsh(i + q, j * 7), by = Y + P * (.15 + .8 * hsh(i * 5, j + q * 3)); g.moveTo(bx, by); g.lineTo(bx - P * .04, by - P * .12); g.moveTo(bx, by); g.lineTo(bx + P * .05, by - P * .1); } g.stroke();
     const h = hsh(i * 3 + 7, j * 5 + 1);
@@ -1640,6 +1756,7 @@ function pqPaint(L, P){ const N = L.N, c = document.createElement('canvas'); c.w
     else if (h > .92){ g.fillStyle = 'rgba(160,160,150,.65)'; g.beginPath(); g.ellipse(X + P * .5, Y + P * .6, P * .09, P * .055, 0, 0, 7); g.fill(); } }
   g.fillStyle = 'rgba(15,40,12,.35)'; for (let k = 0; k < NN; k++) if (L.bushA[k]) g.fillRect(k % N * P, ((k / N) | 0) * P, P, P);
   { const X = L.cage.x * P, Y = L.cage.y * P, gr = g.createRadialGradient(X, Y, P, X, Y, P * 3.8); gr.addColorStop(0, 'rgba(150,120,80,.8)'); gr.addColorStop(.7, 'rgba(140,110,70,.45)'); gr.addColorStop(1, 'rgba(140,110,70,0)'); g.fillStyle = gr; g.beginPath(); g.arc(X, Y, P * 3.8, 0, 7); g.fill(); }
+  if (L.Z) phGround(g, L, P);
   for (let k = 0; k < NN; k++){ if (!L.wt[k]) continue; const i = k % N, j = (k / N) | 0, X = i * P, Y = j * P;
     g.strokeStyle = 'rgba(160,210,235,.28)'; g.lineWidth = Math.max(1, P * .04); g.beginPath(); g.arc(X + P * hsh(i, j), Y + P * hsh(j, i), P * .25, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
     g.fillStyle = 'rgba(205,190,140,.6)'; for (const [a, b] of PQD4){ if (L.wt[k + a + b * N]) continue; if (a === 1) g.fillRect(X + P * .86, Y, P * .14, P); else if (a === -1) g.fillRect(X, Y, P * .14, P); else if (b === 1) g.fillRect(X, Y + P * .86, P, P * .14); else g.fillRect(X, Y, P, P * .14); }
@@ -1667,10 +1784,10 @@ function pqBg(){ const P = PQC.px || 40;
     for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++){ const h = hsh(i + 50, j + 50), X = (i + .5 + (h - .5) * .4) * P, Y = (j + .5 + (hsh(j, i + 9) - .5) * .4) * P; for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) pqTuft(g, X + ox, Y + oy, P, h); }
     PQBG.pat = cx.createPattern(c, 'repeat'); }
   PQBG.pat.setTransform(new DOMMatrix().translate(sx(0), sy(0)).scale(T / P)); cx.fillStyle = PQBG.pat; cx.fillRect(-20, -20, W + 40, H + 40); }
-function pqFloor(){ const L = G.pqL; if (!L) return; const px = clamp(Math.round(T), 16, 48), key = G.seed + ':' + L.N + ':' + px;
+function pqFloor(){ const L = G.pqL; if (!L) return; const px = clamp(Math.round(T), 16, 48), key = G.seed + ':' + L.N + ':' + px + (L.Z ? 'h' : '');
   if (PQC.key !== key){ PQC.key = key; PQC.px = px; PQC.c = pqPaint(L, px); }
   const s = T / PQC.px; cx.imageSmoothingEnabled = true; cx.drawImage(PQC.c, sx(0), sy(0), PQC.c.width * s, PQC.c.height * s); cx.imageSmoothingEnabled = false; }
-function pqProp(k, x, y){ const X = sx(x), Y = sy(y), h = hsh(Math.floor(x * 5), Math.floor(y * 5));
+function pqProp(k, x, y){ if (PHO[k]) return phBlit(k, x, y); const X = sx(x), Y = sy(y), h = hsh(Math.floor(x * 5), Math.floor(y * 5));
   if (k === 'pbush'){ const r = T * .3; for (const [cl, kk, oy] of [['#1d4a1c', 1.12, 0], ['#2f7027', 1, -.04], ['#3f8e33', .7, -.12], ['#5cad46', .32, -.2]]){ cx.fillStyle = cl; cx.beginPath();
       for (const [a, b, s] of [[0, -.55, 1], [-.6, -.25, .8], [.6, -.25, .8], [-.3, -.95, .7], [.35, -.9, .7]]){ const px = X + a * r, py = Y + b * r + oy * T, rr = r * s * kk * .8; cx.moveTo(px + rr, py); cx.arc(px, py, rr, 0, 7); } cx.fill(); }
     if (h < .4){ cx.fillStyle = '#e85a6a'; for (let q = 0; q < 3; q++){ cx.beginPath(); cx.arc(X + (q - 1) * r * .5, Y - r * (.7 + (q % 2) * .3), T * .035, 0, 7); cx.fill(); } } return; }
@@ -1699,9 +1816,9 @@ function pqUnit(u){ const me = G.me; if (G.phase === 'roundEnd' || G.phase === '
   const ally = (u.pqR ? 1 : 0) === (me.pqR ? 1 : 0), k = PQPK[u.pqD] || 'pbush';
   if (k === 'tree') drawObstacle({ k, x:u.x, y:u.y, r:.3 }); else { cx.fillStyle = 'rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(sx(u.x), sy(u.y) + T * .12, T * PQR[k], T * PQR[k] * .4, 0, 0, 7); cx.fill(); pqProp(k, u.x, u.y); }
   if (ally){ cx.strokeStyle = u.col; cx.lineWidth = 2; cx.setLineDash([4, 4]); cx.beginPath(); cx.ellipse(sx(u.x), sy(u.y) + T * .12, T * .52, T * .22, 0, 0, 7); cx.stroke(); cx.setLineDash([]);
-    cx.font = `800 ${Math.max(10, T * .24)}px Nunito,system-ui,sans-serif`; cx.textAlign = 'center'; cx.fillStyle = u.col; cx.fillText(u === me ? 'você (transformado)' : u.name, sx(u.x), sy(u.y) - T * (k === 'tree' ? 2.4 : .8)); }
+    cx.font = `800 ${Math.max(10, T * .24)}px Nunito,system-ui,sans-serif`; cx.textAlign = 'center'; cx.fillStyle = u.col; cx.fillText((u === me ? 'você' : u.name) + ' · ' + (PQN[k] || ''), sx(u.x), sy(u.y) - T * (k === 'tree' ? 2.4 : PHO[k] ? PHO[k].h + .14 : .8)); }
   return true; }
-function pqCage(front){ const L = G.pqL, cg = L.cage, R = PQ.cageR, n = 16, X0 = sx(cg.x), Y0 = sy(cg.y), post = a => [sx(cg.x + Math.cos(a) * R), sy(cg.y + Math.sin(a) * R)];
+function pqCage(front){ if (G.pqPH){ if (!front) phFont(); return; } const L = G.pqL, cg = L.cage, R = PQ.cageR, n = 16, X0 = sx(cg.x), Y0 = sy(cg.y), post = a => [sx(cg.x + Math.cos(a) * R), sy(cg.y + Math.sin(a) * R)];
   if (!front){ cx.fillStyle = 'rgba(60,45,30,.35)'; cx.beginPath(); cx.arc(X0, Y0, R * T, 0, 7); cx.fill(); }
   cx.strokeStyle = '#6b4a2a'; cx.lineWidth = Math.max(2, T * .07);
   for (let q = 0; q < n; q++){ const a0 = q / n * 6.283, a1 = (q + 1) / n * 6.283; if ((Math.sin((a0 + a1) / 2) > 0) !== !!front) continue; const [x0, y0] = post(a0), [x1, y1] = post(a1);
@@ -1763,7 +1880,7 @@ function pqFog(){ const me = G.me, L = G.pqL; if (!me || !L || G.phase === 'menu
   for (const p of G.pqPg || []) pqPidgey(p);
   if (live && !side && !me.pqC && me.alive){ const still = Math.hypot(me.rvx || 0, me.rvy || 0) < .25, hid = me.pqD || (still && (inBush(me.x, me.y) || pqCanopy(me.x, me.y))), seen = me.pqRv > 0 || G.pqOl > 0;
     const tag = seen ? ['👀 à vista!', '#ff8a8a'] : me.pqInv > 0 ? ['👻 invisível', '#c4b5fd'] : hid ? ['🌿 escondido', '#9be36a'] : null;
-    if (tag){ const X = sx(me.x), Y = sy(me.y) - T * 1.7; cx.font = `800 ${Math.max(11, T * .26)}px Nunito,system-ui,sans-serif`; cx.textAlign = 'center'; cx.lineWidth = 3; cx.strokeStyle = 'rgba(0,0,0,.75)'; cx.strokeText(tag[0], X, Y); cx.fillStyle = tag[1]; cx.fillText(tag[0], X, Y); } }
+    if (tag){ const X = sx(me.x), Y = sy(me.y) - T * Math.max(1.7, me.pqD && PHO[PQPK[me.pqD]] ? PHO[PQPK[me.pqD]].h + .6 : 0); cx.font = `800 ${Math.max(11, T * .26)}px Nunito,system-ui,sans-serif`; cx.textAlign = 'center'; cx.lineWidth = 3; cx.strokeStyle = 'rgba(0,0,0,.75)'; cx.strokeText(tag[0], X, Y); cx.fillStyle = tag[1]; cx.fillText(tag[0], X, Y); } }
   if (live && side && me.pqBl > 0){ const g2 = cx.createRadialGradient(sx(me.x), sy(me.y), T * 1.2, sx(me.x), sy(me.y), Math.max(W, H) * .6); g2.addColorStop(0, 'rgba(120,90,50,0)'); g2.addColorStop(1, 'rgba(110,80,40,.8)'); cx.fillStyle = g2; cx.fillRect(0, 0, W, H); }
   if (live && side && G.pqOl > 0){ cx.fillStyle = `rgba(160,120,255,${.08 + .05 * Math.sin(G.t * 12)})`; cx.fillRect(0, 0, W, H); }
   if (G.phase === 'play' && side && G.pqHide > 0){ cx.fillStyle = 'rgba(2,4,8,.95)'; cx.fillRect(0, 0, W, H); cx.textAlign = 'center'; cx.fillStyle = '#ffd76a'; cx.font = `900 ${Math.min(72, W * .09)}px Nunito,system-ui,sans-serif`; cx.fillText('🙈 ' + Math.ceil(G.pqHide), W / 2, H / 2);
@@ -1772,10 +1889,11 @@ function pqArrows(){ const me = G.me; if (!me || G.phase !== 'play' || !G.pqL) r
   if (G.pqSv > 0 || (!me.pqR && G.units.some(u => u.pqC))) edgeArrow(G.pqL.cage.x, G.pqL.cage.y, '#ffd23f', G.pqSv > 0 ? '!' : '#'); }
 function pqMini(){ const L = G.pqL; if (!L || G.phase === 'menu') return; const N = L.N, s = Math.min(150, W * .24), m = s / N, x0 = W - s - 12, y0 = 56, me = G.me, side = me && me.pqR ? 1 : 0;
   if (PQM.key !== PQL.key || !PQM.c){ PQM.key = PQL.key; const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N);
-    for (let k = 0; k < N * N; k++){ const cl = L.bd[k] ? [20, 38, 26] : L.wt[k] ? [44, 95, 128] : L.rp[k] >= 0 ? [160, 150, 100] : L.bushA[k] ? [34, 72, 30] : L.H[k] ? [108, 136, 66] : [52, 92, 48]; im.data.set([cl[0], cl[1], cl[2], 255], k * 4); }
+    for (let k = 0; k < N * N; k++){ const cl = L.bd[k] ? [20, 38, 26] : L.wt[k] ? [44, 95, 128] : L.rp[k] >= 0 ? [160, 150, 100] : L.bushA[k] ? [34, 72, 30] : L.hsA[k] ? [196, 92, 74] : (L.Z && phColor(L, k, 3, 3, L.H[k])) || (L.H[k] ? [108, 136, 66] : [52, 92, 48]); im.data.set([cl[0], cl[1], cl[2], 255], k * 4); }
     for (const t of L.trees){ const k = Math.floor(t.y) * N + Math.floor(t.x); im.data.set([18, 50, 22, 255], k * 4); }
     g.putImageData(im, 0, 0); PQM.c = c; }
   cx.fillStyle = 'rgba(10,16,12,.8)'; cx.fillRect(x0 - 3, y0 - 3, s + 6, s + 6); cx.drawImage(PQM.c, x0, y0, s, s);
+  if (L.Z){ cx.font = `${Math.max(9, s * .085)}px system-ui`; cx.textAlign = 'center'; for (const q of [0, 2, 3, 4, 5]) cx.fillText(PHZ[q][1], x0 + L.Z.ctr[q].x * m, y0 + L.Z.ctr[q].y * m + 4); }
   const cg = L.cage; cx.strokeStyle = G.pqSv > 0 && Math.sin(G.t * 14) > 0 ? '#fff' : '#ffd23f'; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(x0 + cg.x * m, y0 + cg.y * m, PQ.cageR * m + 1, 0, 7); cx.stroke();
   if (side) for (const c of G.pqRad || []){ cx.strokeStyle = 'rgba(127,216,255,.85)'; cx.beginPath(); cx.arc(x0 + c.x * m, y0 + c.y * m, c.r * m, 0, 7); cx.stroke(); }
   for (const b of G.pqB || []){ cx.fillStyle = Math.sin(G.t * 8) > -.3 ? '#ff4d4d' : '#fff'; cx.beginPath(); cx.arc(x0 + b.x * m, y0 + b.y * m, 3.2, 0, 7); cx.fill(); }
@@ -1788,11 +1906,11 @@ function pqTop(){ const me = G.me, H = G.units.filter(u => !u.pqR), fr = H.filte
     (me && me.pqHero ? '<span style="color:#ffd23f">⭐ modo herói</span>' : '') + (G.pqSv > 0 && sk ? '<span class="warn">🔔 estão salvando na jaula!</span>' : me && me.pqC ? '<span>espere alguém encostar na cerca</span>' : '');
   $('#goldv').textContent = '⭐ ' + (me ? me.pqPts || 0 : 0); }
 function pqList(force){ const best = Math.max(0, ...G.units.map(u => u.pqPts || 0));
-  const html = '<div class="dgh">🙈 Pique-Esconde · ⭐ pontos</div>' + G.units.slice().sort((a, b) => (b.pqR ? 1 : 0) - (a.pqR ? 1 : 0) || (b.pqPts || 0) - (a.pqPts || 0)).map(u => `<div class="pc ${u.pqC ? 'dead' : ''}" style="--c:${u.col}"><img src="${IMG[u.sp] ? IMG[u.sp].por : ''}" alt=""><span class="nm"><span>${best > 0 && u.pqPts === best ? '👑 ' : ''}${u.name}</span><span>${u.pqR ? '🔦' : u.pqC ? '🔒' : '🙈'}</span></span>
+  const html = `<div class="dgh">${pqNm()} · ⭐ pontos</div>` + G.units.slice().sort((a, b) => (b.pqR ? 1 : 0) - (a.pqR ? 1 : 0) || (b.pqPts || 0) - (a.pqPts || 0)).map(u => `<div class="pc ${u.pqC ? 'dead' : ''}" style="--c:${u.col}"><img src="${IMG[u.sp] ? IMG[u.sp].por : ''}" alt=""><span class="nm"><span>${best > 0 && u.pqPts === best ? '👑 ' : ''}${u.name}</span><span>${u.pqR ? '🔦' : u.pqC ? '🔒' : '🙈'}</span></span>
     <span class="dgt"><span>${u.pqR ? 'pegador' : u.pqC ? 'na jaula' : 'escondido'}</span><b>⭐ ${u.pqPts || 0}</b></span>${u.emo ? `<span class="em">${u.emo.e}</span>` : ''}</div>`).join('');
   if (force || html !== hudList.last){ $('#plist').innerHTML = html; hudList.last = html; } }
 function pqGameOver(){ const rows = G.units.slice().sort((a, b) => (b.pqPts || 0) - (a.pqPts || 0) || b.wins - a.wins || (b.pqCaps || 0) - (a.pqCaps || 0)); rows.forEach((u, i) => u.place = i + 1); const w = rows[0];
-  $('#endT').textContent = !w ? 'Fim de jogo' : w === G.me ? 'Você venceu o Pique-Esconde!' : `${w.name} venceu o Pique-Esconde`;
+  $('#endT').textContent = !w ? 'Fim de jogo' : w === G.me ? `Você venceu o ${pqNm().slice(3)}!` : `${w.name} venceu o ${pqNm().slice(3)}`;
   $('#endTb').innerHTML = '<tr><th>#</th><th>Jogador</th><th>⭐ Pontos</th><th>🔦 Pegou</th><th>🔴 Pokébolas</th><th>📢 Salvou</th><th>Rodadas vencidas</th></tr>' +
     rows.map(u => `<tr><td>${u.place}º</td><td style="color:${u.col};font-weight:800">${u.name}</td><td>${u.pqPts || 0}</td><td>${u.pqCaps || 0}</td><td>${u.pqBalls || 0}</td><td>${u.pqSaves || 0}</td><td>${u.wins}</td></tr>`).join('');
   return { w, rows }; }
@@ -2535,7 +2653,7 @@ function newMatch(){
     G.units.forEach((u, i) => u.team = i);
   }
   if (CFG.map === 'fg') for (const u of G.units) fgKit(u);
-  if (CFG.map === 'pq'){ G.pqVira = !!CFG.pqv; pqMatchInit(); }   // Pique-Esconde: quem pega em cada rodada   // Fisgada: só a língua e 100 de vida
+  G.pqPH = CFG.map === 'pq' && CFG.cat === 'ph'; if (CFG.map === 'pq'){ G.pqVira = G.pqPH; pqMatchInit(); }   // Pique-Esconde: quem pega em cada rodada   // Fisgada: só a língua e 100 de vida
   if (NET.on) netStartMsg();
   G.round = 0; G.t = 0; G.kv = {}; G.rv = {}; G.diff = CFG.diff || 'normal'; { const L = ['easy','normal','hard'], ds = G.units.filter(u => !u.human).map(u => L.indexOf(u.diff || G.diff)); G.rewDiff = ds.length ? L[Math.floor(ds.reduce((a, b) => a + b, 0) / ds.length)] : G.diff; }   // moedas: pela média dos bots G.ranked = NET.on && CFG.ranked !== false;
   G.me.uid = AUTH.user ? AUTH.user.id : null; if (NET.on) for (const c of NET.peers) if (c.u) c.u.uid = c.uid || null;
@@ -2547,10 +2665,10 @@ function newMatch(){
   $('#bar').hidden = false;
   buildBar(); buildEmotes(); startRound(); if (NET.on && NET.host) roomsTrack();
 }
-const MAPFEED = { pq:'Pique-Esconde: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: uma ilha afunda de cada vez (a que pisca é a próxima).', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
+const MAPFEED = { ph:'Prop Hunt: você tem 20 s para se espalhar. Mire num objeto e use a Transformação (W) para virar ele; fique parado do lado de outros iguais. Quem é achado vira Growlithe. Abra as 🔴 Pokébolas ou sobreviva até o fim!', pq:'Pique-Esconde: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: uma ilha afunda de cada vez (a que pisca é a próxima).', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
 function startRound(){
   if (G.randMap && G.round >= 1){ const op = G.randMap.filter(m => m !== G.lastPm), pm = pick(op.length ? op : G.randMap); G.lastPm = pm; G.matchMap = pm === 'fl' ? pick(['fl','flr']) : pm; }
-  G.round++; G.map = G.matchMap || 'sq'; { const n = G.units.filter(u => !u.out).length; SIZE = G.map === 'gb' ? (n <= 4 ? 26 : n <= 6 ? 30 : 34) : sizeFor(n) + (isRd() ? 2 : 0) + (isShip() ? 8 : 0) - (G.map === 'dg' ? 2 : 0); if (G.map === 'fg') SIZE = 24; if (G.map === 'pq') SIZE = n <= 4 ? 32 : n <= 6 ? 36 : 40; } G.dirty = true; camera(true); G.step = 0; G.shrinkIn = SHRINK;
+  G.round++; G.map = G.matchMap || 'sq'; { const n = G.units.filter(u => !u.out).length; SIZE = G.map === 'gb' ? (n <= 4 ? 26 : n <= 6 ? 30 : 34) : sizeFor(n) + (isRd() ? 2 : 0) + (isShip() ? 8 : 0) - (G.map === 'dg' ? 2 : 0); if (G.map === 'fg') SIZE = 24; if (G.map === 'pq') SIZE = (n <= 4 ? 32 : n <= 6 ? 36 : 40) + (G.pqPH ? n <= 4 ? 12 : n <= 6 ? 14 : 16 : 0); } G.dirty = true; camera(true); G.step = 0; G.shrinkIn = SHRINK;
   G.R = SIZE / 2 + .45; G.pat = isZona() || isPb() ? 'anel' : pickPat(G.map); G.seed = 1 + Math.floor(Math.random() * 1e9); buildStages(); G.decals = []; G.picks = []; G.oranT = 12; G.drop = null; G.dropN = 0; G.tent = null; G.tentCd = 12; G.sdT = 3; G.dmgMul = G.map === 'gb' ? 3 : 1; if (G.map === 'gb') G.shrinkIn = 30; makeObstacles(); if (G.map === 'pq') pqRoles();
   G.shots = []; G.zones = []; G.marks = []; G.waves = []; G.decoys = []; G.portals = []; G.chains = []; G.falling = []; G.fx = []; G.txt = [];
   const live = G.units.filter(u => !u.out), n = live.length, off = Math.random() * Math.PI * 2;
@@ -2573,7 +2691,7 @@ function startRound(){
   if (G.round > 1 && newMap) feed(`🎲 Mapa da rodada ${G.round}: ${MAPN[G.map] || MAPN.fl}`, '#ffd76a');
   if (newMap && (G.map === 'fl' || G.map === 'flr')) feed('Floresta: árvores e pedras mudam de lugar a cada rodada. O Alakazam troca de lugar com elas.', '#7fd36a');
   else if (G.round === 1 && isPb()) feed('Pokébol: empurre a bola até o gol do outro time com golpes e com o corpo!', '#ffd23f');
-  else if (newMap && MAPFEED[G.map]) feed(MAPFEED[G.map], '#9fd8ff');
+  else if (newMap && MAPFEED[G.map]) feed(G.pqPH && G.map === 'pq' ? MAPFEED.ph : MAPFEED[G.map], '#9fd8ff');
   if (G.round === 1 && teamOn()) feed('Seu time é o AZUL (nome e anel azuis). Os inimigos são os VERMELHOS.', TEAMCOL[0][0]);
   else if (G.round === 1 && G.map !== 'pq') feed(G.map === 'rd' ? 'Mapa redondo: cuidado com o gelo do Lapras (golpes nele o deixam furioso)' : G.map === 'vt' ? 'Mapa dos Voltorbs: 1 a 4 por rodada, rebatem tudo' : 'Mapa quadrado: o Voltorb rebate tudo e explode quando enche', '#9fd8ff');
   if (G.map === 'vt') feed(VOLTLINE[G.nvolt][0], G.nvolt === 4 ? '#ff5d5d' : '#ffe066');
@@ -3849,7 +3967,7 @@ function drawTransition(){ const now = performance.now() / 1000; if (G.phase !==
   if (TRN.cnt && G.phase === 'count' && k > .25){ const a = Math.min(1, (k - .25) / .4), fs = Math.min(64, W * .11);   // título da rodada
     cx.globalAlpha = a; cx.textAlign = 'center'; cx.lineJoin = 'round'; cx.font = `400 ${fs}px 'Lilita One','Arial Black',system-ui,sans-serif`; cx.lineWidth = fs * .16; cx.strokeStyle = '#1a1a1a';
     const ty = cy + R * 1.5 + fs * .95; cx.strokeText(`Rodada ${G.round}`, W / 2, ty); cx.fillStyle = '#ffd23f'; cx.fillText(`Rodada ${G.round}`, W / 2, ty);
-    cx.font = `800 ${fs * .36}px Nunito,system-ui,sans-serif`; cx.lineWidth = fs * .08; const mn = 'mapa ' + (MAPNAME[G.map] || ''), my = ty + fs * .62; cx.strokeText(mn, W / 2, my); cx.fillStyle = '#1a1a1a'; cx.strokeStyle = '#f2f2f2'; cx.strokeText(mn, W / 2, my); cx.fillText(mn, W / 2, my); cx.globalAlpha = 1; } }
+    cx.font = `800 ${fs * .36}px Nunito,system-ui,sans-serif`; cx.lineWidth = fs * .08; const mn = 'mapa ' + (G.pqPH && G.map === 'pq' ? 'do Prop Hunt' : MAPNAME[G.map] || ''), my = ty + fs * .62; cx.strokeText(mn, W / 2, my); cx.fillStyle = '#1a1a1a'; cx.strokeStyle = '#f2f2f2'; cx.strokeText(mn, W / 2, my); cx.fillText(mn, W / 2, my); cx.globalAlpha = 1; } }
 // Navios: cordas da prancha que balançam (mais quando tem gente em cima)
 function drawRopes(){ const B = G.bridge; if (G.map !== 'pt' || !B) return; const on = G.units.filter(u => u.alive && u.x >= B.x0 && u.x <= B.x1 && u.y >= B.y0 - .3 && u.y <= B.y1 + .3).length;
   for (const [yy, ph] of [[B.y0 + .05, 0], [B.y1 - .05, 1.3]]){ let pa = true; for (let i = B.x0; i < B.x1; i++) if (!onPlat(i + .5, yy + (ph ? -.3 : .3))){ pa = false; break; } if (!pa) continue;
@@ -4234,7 +4352,7 @@ function drawObstacle(o){
   if (o.k === 'dsh') return;   // atiradores do Desvie: desenhados à parte
   cx.fillStyle = 'rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(sx(o.x), sy(o.y) + T * .12, T * o.r, T * o.r * .4, 0, 0, 7); cx.fill();
   if (o.k === 'mag'){ drawMagneton(o); return; }
-  if (o.k === 'prock' || o.k === 'pstump' || o.k === 'pbush' || o.k === 'plog' || o.k === 'pmush'){ pqProp(o.k, o.x, o.y); return; }
+  if (PHO[o.k] || o.k === 'prock' || o.k === 'pstump' || o.k === 'pbush' || o.k === 'plog' || o.k === 'pmush'){ pqProp(o.k, o.x, o.y); return; }
   if (o.k === 'tree' || o.k === 'xmas'){ const x = sx(o.x), y = sy(o.y), w = T * o.r * .75;   // só o tronco: a copa é desenhada por cima de todos (drawCanopies)
     cx.fillStyle = '#4a311a'; cx.beginPath(); cx.ellipse(x, y + T * .06, w * 1.5, w * .55, 0, 0, 7); cx.fill();
     cx.fillStyle = '#6b4a2a'; cx.fillRect(x - w * .6, y - T * .9, w * 1.2, T * .95); cx.fillStyle = '#8a6438'; cx.fillRect(x - w * .6, y - T * .9, w * .4, T * .95); return; }
@@ -4495,8 +4613,10 @@ const MODES = [['nv','🌫️ Névoa','Empurre todo mundo para a névoa tóxica'
   ['gb','🌿 Grande Batalha','Mapa enorme, mato, caixas e golpes mais fortes', ['gb']],
   ['dv','🎯 Desvie','Minigame: todo mundo de Diglett. Um tiro e você cai e vira atirador. A rodada só acaba quando o último cair: vale quem fica mais tempo de pé.', ['dg']],
   ['fs','👅 Fisgada','Minigame em times: todo mundo de Gengar, só com a língua. Puxe os inimigos para o seu barco, onde os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Primeiro time a 10 pontos.', ['fg']],
-  ['pe','🙈 Pique-Esconde','Minigame: os Dittos se escondem (no mato, embaixo das árvores ou transformados em objetos) e os Growlithes procuram com lanterna. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo.', ['pq']]];
-const fmtCfg = () => CFG.cat === 'pe' ? 0 : CFG.cat === 'fs' ? (CFG.fmt || 2) : (CFG.fmt || 0);   // a Fisgada é sempre em times (padrão 2v2)
+  ['pe','🙈 Pique-Esconde','Minigame: os Dittos se escondem (no mato, embaixo das árvores ou transformados em objetos) e os Growlithes procuram com lanterna. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo.', ['pq']],
+  ['ph','📦 Prop Hunt','Minigame: mapa grande com vila, fazenda, acampamento, ruínas e praia, e 38 objetos para copiar. Os Dittos viram objetos; quem é achado vira Growlithe e ajuda a procurar. Os Dittos vencem abrindo as Pokébolas ou se alguém sobrar até o fim do tempo.', ['pq']]];
+const pqCat = () => CFG.cat === 'pe' || CFG.cat === 'ph';
+const fmtCfg = () => pqCat() ? 0 : CFG.cat === 'fs' ? (CFG.fmt || 2) : (CFG.fmt || 0);   // a Fisgada é sempre em times (padrão 2v2)
 // quantos bots a partida vai ter (para mostrar uma linha por bot)
 function botSlots(){ const hum = NET.on ? 1 + NET.peers.length : 1; return Math.max(0, fmtCfg() ? Math.min(8, fmtCfg() * 2) - hum : Math.min(NET.on ? CFG.bots : Math.max(1, CFG.bots), 8 - hum)); }
 const modeOf = m => (MODES.find(M => M[3].includes(m)) || MODES[0])[0];
@@ -4511,7 +4631,9 @@ const GAMES = [
   ['fs', '👅 Fisgada', 'Times de Gengar só com a língua: puxe os inimigos para o seu barco.', ['fs'],
     'Dois times de Gengar, cada um no seu barco, só com a língua. Fisgue um inimigo e puxe para o seu barco, onde os Magnetons atiram nele. Foi puxado? Lance a língua no seu mastro ou num amigo para voltar. Primeiro time a 10 pontos vence.'],
   ['pe', '🙈 Pique-Esconde', 'Dittos se escondem e viram objetos. Growlithes procuram com lanterna.', ['pe'],
-    'Quem se esconde é Ditto: corra, entre no mato, fique embaixo das árvores ou se transforme em qualquer objeto do mapa. Quem procura é Growlithe, com lanterna, faro e Pidgey. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo. O anfitrião escolhe se quem é pego vai para a jaula ("1, 2, 3, salve todos!") ou vira Growlithe.'] ];
+    'Quem se esconde é Ditto: corra, entre no mato, fique embaixo das árvores ou se transforme em qualquer objeto do mapa. Quem procura é Growlithe, com lanterna, faro e Pidgey. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo. Quem é pego vai para a jaula do meio, até um amigo encostar na cerca: "1, 2, 3, salve todos!"'],
+  ['ph', '📦 Prop Hunt', 'Mapa grande e 38 objetos para virar. Quem é achado passa a procurar.', ['ph'],
+    'Os Dittos têm 20 segundos para se espalhar pelo mapa: vila no meio, fazenda, acampamento, ruínas, praia e mato em volta. Mire num objeto e use a Transformação para virar ele: do lado de outros iguais ninguém desconfia, e objeto grande ou fora de lugar chama atenção. O Growlithe procura com lanterna e faro; quem é achado também vira Growlithe. Os Dittos vencem abrindo as Pokébolas ou se alguém sobrar até o fim do tempo.'] ];
 const gameOf = c => GAMES.find(g => g[3].includes(c)) || GAMES[0];
 const COVER = {};
 function covSpr(g, sp, an, row, x, y, s, alpha){ const S = IMG[sp]; if (!S) return; const a = S.a[an] || S.a.Idle || S.a.Walk; if (!a || !a.im.complete || !a.im.width) return;
@@ -4581,20 +4703,28 @@ const COVART = {
     const L = g.createRadialGradient(gx + 40, gy - 62, 40, gx + 40, gy - 62, W * .7); L.addColorStop(0, 'rgba(4,8,16,0)'); L.addColorStop(.4, 'rgba(4,8,16,.3)'); L.addColorStop(1, 'rgba(4,8,16,.72)'); g.fillStyle = L; g.fillRect(0, 0, W, H);
     covGlow(g, gx + 40, gy - 62, 80, 'rgba(255,225,150,.4)'); covGlow(g, 250, 160, 22, 'rgba(255,120,110,.45)'); covGlow(g, bx - 6, by - 30, 40, 'rgba(200,160,255,.18)');
     canopy(70, 70, 46); canopy(420, 55, 52); canopy(230, -10, 44);
+    covVignette(g, W, H, .5); },
+  ph(g, W, H){ const R = covRnd(17); let q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, '#5d7444'); q.addColorStop(1, '#8a9656'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 130; i++){ g.fillStyle = R() < .5 ? 'rgba(40,66,28,.25)' : 'rgba(210,220,140,.18)'; g.fillRect(R() * W, R() * H, 3, 8); }
+    g.fillStyle = '#b3935f'; g.beginPath(); g.moveTo(170, H); g.quadraticCurveTo(250, 150, 190, 0); g.lineTo(250, 0); g.quadraticCurveTo(330, 150, 290, H); g.fill();
+    phHouse(g, { x:.35, y:.1, w:3, h:3, k:'casa', c:0 }, 38); phHouse(g, { x:8.1, y:.05, w:4, h:3, k:'celeiro', c:0 }, 38);
+    const ob = (k, x, y, s) => { covShadow(g, x, y, s * PHO[k].r); g.save(); g.translate(x, y); g.scale(s, s); PHO[k].d(g); g.restore(); };
+    ob('qposte', 168, 118, 74); ob('qespanta', 300, 130, 72); ob('qpoco', 66, 218, 86); ob('qcaixa', 416, 168, 84); ob('qbarril', 146, 214, 98);
+    covShadow(g, 222, 226, 30); covSpr(g, 132, 'Idle', 0, 222, 226, 4); ob('qbarril', 300, 220, 98); ob('qabobora', 372, 234, 96); ob('qfeno', 440, 240, 92);
+    g.fillStyle = '#fff'; g.strokeStyle = '#2a1838'; g.lineWidth = 7; g.font = '900 46px system-ui'; g.textAlign = 'center'; g.strokeText('?', 300, 146); g.fillText('?', 300, 146);
     covVignette(g, W, H, .5); } };
 function coversTry(){ if (COVER.ok || COVER.wait) return;
   const need = [6, 9, 65, 94, 50, 110, 58, 132]; if (need.some(sp => IMG[sp] && Object.values(IMG[sp].a).some(a => !a.im.complete))){ COVER.wait = 1; setTimeout(() => { COVER.wait = 0; coversTry(); }, 150); return; }
   for (const [k] of GAMES){ const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d'); try { COVART[k](g, 480, 270); } catch(e){ console.warn('capa', k, e); } COVER[k] = c.toDataURL('image/jpeg', .86); }
   COVER.ok = 1; document.querySelectorAll('img[data-cov]').forEach(im => { im.src = COVER[im.dataset.cov]; }); }
 // ---------- Nota de Atualização: aparece uma vez por versão; o botão 📰 abre de novo ----------
-const NEWS_V = 'v105';
+const NEWS_V = 'v106';
 const NEWS = `<p class="sub" style="margin:0">O que mudou nesta versão:</p>
 <ul class="nlist">
-<li><b>🎮 Tela nova de jogos.</b> Agora você escolhe primeiro o jogo: <b>Névoa</b> (com Batalha de navios e Grande Batalha), <b>Desvie</b>, <b>Fisgada</b> ou <b>Pique-Esconde</b>. Depois é só jogar contra bots ou com os amigos.</li>
-<li><b>🙈 Pique-Esconde chegou!</b> Quem se esconde é <b>Ditto</b>, quem procura é <b>Growlithe</b>. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo.</li>
-<li><b>🪄 Transformação do Ditto.</b> Mire com o mouse em qualquer objeto do mapa (moita, pedra, toco, tronco caído, cogumelos e até árvore) e vire ele. Sem mirar, vira o objeto mais perto. Parado, ninguém percebe; mexeu, desfaz.</li>
-<li><b>🔒 ou 🐕 Quem é pego?</b> Na hora de criar a partida escolha: quem é pego vai para a <b>jaula</b> do meio (um amigo encosta na cerca e grita "1, 2, 3, salve todos!") ou <b>vira Growlithe</b> e passa a caçar os outros. Nesse modo, os Dittos também vencem se alguém sobrar até o fim do tempo.</li>
-<li><b>🌲 Mapa novo:</b> Bosque Escondido, com dois andares ligados por rampas, mato alto, lago e névoa escura. Muda a cada rodada.</li>
+<li><b>📦 Jogo novo: Prop Hunt.</b> Os Dittos viram objetos do mapa e os Growlithes procuram. Quem é achado vira Growlithe também.</li>
+<li><b>🗺️ Mapa grande.</b> Uma vila no meio e cinco regiões em volta: fazenda, acampamento, ruínas, praia e mato. As regiões trocam de lugar a cada rodada.</li>
+<li><b>🪄 38 objetos para virar.</b> Barril, caixote, poço, espantalho, barraca, estátua, guarda-sol, castelo de areia e muito mais. Cada região tem os seus: escolha um que combine com o lugar.</li>
+<li><b>🙈 Pique-Esconde</b> agora é só polícia e ladrão: quem é pego vai para a jaula e os amigos podem salvar todos.</li>
 </ul>`;
 function newsOpen(){ $('#newsBody').innerHTML = NEWS; $('#newsOv').hidden = false; }
 function newsClose(){ $('#newsOv').hidden = true; store.set('nt-news', NEWS_V); }
@@ -4637,30 +4767,28 @@ function renderMenu(){
   $('#cfgBack').textContent = NET.on ? '‹ Sair da sala' : '‹ Voltar';
   $('#cfgRows').hidden = cl;
   $('#cfgHint').textContent = cl ? 'O anfitrião escolhe o mapa e começa a partida.' : NET.on ? 'Bots completam as vagas que sobrarem.' : '';
-  if (CFG.cat === 'pe' && !NET.on && CFG.bots < 2) CFG.bots = 2;   // Pique-Esconde: no mínimo 3 na partida
-  $('#nbots').innerHTML = (NET.on ? [0,1,2,3,5,7] : CFG.cat === 'pe' ? [2,3,4,5,7] : [1,2,3,5,7]).map(n => `<button class="chip" data-nb="${n}" aria-pressed="${n === CFG.bots}">${n}</button>`).join('');
+  if (pqCat() && !NET.on && CFG.bots < 2) CFG.bots = 2;   // Pique-Esconde: no mínimo 3 na partida
+  $('#nbots').innerHTML = (NET.on ? [0,1,2,3,5,7] : pqCat() ? [2,3,4,5,7] : [1,2,3,5,7]).map(n => `<button class="chip" data-nb="${n}" aria-pressed="${n === CFG.bots}">${n}</button>`).join('');
   CFG.mode = 'cl';   // Zona e Pokébol voltam quando estiverem prontos
   $('#nfmt').innerHTML = (CFG.cat === 'fs' ? [[1,'1v1'],[2,'2v2'],[3,'3v3'],[4,'4v4']] : [[0,'Todos contra todos'],[2,'2v2'],[3,'3v3'],[4,'4v4']]).map(([k, n]) => `<button class="chip" data-fm="${k}" aria-pressed="${k === fmtCfg()}">${n}</button>`).join('');
   $('#botsRow').hidden = !!fmtCfg();
   $('#ndif').innerHTML = [['easy','Fácil'],['normal','Normal'],['hard','Difícil']].map(([k, n]) => `<button class="chip" data-df="${k}" aria-pressed="${k === (CFG.diff || 'normal')}">${n}</button>`).join('');
-  $('#livesRow').hidden = CFG.cat === 'fs' || CFG.cat === 'pe'; $('#nfmt').parentElement.hidden = CFG.cat === 'pe';   // Pique-Esconde: sem vidas e sem times fixos (o papel troca a cada rodada)   // Fisgada: quem cai volta, não tem vidas
+  $('#livesRow').hidden = CFG.cat === 'fs' || pqCat(); $('#nfmt').parentElement.hidden = pqCat();   // Pique-Esconde: sem vidas e sem times fixos (o papel troca a cada rodada)   // Fisgada: quem cai volta, não tem vidas
   $('#nlives').innerHTML = [1,3,5].map(n => `<button class="chip" data-nl="${n}" aria-pressed="${n === CFG.lives}">${n}</button>`).join('');
   { const GM = gameOf(CFG.cat); coversTry();
     $('#games').innerHTML = GAMES.map(([k, n, h]) => `<button class="game" data-game="${k}" aria-pressed="${GM[0] === k}"><img data-cov="${k}" src="${COVER[k] || ''}" alt=""><b>${n}</b><small>${h}</small></button>`).join('');
     $('#soloSub').textContent = GM[1] + ' · sozinho, na hora que quiser'; $('#howT').textContent = '❓ Como jogar ' + GM[1].replace(/^\S+\s/, ''); $('#howP').textContent = GM[4];
     $('#ngame').innerHTML = GAMES.map(([k, n, h]) => `<button class="chip" data-game="${k}" aria-pressed="${GM[0] === k}" title="${h}">${n}</button>`).join('') + `<small style="color:var(--dim);font-weight:700;width:100%">${MODES.find(M => M[0] === CFG.cat)[2]}</small>`;
     $('#catRow').hidden = GM[3].length < 2;
-    $('#ncat').innerHTML = MODES.filter(M => GM[3].includes(M[0])).map(([k, n, h]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === CFG.cat}" title="${h}">${n}</button>`).join('');
-    $('#pqvRow').hidden = CFG.cat !== 'pe';
-    $('#npqv').innerHTML = [[0, '🔒 Vai para a jaula'], [1, '🐕 Vira Growlithe']].map(([k, n]) => `<button class="chip" data-pqv="${k}" aria-pressed="${k === (CFG.pqv ? 1 : 0)}">${n}</button>`).join('') + `<small style="color:var(--dim);font-weight:700;width:100%">${CFG.pqv ? 'Quem é pego volta para o meio já como Growlithe e sai caçando. Os Dittos vencem abrindo as Pokébolas ou se alguém sobrar até o fim do tempo (3:00).' : 'Quem é pego fica preso no meio até um amigo encostar na cerca: "1, 2, 3, salve todos!"'}</small>`; }
+    $('#ncat').innerHTML = MODES.filter(M => GM[3].includes(M[0])).map(([k, n, h]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === CFG.cat}" title="${h}">${n}</button>`).join(''); }
   const pool = modePool(); if (CFG.map !== 'rand' && !pool.includes(CFG.map)) CFG.map = pool.length > 1 ? 'rand' : pool[0];
-  $('#mapRow').hidden = pool.length < 2; $('#soloPk').hidden = CFG.cat === 'dv' || CFG.cat === 'fs' || CFG.cat === 'pe' || NET.on;   // contra bots: escolhe aqui; na sala, a escolha fica dentro da sala
+  $('#mapRow').hidden = pool.length < 2; $('#soloPk').hidden = CFG.cat === 'dv' || CFG.cat === 'fs' || pqCat() || NET.on;   // contra bots: escolhe aqui; na sala, a escolha fica dentro da sala
   $('#soloPk').innerHTML = `<span class="lbl">Seu Pokémon</span>${POKE_ORDER.map(sp => `<button class="pkmini" data-sp="${sp}" aria-pressed="${sp === CFG.sp}" title="${POKE[sp].n} · ${POKE_TAG[sp]}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}<button class="ghost" data-go="poke" style="font-size:13px;padding:6px 12px">ver golpes</button>`;
   // cada bot: Pokémon (ou sorteado) e dificuldade
-  const nbc = botSlots(), dgc = CFG.cat === 'dv' || CFG.cat === 'fs' || CFG.cat === 'pe'; CFG.botCfg = Array.isArray(CFG.botCfg) ? CFG.botCfg : [];
+  const nbc = botSlots(), dgc = CFG.cat === 'dv' || CFG.cat === 'fs' || pqCat(); CFG.botCfg = Array.isArray(CFG.botCfg) ? CFG.botCfg : [];
   $('#botCfgRow').hidden = !nbc;
   $('#nbotcfg').innerHTML = Array.from({ length:nbc }, (_, i) => { const b = CFG.botCfg[i] || {}, df = b.df || CFG.diff || 'normal';
-    return `<div class="bcfg"><b>${BOTNAMES[i]}</b>${dgc ? (CFG.cat === 'pe' ? '<small style="color:var(--dim)">Ditto ou Growlithe (no Pique-Esconde todos são)</small>' : CFG.cat === 'fs' ? '<small style="color:var(--dim)">Gengar (na Fisgada todos são)</small>' : '<small style="color:var(--dim)">Diglett (no Desvie todos são)</small>') : `<span class="bpk"><button class="pkmini sm" data-bi="${i}" data-bsp="0" aria-pressed="${!POKE_ORDER.includes(b.sp)}" title="Sorteado">🎲</button>${POKE_ORDER.map(sp => `<button class="pkmini sm" data-bi="${i}" data-bsp="${sp}" aria-pressed="${b.sp === sp}" title="${POKE[sp].n}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}</span>`}
+    return `<div class="bcfg"><b>${BOTNAMES[i]}</b>${dgc ? (pqCat() ? '<small style="color:var(--dim)">Ditto ou Growlithe (o papel troca a cada rodada)</small>' : CFG.cat === 'fs' ? '<small style="color:var(--dim)">Gengar (na Fisgada todos são)</small>' : '<small style="color:var(--dim)">Diglett (no Desvie todos são)</small>') : `<span class="bpk"><button class="pkmini sm" data-bi="${i}" data-bsp="0" aria-pressed="${!POKE_ORDER.includes(b.sp)}" title="Sorteado">🎲</button>${POKE_ORDER.map(sp => `<button class="pkmini sm" data-bi="${i}" data-bsp="${sp}" aria-pressed="${b.sp === sp}" title="${POKE[sp].n}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}</span>`}
       <span class="bdf">${[['easy','Fácil'],['normal','Normal'],['hard','Difícil']].map(([k, n]) => `<button class="chip sm" data-bi="${i}" data-bdf="${k}" aria-pressed="${k === df}">${n}</button>`).join('')}</span></div>`; }).join('');
   $('#nmap').innerHTML = [['rand','🎲 Sorteado'],['sq','🏟️ Quadrado'],['rd','🧊 Redondo'],['vt','⚡ Voltorbs'],['fl','🌲 Floresta'],['pt','⛵ Navios'],['ab','🏴‍☠️ Abordagem'],['gb','🌿 Grande Batalha'],['ar','🏝️ Arquipélago'],['pn','🐸 Pântano'],['sn','😴 Snorlax'],['dg','🎯 Desvie'],['fg','👅 Fisgada'],['pq','🙈 Pique-Esconde']].filter(([k]) => k === 'rand' || pool.includes(k)).map(([k, n]) => `<button class="chip" data-mp="${k}" aria-pressed="${k === CFG.map}">${n}</button>`).join('');
 }
@@ -4682,7 +4810,6 @@ $('#menu').addEventListener('click', e => {
   if (b.dataset.tm != null){ NET.tm = +b.dataset.tm; if (isClient()){ netSend({ t:'tm', tm:NET.tm }); b.parentNode.querySelectorAll('[data-tm]').forEach(x => x.setAttribute('aria-pressed', x === b)); } else if (NET.on) netLobby(); return; }
   if (b.dataset.rk){ CFG.ranked = CFG.ranked === false; store.set('nt-cfg', CFG); netLobby(); return; }
   if (b.dataset.fm) CFG.fmt = +b.dataset.fm;
-  if (b.dataset.pqv != null) CFG.pqv = +b.dataset.pqv;
   if (b.dataset.game){ const g = GAMES.find(x => x[0] === b.dataset.game); if (g && !g[3].includes(CFG.cat)){ CFG.cat = g[3][0]; if (CFG.cat !== 'fs' && CFG.fmt === 1) CFG.fmt = 0; CFG.map = modePool().length > 1 ? 'rand' : modePool()[0]; } }
   store.set('nt-cfg', CFG); renderMenu(); if (NET.on && NET.host && G.phase === 'menu') netLobby();
 });
@@ -4981,7 +5108,7 @@ function renderLobby(list){
     list.map(p => `<span class="pl"><img src="${IMG[p.sp] ? IMG[p.sp].por : ''}" alt="">${p.nick} · ${POKE[p.sp].n}${p.ac ? ' <span title="tem conta: conta na ranqueada">✔</span>' : ''}${NET.fm ? ` · <b style="color:${p.tm >= 0 ? TEAMCOL[p.tm][0] : 'var(--dim)'}">${p.tm >= 0 ? TEAMNAME[p.tm] : 'automático'}</b>` : ''}</span>`).join('') +
     `<span class="row" style="gap:6px"><span class="lbl">Ranqueada</span>${NET.host ? `<button class="chip" data-rk="1" aria-pressed="${NET.rk}">${NET.rk ? 'Sim' : 'Não'}</button>` : `<b>${NET.rk ? 'Sim' : 'Não'}</b>`}<small style="color:var(--dim)">conta para as rixas quem tem conta (✔)</small></span>` +
     (NET.host ? `<span class="row" style="gap:6px"><span class="lbl">Quem entra</span><button class="chip" data-pv="0" aria-pressed="${!NET.pwOn}">Qualquer um</button><button class="chip" data-pv="1" aria-pressed="${!!NET.pwOn}">🔒 Com senha</button>${NET.pwOn ? `<input id="lobbyPw" placeholder="escolha a senha" maxlength="12" autocomplete="off" value="${(NET.pw || '').replace(/[<>&"'`]/g, '')}">` : ''}<small style="color:var(--dim)">${NET.pwOn ? 'a sala aparece na lista com 🔒' : 'a sala aparece na lista de salas abertas'}</small></span>` : '') +
-    (['dv','fs'].includes(NET.host ? CFG.cat : NET.cat) ? `<span class="row" style="gap:6px"><span class="lbl">Seu Pokémon</span><small style="color:var(--dim)">${(NET.host ? CFG.cat : NET.cat) === 'fs' ? 'na Fisgada todo mundo é Gengar' : 'no Desvie todo mundo é Diglett'}</small></span>` :
+    (['dv','fs','ph'].includes(NET.host ? CFG.cat : NET.cat) ? `<span class="row" style="gap:6px"><span class="lbl">Seu Pokémon</span><small style="color:var(--dim)">${(NET.host ? CFG.cat : NET.cat) === 'fs' ? 'na Fisgada todo mundo é Gengar' : (NET.host ? CFG.cat : NET.cat) === 'ph' ? 'no Prop Hunt quem se esconde é Ditto e quem procura é Growlithe' : 'no Desvie todo mundo é Diglett'}</small></span>` :
       `<span class="row pkq"><span class="lbl">Seu Pokémon</span>${POKE_ORDER.map(sp => `<button class="pkmini" data-sp="${sp}" aria-pressed="${sp === CFG.sp}" title="${POKE[sp].n} · ${POKE_TAG[sp]}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}<button class="ghost" data-go="poke" style="font-size:13px;padding:6px 12px">ver golpes</button></span>`) +
     (NET.fm ? `<span class="row" style="gap:6px"><span class="lbl">Meu time</span>${[[0,'Azul'],[1,'Vermelho'],[-1,'Automático']].map(([t, n]) => `<button class="chip" data-tm="${t}" aria-pressed="${(NET.tm ?? -1) === t}">${n}</button>`).join('')}</span>` : ''));
   $('#play').hidden = !NET.host; $('#mkRoom').disabled = $('#joinRoom').disabled = true;
@@ -5012,7 +5139,7 @@ function netHostRecv(c, m){
 function netCheckReady(){ if (G.phase === 'shop' && G.units.every(u => !u.human || u.out || u.ready)) closeShop(); }
 function netStartMsg(){
   const units = G.units.map(u => [u.sp, u.name, u.col, u.human ? 1 : 0, u.team, u.skin || 0]);
-  NET.peers.forEach(c => { c.seen = performance.now(); if (c.open) c.send({ t:'start', you:G.units.indexOf(c.u), units, lives:CFG.lives, mo:G.mode, fm:G.fmt, fg:CFG.map === 'fg' ? 1 : 0, pq:CFG.map === 'pq' ? 1 : 0, pqv:G.pqVira ? 1 : 0 }); });
+  NET.peers.forEach(c => { c.seen = performance.now(); if (c.open) c.send({ t:'start', you:G.units.indexOf(c.u), units, lives:CFG.lives, mo:G.mode, fm:G.fmt, fg:CFG.map === 'fg' ? 1 : 0, pq:CFG.map === 'pq' ? 1 : 0, pqv:G.pqVira ? 1 : 0, ph:G.pqPH ? 1 : 0 }); });
 }
 // objetos parados (paredes, árvores, mastros, pedras) vão só 1×/s ou quando mudam: no mapa grande são mais de 100
 const OB_STATIC = new Set(['tree','rock','xmas','wall','mast']);
@@ -5089,7 +5216,7 @@ function roomsTrack(){
   if (!ROOMS.on) return;
   const host = NET.on && NET.host && NET.peer && !NET.peer.destroyed && NET.peer.open;
   // o servidor só manda a lista para quem também se anuncia: quem está olhando entra como "procurando"
-  const info = host ? { v:roomsVer(), t:roomsTipo(), code:NET.code, nick:NET.nick, sp:CFG.sp, n:1 + NET.peers.length + (NET.wait || []).length, ph:G.phase === 'menu' ? 0 : 1, map:CFG.map, lock:roomLocked() ? 1 : 0 } : !NET.on && MS === 'online' && G.phase === 'menu' ? { look:1 } : null;
+  const info = host ? { v:roomsVer(), t:roomsTipo(), code:NET.code, nick:NET.nick, sp:CFG.sp, n:1 + NET.peers.length + (NET.wait || []).length, ph:G.phase === 'menu' ? 0 : 1, map:CFG.cat === 'ph' ? 'ph' : CFG.map, lock:roomLocked() ? 1 : 0 } : !NET.on && MS === 'online' && G.phase === 'menu' ? { look:1 } : null;
   const sig = JSON.stringify(info); if (sig === ROOMS.sig) return; ROOMS.sig = sig;
   try { if (info) ROOMS.ch.track(info); else ROOMS.ch.untrack(); } catch(e){}
 }
@@ -5123,7 +5250,7 @@ const verNum = x => +(String(x || '').replace(/\D/g, '') || 0);
 const roomsTipo = () => /\/teste\//.test(location.pathname) ? 'teste' : 'site';   // o link de teste e o site dos amigos não se misturam
 // aba que volta do segundo plano: confere se o canal caiu e se anuncia de novo
 document.addEventListener('visibilitychange', () => { if (document.hidden || !ROOMS.ch) return; if (ROOMS.ch.state !== 'joined'){ try { AUTH.sb.removeChannel(ROOMS.ch); } catch(e){} ROOMS.ch = null; ROOMS.on = false; } ROOMS.sig = ''; roomsTrack(); });
-const MAPN = { rand:'mapa sorteado', sq:'Quadrado', rd:'Redondo', vt:'Voltorbs', fl:'Floresta', pt:'Navios', ab:'Abordagem', gb:'Grande Batalha', ar:'Arquipélago', pn:'Pântano', sn:'Snorlax', fg:'Fisgada', pq:'Pique-Esconde' };
+const MAPN = { rand:'mapa sorteado', sq:'Quadrado', rd:'Redondo', vt:'Voltorbs', fl:'Floresta', pt:'Navios', ab:'Abordagem', gb:'Grande Batalha', ar:'Arquipélago', pn:'Pântano', sn:'Snorlax', fg:'Fisgada', pq:'Pique-Esconde', ph:'Prop Hunt' };
 function renderRooms(){
   const box = $('#roomsBox'); if (!box) return;
   if (!AUTH.ok){ box.hidden = true; return; } box.hidden = false;
@@ -5160,7 +5287,7 @@ function netClientRecv(m){
     G.mode = m.mo || 'cl'; G.fmt = m.fm || 0; G.teamWins = {}; G.caps = [];
     G.units = m.units.map((a, i) => { const u = makeUnit(a[0], a[1], !!a[3], i); u.col = a[2]; u.team = a[4] ?? i; u.skin = a[5] ? cleanSkin(a[5]) : null; return u; });
     if (m.fg) for (const u of G.units) fgKit(u);
-    if (m.pq){ G.pqVira = !!m.pqv; for (const u of G.units) pqKit(u, 0); }
+    G.pqPH = !!m.ph; if (m.pq){ G.pqVira = !!m.pqv; for (const u of G.units) pqKit(u, 0); }
     G.me = G.units[m.you]; if (G.fmt){ const tc = [0, 0]; for (const u of G.units) u.col = TEAMCOL[rt(u.team)][tc[u.team]++ % 4]; }   // o meu time em azul na minha tela
     G.round = 0; G.t = 0; G.shots = []; G.zones = []; G.marks = []; G.decoys = []; G.fx = []; G.txt = []; G.falling = [];
     for (const id of ['menu','endOv','shopOv']) $('#' + id).hidden = true;
