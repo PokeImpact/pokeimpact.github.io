@@ -16,6 +16,7 @@
 <style>
 /* Layout: arena em tela cheia no canvas; HUD fina por cima (topo: rodada; esquerda: jogadores; baixo: habilidades). */
 :root{
+  --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
   --bg:#150f1c;        /* névoa escura */
   --panel:#231a2e;     /* painéis */
   --line:#3b2d4a;
@@ -33,7 +34,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:
 #cv{position:fixed;inset:0;display:block;cursor:crosshair}
 button{font-family:var(--font-b);font-weight:800;cursor:pointer;color:var(--fg)}
 button:focus-visible{outline:2px solid var(--gas);outline-offset:2px}
-.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,6,14,.72);z-index:20;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px;overflow:auto}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,6,14,.72);z-index:20;padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr));padding-block:16px;overflow:auto}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;max-width:760px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px}
 h1{font-family:var(--font-d);font-weight:400;font-size:clamp(34px,7vw,56px);margin:0;line-height:1;color:var(--gas);letter-spacing:.5px;text-shadow:0 3px 0 #3f6b1f}
 h2{font-family:var(--font-d);font-weight:400;font-size:24px;margin:0;color:var(--fg)}
@@ -65,10 +66,10 @@ h2{font-family:var(--font-d);font-weight:400;font-size:24px;margin:0;color:var(-
 .podc small{color:var(--dim);font-weight:700;line-height:1.35}
 .ghost{background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
 /* HUD */
-#top{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;background:rgba(21,15,28,.82);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
+#top{position:fixed;top:calc(8px + var(--st));left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;background:rgba(21,15,28,.82);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
 #top .sh{color:var(--gas)}
 #top .warn{color:var(--hot)}
-#plist{position:fixed;left:calc(8px + env(safe-area-inset-left,0px));top:calc(56px + env(safe-area-inset-top,0px));z-index:5;display:flex;flex-direction:column;gap:4px;width:180px}
+#plist{position:fixed;left:calc(8px + var(--sl));top:calc(56px + var(--st));z-index:5;display:flex;flex-direction:column;gap:4px;width:180px}
 .pc{display:grid;grid-template-columns:30px 1fr;gap:2px 6px;align-items:center;background:rgba(21,15,28,.8);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:3px 6px;position:relative;font-size:12px}
 .pc img{width:30px;height:30px;grid-row:span 2;image-rendering:pixelated;border-radius:5px}
 .pc .nm{font-weight:800;display:flex;justify-content:space-between;gap:4px;overflow:hidden;white-space:nowrap}
@@ -79,7 +80,7 @@ h2{font-family:var(--font-d);font-weight:400;font-size:24px;margin:0;color:var(-
 .pc.out{opacity:.35;filter:grayscale(1)}
 .pc .em{position:absolute;right:-30px;top:2px;font-size:22px;animation:pop .25s}
 @keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
-#bar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:5;display:flex;gap:6px;align-items:flex-end}
+#bar{position:fixed;left:50%;bottom:calc(10px + var(--sb));transform:translateX(-50%);z-index:5;display:flex;gap:6px;align-items:flex-end}
 .ps{width:40px;height:40px;border-radius:50%;background:#1a1323;border:2px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.55;align-self:center}
 .ps.on{opacity:1;border-color:#c4b5fd;box-shadow:0 0 12px #8b5cf6}.ps .ct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;text-shadow:0 0 4px #000}
 .sl{width:58px;height:58px;border-radius:10px;background:#1a1323;border:2px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center;font-size:26px;overflow:hidden}
@@ -93,12 +94,12 @@ h2{font-family:var(--font-d);font-weight:400;font-size:24px;margin:0;color:var(-
 @keyframes ultGlow{50%{box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(255,207,74,.95)}}
 .sl.pop::after{content:'';position:absolute;inset:0;border-radius:8px;background:rgba(255,255,255,.6);animation:slPop .4s ease-out forwards;pointer-events:none}
 @keyframes slPop{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.15)}}
-#gold{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px));z-index:5;display:flex;gap:6px}
+#gold{position:fixed;right:calc(10px + var(--sr));top:calc(8px + var(--st));z-index:5;display:flex;gap:6px}
 #gold span{background:rgba(21,15,28,.82);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
-#emo{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:4px}
+#emo{position:fixed;right:calc(10px + var(--sr));bottom:calc(10px + var(--sb));z-index:5;display:flex;gap:4px}
 #emo button{background:rgba(21,15,28,.82);border:1px solid var(--line);border-radius:10px;font-size:20px;width:40px;height:40px;padding:0}
 .chip.soon{opacity:.45;cursor:not-allowed;border-style:dashed}
-#spec{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;background:rgba(14,10,24,.86);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 12px;font-size:12px;max-width:calc(100vw - 24px);overflow-x:auto;pointer-events:none}
+#spec{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + var(--sb));z-index:6;background:rgba(14,10,24,.86);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 12px;font-size:12px;max-width:calc(100vw - 24px);overflow-x:auto;pointer-events:none}
 #spec table{border-collapse:collapse;margin-top:4px}#spec th,#spec td{padding:2px 8px;text-align:right;white-space:nowrap}#spec th:first-child,#spec td:first-child{text-align:left}#spec th{color:#a99bc4;font-weight:600}#spec small{color:#a99bc4}#spec tr.dd td{opacity:.55}
 .acc{max-width:820px;gap:12px}.acapa{width:100%;height:auto;max-height:58vh;object-fit:contain;border-radius:12px;display:block}
 .acc>label,.acc>#aMsg,.acc>#aGo,.acc>.tabs,.acc>.sub,.acc>.row{width:100%;max-width:560px;margin-left:auto;margin-right:auto;box-sizing:border-box}   /* capa grande, formulário na largura de sempre */
@@ -114,7 +115,7 @@ h2{font-family:var(--font-d);font-weight:400;font-size:24px;margin:0;color:var(-
 .amsg{background:#1a1323;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.4}.amsg.err{color:#ff8a8a}.amsg.ok{color:#9be36a}
 button.link{background:none;border:0;color:var(--dim);text-decoration:underline;padding:4px;font-size:13px}button.link:hover{color:var(--fg)}
 #accBox input{width:150px}#accBox small{color:var(--dim)}#rivT{border-collapse:collapse;margin-top:8px;font-size:13px}#rivT th,#rivT td{padding:4px 9px;text-align:center;white-space:nowrap}#rivT th{color:var(--dim);font-weight:600}#rivT td:first-child,#rivT th:first-child{text-align:left}#rivT b.w{color:#7fe05a}#rivT b.l{color:#ff7a7a}
-#feed{position:fixed;right:calc(10px + env(safe-area-inset-right,0px));top:calc(52px + env(safe-area-inset-top,0px));z-index:5;display:flex;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none}
+#feed{position:fixed;right:calc(10px + var(--sr));top:calc(52px + var(--st));z-index:5;display:flex;flex-direction:column;gap:4px;align-items:flex-end;pointer-events:none}
 #feed div{background:rgba(21,15,28,.85);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:800}
 #banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);z-index:6;font-family:var(--font-d);font-size:clamp(30px,6vw,54px);text-align:center;pointer-events:none;text-shadow:0 4px 0 #000,0 0 24px rgba(0,0,0,.6);white-space:nowrap}
 #banner.pop{animation:bnPop .38s cubic-bezier(.2,1.4,.4,1)}
@@ -310,21 +311,21 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 @media (max-width:700px){.hero,.modes,.onl{grid-template-columns:1fr}.pkwrap{grid-template-columns:1fr}.pkd{position:static;order:-1}.pkgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pkc{padding:8px 4px 6px}.pkc img{width:48px;height:48px}.pkc .stt{display:none}.cfgg>.row{flex-wrap:wrap}.cfgg>.row>.lbl{padding-top:0;min-width:0;width:100%}.mvs .mv small{display:none}.heroPk img{width:64px;height:64px}.mhead h1 small{display:block;margin-top:4px}.sc.has:not(.just) .ds{display:none}#shopOv .shop{grid-template-columns:1fr}.rm{grid-template-columns:36px 1fr auto;padding:7px 8px}.rm img{width:36px;height:36px}.rm button{font-size:13px!important;padding:7px 10px!important}.onl .row{flex-wrap:nowrap}.onl .row input{min-width:0}}
 @keyframes need{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 #nick.need{animation:need .4s;border-color:var(--hot)}
-#phRot{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:8}
+#phRot{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--sb));display:flex;gap:8px;z-index:8}
 #phRot[hidden]{display:none}
 #phRot button{min-width:48px;height:38px;padding:0 10px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(20,16,28,.7);color:#fff;font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;gap:6px;touch-action:none}
 #phRot small{font-size:11px;opacity:.75}
 /* toque */
 #touch{display:none}
 #touch.on{display:block}
-#joy{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:140px;height:140px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1) 30%,rgba(255,255,255,.26));border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25);z-index:7}
+#joy{position:fixed;left:calc(16px + var(--sl));bottom:calc(16px + var(--sb));width:140px;height:140px;box-sizing:border-box;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1) 30%,rgba(255,255,255,.26));border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25);z-index:7}
 #joy svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #joy svg path{fill:#fff;stroke:rgba(0,0,0,.45);stroke-width:1.5}
 #joy i{position:absolute;left:50%;top:50%;margin:-31px 0 0 -31px;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#d9d4e2);box-shadow:0 0 0 2px rgba(0,0,0,.35),0 3px 10px rgba(0,0,0,.5);opacity:.95}
 #joy b{position:absolute;left:50%;top:-31px;transform:translateX(-50%);background:#fff;color:#1a1323;border-radius:999px;padding:3px 11px;font-size:13px;white-space:nowrap;pointer-events:none;animation:joyTip 1s ease-in-out infinite}
 #joy.used b{display:none}
 @keyframes joyTip{50%{transform:translateX(-50%) translateY(-4px)}}
-#tsk{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:212px;height:212px;z-index:7;pointer-events:none}
+#tsk{position:fixed;right:calc(12px + var(--sr));bottom:calc(12px + var(--sb));width:212px;height:212px;z-index:7;pointer-events:none}
 #tsk .sl{position:absolute;width:58px;height:58px;box-sizing:border-box;border-radius:50%;pointer-events:auto;background:rgba(40,32,54,.72);border:3px solid rgba(255,255,255,.88);box-shadow:0 0 0 2px rgba(0,0,0,.35);touch-action:none}
 #tsk .sl.p0{width:80px;height:80px;font-size:36px}
 #tsk .sl.ult{border-color:var(--gold)}
@@ -336,36 +337,35 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 #emo .emt{display:none}
 .mob{overscroll-behavior:none;-webkit-touch-callout:none}
 .mob #bar{display:none}
-.mob #emo{top:auto;right:auto;left:calc(172px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));flex-direction:row;opacity:1}
+.mob #emo{top:auto;right:auto;left:calc(172px + var(--sl));bottom:calc(12px + var(--sb));flex-direction:row;opacity:1}
 .mob #emo button{width:40px;height:40px;font-size:20px;border:2px solid rgba(255,255,255,.6);border-radius:50%}
 .mob #emo .emt{display:block}
 .mob #emo:not(.op) button:not(.emt){display:none}
-.mob #phRot{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.mob #phRot{bottom:calc(12px + var(--sb))}
 .mob #phRot button{width:50px;min-width:50px;height:50px;border-radius:50%;padding:0;font-size:23px;border:3px solid rgba(255,255,255,.88);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
 .mob #phRot small,.mob #cfgOv .pconly{display:none}
 .mob #cfgBtn{width:38px;height:38px;padding:0;border:2px solid rgba(255,255,255,.6);background:rgba(21,15,28,.82);border-radius:50%;font-size:17px}
-.mob:not(.phl) #emo{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(236px + env(safe-area-inset-bottom,0px));flex-direction:column-reverse}
-.mob:not(.phl) #phRot{bottom:calc(232px + env(safe-area-inset-bottom,0px))}
-.mob:not(.phl) #tsk{right:calc(6px + env(safe-area-inset-right,0px))}
-.mob:not(.phl) #joy{left:calc(10px + env(safe-area-inset-left,0px));width:128px;height:128px}
-.phl #top{top:calc(5px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-size:12px;gap:8px;padding:4px 12px;max-width:none}
-.phl #gold{top:calc(5px + env(safe-area-inset-top,0px))}.phl #gold span{padding:4px 10px;font-size:13px;display:flex;align-items:center}
-.phl #plist{top:calc(6px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px));right:auto;width:162px;flex-direction:row;flex-wrap:wrap;gap:3px}
-.phl .pc{grid-template-columns:22px 36px;font-size:10px;padding:2px 4px;border-left-width:3px;gap:1px 4px}.phl .pc img{width:22px;height:22px}.phl .pc .nm>span:first-child{display:none}.phl .pc .dgt>span{display:none}.phl .pc .dgt{font-size:10px}.phl .dgh{display:none}.phl .pc .em{right:-6px;top:-4px;font-size:16px}
-.phl #feed{top:calc(38px + env(safe-area-inset-top,0px));right:auto;left:50%;transform:translateX(-50%);align-items:center}.phl #feed div{font-size:11px;padding:2px 9px;max-width:48vw;text-align:center;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.phl #feed div:nth-child(n+3){display:none}
-.phl #banner{font-size:30px;top:32%;white-space:normal;width:62vw}
-.phl #spec{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:46vw}
+.mob:not(.phl) #emo{left:auto;right:calc(12px + var(--sr));bottom:calc(236px + var(--sb));flex-direction:column-reverse}
+.mob:not(.phl) #phRot{bottom:calc(232px + var(--sb))}
+.mob:not(.phl) #tsk{right:calc(6px + var(--sr))}
+.mob:not(.phl) #joy{left:calc(10px + var(--sl));width:128px;height:128px}
+.phl #top{top:calc(6px + var(--st));left:auto;right:calc(16px + var(--sr) + var(--gw,100px));transform:none;font-size:12px;gap:8px;padding:4px 10px;max-width:none;background:rgba(21,15,28,.62);border-color:transparent}.phl #top .sh{display:none}
+.phl #gold{top:calc(5px + var(--st))}.phl #gold span{padding:4px 10px;font-size:13px;display:flex;align-items:center;background:rgba(21,15,28,.62);border-color:transparent}
+.phl #plist{top:calc(48px + var(--st));right:calc(10px + var(--sr));left:auto;width:128px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:4px;pointer-events:none}
+.mp{position:relative;width:26px;height:26px;border-radius:7px;border:2px solid var(--c);background:rgba(21,15,28,.6);box-sizing:border-box}.mp img{width:100%;height:100%;image-rendering:pixelated;border-radius:5px;display:block}.mp b{position:absolute;right:-5px;bottom:-5px;min-width:14px;height:14px;line-height:14px;border-radius:7px;background:#1a1323;color:#fff;font-size:10px;text-align:center}.mp.dead{opacity:.45}.mp.out{opacity:.25;filter:grayscale(1)}
+.phl #feed{top:calc(8px + var(--st));left:calc(8px + var(--sl));right:auto;align-items:flex-start}.phl #feed div{font-size:11px;padding:3px 9px;max-width:calc(var(--W)*.34);background:rgba(21,15,28,.62);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.phl #feed div:nth-child(n+3){display:none}
+.phl #banner{font-size:28px;top:30%;white-space:normal;width:calc(var(--W)*.56)}
+.phl #spec{display:none}
+.phl #susto img{width:calc(var(--H)*.8)}
 .phl .ov{padding-block:8px}.phl .box{padding:14px;gap:10px;max-width:900px}.phl h1{font-size:32px}.phl .box{box-sizing:border-box;overflow-x:hidden}.phl #bgm input{display:none}.phl #bgm{padding:2px;left:50%;bottom:auto;top:14px}
 .phl .acapa{max-height:46vh}
-#giro{position:fixed;inset:0;z-index:55;background:rgba(15,10,21,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
-#giro[hidden]{display:none}
-#giro b{font-family:var(--font-d);font-weight:400;font-size:30px}#giro p{margin:0;color:#d9cfe6;line-height:1.45;max-width:30ch}
-#giro i{width:58px;height:104px;border:5px solid #fff;border-radius:13px;animation:giro 2.2s ease-in-out infinite;margin:14px 0 24px}
-@keyframes giro{0%,20%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+/* celular em pé na partida: o jogo inteiro é desenhado de lado ("rot"), sem depender de o aparelho girar */
+.rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}
+.rot body{position:fixed;left:0;top:0;width:var(--W);height:var(--H);transform-origin:0 0;transform:translateX(var(--H)) rotate(90deg)}
 #ioTip{display:flex;gap:8px;align-items:center;background:#1a1323;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.35}
 #ioTip[hidden]{display:none}#ioTip button{margin-left:auto}
-@media (max-width:700px){#plist{width:auto;right:calc(8px + env(safe-area-inset-right,0px));flex-direction:row;flex-wrap:wrap;gap:3px}.pc{grid-template-columns:22px 34px;font-size:10px;padding:2px 4px}.pc img{width:22px;height:22px}.pc .nm>span:first-child{display:none}.pc .em{right:-6px;top:-10px;font-size:16px}#bar{display:none}#top{left:calc(8px + env(safe-area-inset-left,0px));transform:none;font-size:12px;gap:6px;padding:5px 10px}#emo{flex-direction:column;bottom:calc(215px + env(safe-area-inset-bottom,0px))}#emo button{width:34px;height:34px;font-size:17px}#feed{top:calc(100px + env(safe-area-inset-top,0px))}}
-@media (min-width:900px){#spec{left:calc(12px + env(safe-area-inset-left,0px));transform:none;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:min(470px,40vw)}}   /* espectador no canto, sem cobrir o meio da arena */
+@media (max-width:700px){#plist{width:auto;right:calc(8px + var(--sr));flex-direction:row;flex-wrap:wrap;gap:3px}.pc{grid-template-columns:22px 34px;font-size:10px;padding:2px 4px}.pc img{width:22px;height:22px}.pc .nm>span:first-child{display:none}.pc .em{right:-6px;top:-10px;font-size:16px}#bar{display:none}#top{left:calc(8px + var(--sl));transform:none;font-size:12px;gap:6px;padding:5px 10px}#emo{flex-direction:column;bottom:calc(215px + var(--sb))}#emo button{width:34px;height:34px;font-size:17px}#feed{top:calc(100px + var(--st))}}
+@media (min-width:900px){#spec{left:calc(12px + var(--sl));transform:none;bottom:calc(12px + var(--sb));max-width:min(470px,40vw)}}   /* espectador no canto, sem cobrir o meio da arena */
 #shopOv .box>.row:last-child{position:sticky;bottom:-20px;margin-bottom:-20px;padding:14px 0 20px;background:linear-gradient(rgba(35,26,46,0),var(--panel) 40%)}
 #shopTime:empty{display:none}
 @media (max-width:440px){#banner{white-space:normal;width:92vw}.podc{flex-basis:120px;padding:8px}.podc canvas{width:96px;height:84px}.podc .tt{font-size:17px}.podc .nm{font-size:15px}.podc small{font-size:11px}#top{font-size:11px;gap:5px;padding:4px 9px;max-width:calc(100vw - 150px);overflow:hidden}#top .sh{display:none}#gold span{padding:4px 9px;font-size:13px}#emo{opacity:.8}#emo button{width:30px;height:30px;font-size:15px;border-radius:8px}#feed div{font-size:11px;max-width:calc(100vw - 24px);white-space:normal;text-align:right}}
@@ -384,13 +384,12 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 <div id="emo" hidden></div>
 <div id="phRot" hidden><button data-rt="-1" title="Girar para a esquerda">↺<small>Z</small></button><button data-rt="0" title="Espelhar">⇋<small>C</small></button><button data-rt="1" title="Girar para a direita">↻<small>X</small></button></div>
 <div id="touch"><div id="joy"><svg viewBox="0 0 140 140"><path d="M70 9l10 13H60zM70 131l10-13H60zM9 70l13-10v20zM131 70l-13-10v20z"/></svg><b>Arraste para andar</b><i></i></div><div id="tsk"></div></div>
-<div id="giro" hidden><i></i><b>Deite o celular</b><p>O Poke Impact é jogado com o celular deitado. Se a tela não girar, desligue a trava de rotação.</p><button class="ghost" id="giroNo">Jogar em pé mesmo</button></div>
 
 <div class="ov" id="menu">
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v108 · 20/12</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
+      <div class="mhead"><h1>Poke Impact <small>v109 · 21/12</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
         <div class="meBox"><div class="row" style="justify-content:space-between;gap:6px"><small id="nickL">Seu nome</small><button class="link" id="nickEdit" hidden style="padding:0;font-size:12px">✏️ trocar nome</button></div><input id="nick" placeholder="Digite seu nome" maxlength="12"><div id="accRow" hidden><div id="accBox"></div></div></div>
@@ -471,7 +470,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 </div>
 <div class="ov" id="newsOv" hidden>
   <div class="box news">
-    <h2>📰 Nota de Atualização · v108</h2>
+    <h2>📰 Nota de Atualização · v109</h2>
     <div id="newsBody"></div>
     <div class="row" style="justify-content:flex-end"><button class="go" id="newsOk">Bora jogar!</button></div>
   </div>
@@ -819,10 +818,20 @@ const mouse = { x:0, y:0, wx:5, wy:5, rdown:false };
 const held = {};
 let T = 40, OX = 0, OY = 0, W = 0, H = 0;
 
-function mobCls(){ const c = document.documentElement.classList; if (typeof MOB === 'undefined') return; c.toggle('mob', MOB); c.toggle('phl', phoneL()); }
+// tamanho lógico da tela: na partida, no celular, é sempre deitado. Se o aparelho está em pé, a página gira 90° (ROT.on)
+const ROT = { on:false, mq:null };
+function viewSize(){ const rot = typeof G !== 'undefined' && ROT.ok && G.phase !== 'menu' && innerHeight > innerWidth; return rot ? [innerHeight, innerWidth, true] : [innerWidth, innerHeight, false]; }
+function mobCls(){ const c = document.documentElement.classList, st = document.documentElement.style; st.setProperty('--W', W + 'px'); st.setProperty('--H', H + 'px'); if (!ROT.ok) return;
+  const phl = W > H, play = phl && G.phase !== 'menu'; c.add('mob'); c.toggle('phl', phl); c.toggle('rot', ROT.on);
+  if (!ROT.mq){ ROT.mq = []; for (const sh of document.styleSheets) if (!sh.href) for (const q of sh.cssRules) if (q.media && /max-width/.test(q.media.mediaText)) ROT.mq.push([q.media, q.media.mediaText]); }
+  for (const [m, t] of ROT.mq){ const v = play ? 'not all' : t; if (m.mediaText !== v) m.mediaText = v; }   // as regras de tela estreita não valem na partida deitada
+  if (play) SAFE.r = Math.max(0, (parseFloat(getComputedStyle($('#gold')).right) || 10) - 10); }
+// toque e retângulos em coordenadas do jogo (desfaz o giro da página)
+const tpt = t => ROT.on ? { x:t.clientY, y:H - t.clientX } : { x:t.clientX, y:t.clientY };
+function lrect(el){ const r = el.getBoundingClientRect(); return ROT.on ? { left:r.top, top:H - r.right, width:r.height, height:r.width } : { left:r.left, top:r.top, width:r.width, height:r.height }; }
 function resize(){
   const d = Math.min(2, devicePixelRatio || 1);
-  W = innerWidth; H = innerHeight; mobCls();
+  [W, H, ROT.on] = viewSize(); mobCls();
   cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px';
   cx.setTransform(d, 0, 0, d, 0, 0); cx.imageSmoothingEnabled = false;
   camera(true);
@@ -832,9 +841,10 @@ const sx = x => OX + x * T, sy = y => OY + y * T;
 // câmera: no PC mostra a arena inteira; no celular segue o seu Pokémon
 const CAM = { x:8, y:8 };
 // celular (tela de toque): tela cheia, deitado e controles próprios. ?mob=1 liga à força, para testar no computador
-const MOB = /[?&]mob=1/.test(location.search) || (matchMedia('(pointer:coarse)').matches && navigator.maxTouchPoints > 0 && !matchMedia('(any-pointer:fine)').matches);
+const MOB = /[?&]mob=1/.test(location.search) || (navigator.maxTouchPoints > 0 && (/Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches));   // celular com caneta também conta
+ROT.ok = MOB;
 const SAFE = { r:0 };   // entalhe da câmera (lado direito)
-const phoneL = () => MOB && W > H && H < 600;   // celular deitado
+const phoneL = () => MOB && W > H;   // celular deitado
 function camera(snap){
   const phl = phoneL(), narrow = W < 700 && !phl, big = (G.map === 'gb' || G.map === 'pq') && G.phase !== 'menu', zm = clamp(CFG.zoom || 1, 1, 2.5), span = (narrow ? 12 : big ? 17 : SIZE + 6.5) / zm, top = phl ? 26 : narrow ? 120 : 50, bot = phl ? 6 : narrow ? 170 : 84;
   T = phl ? (H - top - bot) / ((G.phase !== 'menu' && isShip() ? 13.5 : Math.min(SIZE + 2.5, 11)) / zm) : Math.min(W / span, (H - top - bot) / span);   // deitado: 11 casas de altura, seguindo o seu Pokémon
@@ -4683,6 +4693,7 @@ function hudBar(){
   }
 }
 function hudList(force){
+  if (MOB && phoneL() && G.phase !== 'menu') return mobList(force);
   if (G.map === 'pq' && G.phase !== 'menu') return pqList(force);
   if (G.map === 'dg' && G.phase !== 'menu'){   // Desvie: placar de tempo no lugar da barra de vida
     const best = Math.max(0, ...G.units.map(u => u.dgBest || 0)), now = u => u.alive && (G.phase === 'play' || G.phase === 'roundEnd') ? (G.playT || 0) : (u.dgT || 0);
@@ -4692,7 +4703,22 @@ function hudList(force){
   const html = G.units.map(u => `<div class="pc ${u.out ? 'out' : !u.alive ? 'dead' : ''}" style="--c:${u.col}"><img src="${IMG[u.sp] ? IMG[u.sp].por : ''}" alt=""><span class="nm"><span>${u.name}</span><span>${u.out ? '💀' : '❤'.repeat(Math.min(5, u.lives))}</span></span><span class="hp"><i style="width:${Math.max(0, u.hp / u.maxhp * 100)}%;background:${u.col}"></i></span>${u.emo ? `<span class="em">${u.emo.e}</span>` : ''}</div>`).join('');
   if (force || html !== hudList.last){ $('#plist').innerHTML = html; hudList.last = html; }
 }
+// celular: só o essencial, no canto de cima à direita. Desvie: o seu tempo e o recorde; jogos com minimapa ou placar: sem lista de jogadores
+function mobList(force){ const need = !['dg','pq','fg','gb'].includes(G.map) && !isPb() && !isZona();
+  const html = !need ? '' : G.units.map(u => `<div class="mp ${u.out ? 'out' : !u.alive ? 'dead' : ''}" style="--c:${u.col}"><img src="${IMG[u.sp] ? IMG[u.sp].por : ''}" alt=""><b>${u.out ? '×' : u.lives}</b></div>`).join('');
+  if (force || html !== hudList.last){ $('#plist').innerHTML = html; hudList.last = html; } }
+function mobTop(){ const me = G.me, play = G.phase === 'play', mmss = v => Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); let h = '', g = '🪙 ' + (me ? me.gold : 0);
+  if (G.map === 'pq'){ const H = G.units.filter(u => !u.pqR), hd = Math.ceil(G.pqHide || 0), tl = Math.max(0, Math.ceil(G.pqT || 0)); g = '⭐ ' + (me ? me.pqPts || 0 : 0);
+    h = `<span>${me && me.pqR ? '🔦' : me && me.pqC ? '🔒 preso' : '🙈'}</span><span style="color:#ff8a8a">🔴 ${G.pqN || 0}/${G.pqGoal || 7}</span>${G.pqVira ? `<span>🐕 ${G.units.length - H.length} × ${H.length} 🙈</span>` : `<span>${H.filter(u => !u.pqC).length}/${H.length} livres</span>`}` + (play ? hd > 0 ? `<span class="warn">⏳ ${hd} s</span>` : `<span class="${tl <= 30 ? 'warn' : ''}">⏱ ${mmss(tl)}</span>` : '') + (G.pqSv > 0 && me && me.pqR ? '<span class="warn">🔔 jaula!</span>' : ''); }
+  else if (G.map === 'dg'){ g = ''; let b = null; for (const u of G.units) if (u.dgBest > 0 && (!b || u.dgBest > b.dgBest)) b = u; const now = me ? me.alive && (play || G.phase === 'roundEnd') ? G.playT || 0 : me.dgT || 0 : 0;
+    h = `<span>⏱ ${fmtS(now)}</span>` + (b ? `<span style="color:#ffd76a">🏆 ${b === me ? 'você' : b.name} ${fmtS(b.dgBest)}</span>` : ''); }
+  else if (G.map === 'fg'){ const sc = G.fgSc || [0, 0], tl = Math.max(0, Math.ceil(G.fgT ?? FG.time));
+    h = `<span><b style="color:${TEAMCOL[rt(0)][0]}">${sc[0]}</b> × <b style="color:${TEAMCOL[rt(1)][0]}">${sc[1]}</b></span>` + (play ? `<span class="${tl <= 30 ? 'warn' : ''}">⏱ ${tl > 0 ? mmss(tl) : 'ponto de ouro'}</span>` : '') + (play && me && me.alive && !fgHome(me) && !me.fgP ? '<span class="warn">volte para o seu barco!</span>' : ''); }
+  else if (isPb() || isZona()) return false;
+  else { const q = Math.ceil(G.shrinkIn); h = (G.map === 'gb' ? `<span>👥 ${G.units.filter(u => u.alive).length}</span>` : `<span>R${G.round}</span>`) + (!play ? '' : platGone() ? '<span class="warn">sem chão</span>' : lastStage() ? '<span>chão firme</span>' : `<span class="${q <= WARN ? 'warn' : ''}">encolhe em ${q} s</span>`); }
+  $('#top').innerHTML = h; $('#goldv').textContent = g; $('#goldv').hidden = !g; document.documentElement.style.setProperty('--gw', $('#gold').offsetWidth + 'px'); return true; }
 function hudTop(){
+  if (MOB && phoneL() && mobTop()) return; $('#goldv').hidden = false;
   if (G.map === 'pq' && G.phase !== 'menu') return pqTop();
   if (G.map === 'fg'){ const sc = G.fgSc || [0, 0], tl = Math.max(0, Math.ceil(G.fgT ?? FG.time)), me = G.me, ch = me ? (G.fgM || []).filter(b => b.e === me).length : 0;
     $('#top').innerHTML = `<span style="font-weight:800"><b style="color:${TEAMCOL[rt(0)][0]}">${TEAMNAME[rt(0)]} ${sc[0]}</b> × <b style="color:${TEAMCOL[rt(1)][0]}">${sc[1]} ${TEAMNAME[rt(1)]}</b></span><span>primeiro a ${FG.goal}</span>` +
@@ -4720,7 +4746,7 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 // zoom: rodinha do mouse (ou + e −). Com zoom a câmera acompanha o seu Pokémon
 let zoomTip = null;
 function setZoom(z){ CFG.zoom = Math.round(clamp(z, 1, 2.5) * 100) / 100; store.set('nt-cfg', CFG);
-  if (!zoomTip){ zoomTip = document.createElement('div'); zoomTip.style.cssText = 'position:fixed;left:50%;top:calc(52px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:6;background:rgba(21,15,28,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;pointer-events:none'; document.body.appendChild(zoomTip); }
+  if (!zoomTip){ zoomTip = document.createElement('div'); zoomTip.style.cssText = 'position:fixed;left:50%;top:calc(52px + var(--st));transform:translateX(-50%);z-index:6;background:rgba(21,15,28,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:800;pointer-events:none'; document.body.appendChild(zoomTip); }
   zoomTip.textContent = CFG.zoom <= 1 ? 'Zoom: arena inteira' : `Zoom ${CFG.zoom.toFixed(1).replace('.', ',')}×`; zoomTip.hidden = false;
   clearTimeout(setZoom.t); setZoom.t = setTimeout(() => zoomTip.hidden = true, 1200); }
 cv.addEventListener('wheel', e => { e.preventDefault(); setZoom((CFG.zoom || 1) * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); }, { passive:false });
@@ -4769,20 +4795,20 @@ addEventListener('touchstart', e => {
   touchOn(); touch.at = performance.now();
   for (const t of e.changedTouches){
     const el = document.elementFromPoint(t.clientX, t.clientY);
-    if (el && el.closest('#joy') && touch.joyId === null){ touch.joyId = t.identifier; touch.jc = $('#joy').getBoundingClientRect(); moveJoy(t); e.preventDefault(); }
-    else if (el && el.closest('#tsk .sl')){ const b = el.closest('.sl'); b.classList.add('press'); touch.sk = { id:t.identifier, i:+b.dataset.i, x:t.clientX, y:t.clientY, el:b }; e.preventDefault(); }
+    if (el && el.closest('#joy') && touch.joyId === null){ touch.joyId = t.identifier; touch.jc = lrect($('#joy')); moveJoy(t); e.preventDefault(); }
+    else if (el && el.closest('#tsk .sl')){ const b = el.closest('.sl'); b.classList.add('press'); touch.sk = { id:t.identifier, i:+b.dataset.i, x:tpt(t).x, y:tpt(t).y, el:b }; e.preventDefault(); }
     else if (el === cv && G.phase !== 'menu'){ e.preventDefault(); $('#emo').classList.remove('op');
-      if (touch.joyId === null && t.clientX < W * .45 && t.clientY > H * .3){   // metade esquerda inteira: o controle vai até o dedo
-        const j = $('#joy'); j.style.transform = ''; const r = j.getBoundingClientRect(), x = clamp(t.clientX, r.width / 2 + 4, W * .45), y = clamp(t.clientY, r.height / 2 + 4, H - r.height / 2 - 4);
-        j.style.transform = `translate(${x - r.left - r.width / 2}px,${y - r.top - r.height / 2}px)`; touch.joyId = t.identifier; touch.jc = j.getBoundingClientRect(); moveJoy(t); } }
+      const p = tpt(t); if (touch.joyId === null && p.x < W * .45 && p.y > H * .3){   // metade esquerda inteira: o controle vai até o dedo
+        const j = $('#joy'); j.style.transform = ''; const r = lrect(j), x = clamp(p.x, r.width / 2 + 4, W * .45), y = clamp(p.y, r.height / 2 + 4, H - r.height / 2 - 4);
+        j.style.transform = `translate(${x - r.left - r.width / 2}px,${y - r.top - r.height / 2}px)`; touch.joyId = t.identifier; touch.jc = lrect(j); moveJoy(t); } }
   }
 }, { passive:false });
 function touchOn(){ if (!touch.on){ touch.on = true; $('#touch').classList.add('on'); } }
-function moveJoy(t){ $('#joy').classList.add('used'); const r = touch.jc, cx0 = r.left + r.width / 2, cy0 = r.top + r.height / 2; let dx = (t.clientX - cx0) / 48, dy = (t.clientY - cy0) / 48; const l = Math.hypot(dx, dy); if (l > 1){ dx /= l; dy /= l; } touch.jx = l < .15 ? 0 : dx; touch.jy = l < .15 ? 0 : dy; $('#joy i').style.transform = `translate(${dx * 40}px,${dy * 40}px)`; }
+function moveJoy(t){ $('#joy').classList.add('used'); const r = touch.jc, cx0 = r.left + r.width / 2, cy0 = r.top + r.height / 2; const p = tpt(t); let dx = (p.x - cx0) / 48, dy = (p.y - cy0) / 48; const l = Math.hypot(dx, dy); if (l > 1){ dx /= l; dy /= l; } touch.jx = l < .15 ? 0 : dx; touch.jy = l < .15 ? 0 : dy; $('#joy i').style.transform = `translate(${dx * 40}px,${dy * 40}px)`; }
 addEventListener('touchmove', e => {
   for (const t of e.changedTouches){
     if (t.identifier === touch.joyId){ moveJoy(t); e.preventDefault(); }
-    if (touch.sk && t.identifier === touch.sk.id){ const dx = t.clientX - touch.sk.x, dy = t.clientY - touch.sk.y, l = Math.hypot(dx, dy);
+    if (touch.sk && t.identifier === touch.sk.id){ const dx = tpt(t).x - touch.sk.x, dy = tpt(t).y - touch.sk.y, l = Math.hypot(dx, dy);
       if (l > 18 && G.me){ const s = G.me.sk[touch.sk.i], d = SK[s.id]; touch.aim = { dx:dx / l, dy:dy / l, len:d.range || d.len || d.dist || d.rad || 3 }; } else touch.aim = null; e.preventDefault(); }
   }
 }, { passive:false });
@@ -4802,22 +4828,24 @@ addEventListener('touchend', touchEnd); addEventListener('touchcancel', touchEnd
 
 /* ---------- celular: tela cheia e deitado ---------- */
 // O navegador só deixa entrar em tela cheia depois de um toque: qualquer toque no menu já liga (menos ao digitar ou fazer login).
-const FULL = { no:false, ask:0 }, rootEl = document.documentElement;
+const FULL = { ask:0 }, rootEl = document.documentElement;
 const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode:fullscreen)').matches || matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
 function lockLand(){ try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => {}); } catch(e){} }
 function goFull(){ if (!MOB) return; if (isFull()){ lockLand(); return; }
   const f = rootEl.requestFullscreen || rootEl.webkitRequestFullscreen; if (!f || performance.now() - FULL.ask < 600) return; FULL.ask = performance.now();
   try { const p = f.call(rootEl, { navigationUI:'hide' }); if (p && p.then) p.then(lockLand, () => {}); else setTimeout(lockLand, 300); } catch(e){} }
 if (MOB){
-  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('input,textarea,select,label,#gate,#accOv,#giroNo')) return; goFull(); }, true);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('input,textarea,select,label,#gate,#accOv')) return; goFull(); }, true);
   addEventListener('touchend', () => { if (G.phase !== 'menu') goFull(); });   // saiu da tela cheia sem querer: o próximo toque na partida volta
-  $('#giroNo').onclick = () => { FULL.no = true; giroTick(); };
-  addEventListener('popstate', () => { if (G.phase !== 'menu' && G.phase !== 'over'){ try { history.pushState({ jogo:1 }, ''); } catch(e){} openCfg(); } });   // "voltar" do celular no meio da partida abre as opções em vez de sair do jogo
   const ios = /iPhone|iPod/.test(navigator.userAgent); $('#ioTip').hidden = !(ios && !isFull() && !store.get('nt-iotip')); $('#ioNo').onclick = () => { store.set('nt-iotip', 1); $('#ioTip').hidden = true; };
 }
-// todo quadro: aviso para deitar o celular, controles na tela desde o começo da partida
-function giroTick(){ if (!MOB) return; const on = G.phase !== 'menu', bad = on && W < H && !FULL.no; if ($('#giro').hidden === bad) $('#giro').hidden = !bad; FULL.bad = bad;
-  if (on && !giroTick.on){ touchOn(); $('#joy').classList.remove('used'); lockLand(); const st = getComputedStyle($('#gold')); SAFE.r = Math.max(0, (parseFloat(st.right) || 10) - 10); try { if (!(history.state && history.state.jogo)) history.pushState({ jogo:1 }, ''); } catch(e){} }
+// "voltar" do navegador ou do celular: na partida abre as opções; na sala de espera sai da sala direito (sem deixar um boneco para trás)
+const backMark = () => { try { if (!(history.state && history.state.jogo)) history.pushState({ jogo:1 }, ''); } catch(e){} };
+addEventListener('popstate', () => {
+  if (G.phase !== 'menu'){ if (!MOB && !NET.on) return; backMark(); if (G.phase !== 'over') openCfg(); }
+  else if (NET.on){ if (MS === 'poke'){ backMark(); menuScreen('prev'); } else menuScreen('back'); } });
+function giroTick(){ const on = G.phase !== 'menu', mk = NET.on || (MOB && on); if (mk && !giroTick.mk) backMark(); giroTick.mk = mk;
+  if (MOB && on && !giroTick.on){ touchOn(); $('#joy').classList.remove('used'); lockLand(); }
   giroTick.on = on; }
 
 /* ---------- teclas configuráveis ---------- */
@@ -4963,15 +4991,14 @@ function coversTry(){ if (COVER.ok || COVER.wait) return;
   for (const [k] of GAMES){ const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d'); try { COVART[k](g, 480, 270); } catch(e){ console.warn('capa', k, e); } COVER[k] = c.toDataURL('image/jpeg', .86); }
   COVER.ok = 1; document.querySelectorAll('img[data-cov]').forEach(im => { im.src = COVER[im.dataset.cov]; }); }
 // ---------- Nota de Atualização: aparece uma vez por versão; o botão 📰 abre de novo ----------
-const NEWS_V = 'v108';
+const NEWS_V = 'v109';
 const NEWS = `<p class="sub" style="margin:0">O que mudou nesta versão:</p>
 <ul class="nlist">
-<li><b>📦 Jogo novo: Prop Hunt.</b> Os Dittos viram objetos sorteados, de um balde a uma casa inteira, e andam devagar disfarçados. Quem é achado vira Growlithe e ajuda a procurar.</li>
-<li><b>🎲 Trocar de objeto</b> custa 5 segundos como Ditto, à vista. Gire o seu com Z e X (C espelha). Os gigantes aguentam 2 golpes.</li>
-<li><b>🔥 O Growlithe só pega com golpe:</b> Bote, Lança-chamas ou Roda de Fogo. O golpe A custa uma Pokébola, dos dois lados.</li>
-<li><b>🌫️ Névoa como antes.</b> O chão cai só pela borda, uma fileira de cada vez, até o centro. Sem buracos no meio e sem cair de duas em duas.</li>
-<li><b>📱 Celular de verdade.</b> Em todos os jogos: tela deitada, tela cheia e controles brancos e grandes. Para andar, arraste o dedo na metade esquerda.</li>
-<li><b>🙈 Pique-Esconde</b> agora é só polícia e ladrão: quem é pego vai para a jaula e os amigos podem salvar todos.</li>
+<li><b>📱 Celular sempre deitado.</b> Começou a partida, o jogo aparece de lado em qualquer celular, mesmo com o giro da tela travado. É só virar o aparelho.</li>
+<li><b>👀 Tela limpa no celular.</b> Só o essencial fica no canto de cima, à direita. No Desvie aparecem o seu tempo e o recorde.</li>
+<li><b>👥 Sem jogador repetido.</b> Quem volta de página e entra de novo na sala não aparece mais duas vezes. Se a partida já começou, retoma o mesmo Pokémon.</li>
+<li><b>🌫️ Névoa como antes.</b> O chão cai só pela borda, uma fileira de cada vez, até o centro.</li>
+<li><b>📦 Prop Hunt.</b> Os Dittos viram objetos sorteados, de um balde a uma casa inteira, e o Growlithe só pega com golpe.</li>
 </ul>`;
 function newsOpen(){ $('#newsBody').innerHTML = NEWS; $('#newsOv').hidden = false; }
 function newsClose(){ $('#newsOv').hidden = true; store.set('nt-news', NEWS_V); }
@@ -5098,10 +5125,10 @@ $('#quitBtn').onclick = () => {
 let last = performance.now(), hudT = 0, loopAt = 0;
 function loop(now){
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; loopAt = performance.now();
-  if (innerWidth !== W || innerHeight !== H) resize(); else camera(false);
+  { const v = viewSize(); if (v[0] !== W || v[1] !== H || v[2] !== ROT.on || (MOB && loop.ph !== (G.phase === 'menu'))){ loop.ph = G.phase === 'menu'; resize(); } else camera(false); }
   giroTick();
   if (isClient()) clientUpdate(dt);
-  else if (!G.paused && !(FULL.bad && !NET.on) && (!document.hidden || NET.on)) update(dt);
+  else if (!G.paused && (!document.hidden || NET.on)) update(dt);
   if (NET.on && NET.host){ NET.sendT -= dt; if (NET.sendT <= 0){ NET.sendT = .05; netBroadcast(); } }
   draw();
   hudT -= dt; if (hudT <= 0 && G.phase !== 'menu'){ hudT = .1; hudBar(); hudList(); hudTop(); }
@@ -5339,10 +5366,10 @@ async function netHost(){
   });
   renderMenu();
 }
-function netDrop(c){
+function netDrop(c, quiet){
   const w = (NET.wait || []).indexOf(c); if (w >= 0){ NET.wait.splice(w, 1); waitInfo(); roomsTrack(); return; }
   const i = NET.peers.indexOf(c); if (i < 0) return; NET.peers.splice(i, 1); roomsTrack();
-  if (c.u){ c.u.human = false; c.u.remote = null; feed(`${c.nick} saiu: um bot assume`, '#ff6a3d'); }
+  if (c.u){ c.u.human = false; c.u.remote = null; (NET.gone = (NET.gone || []).filter(g => g.u !== c.u && G.units.includes(g.u))).push({ u:c.u, uid:c.uid, dev:c.dev, nick:c.nick, sp:c.sp, tm:c.tm }); if (!quiet) feed(`${c.nick} saiu: um bot assume`, '#ff6a3d'); c.u = null; }
   if (G.phase === 'menu') netLobby();
 }
 function netLobby(){
@@ -5364,12 +5391,19 @@ function renderLobby(list){
   $('#play').hidden = !NET.host; $('#mkRoom').disabled = $('#joinRoom').disabled = true;
 }
 function netHostRecv(c, m){
-  c.seen = performance.now();
+  c.seen = performance.now(); if (c.old) return;
+  if (m.t === 'hb'){ c.hb = 1; return; }
+  if (m.t === 'bye'){ netDrop(c); try { c.close(); } catch(e){} return; }
   if (m.t === 'hello'){
     const no = why => { c.send({ t:'full', why, pw:/senha/i.test(why) ? 1 : 0 }); setTimeout(() => c.close(), 300); };
     if (roomLocked() && String(m.pw || '').trim().toLowerCase() !== NET.pw.toLowerCase()) return no(m.pw ? 'Senha errada. Confira com quem criou a sala.' : '🔒 Essa sala tem senha: digite a senha e tente de novo.');
+    c.uid = typeof m.uid === 'string' && UUIDRE.test(m.uid) ? m.uid : null; c.nick = cleanNick(m.nick) || 'Amigo'; c.dev = typeof m.dev === 'string' ? m.dev.slice(0, 40) : '';
+    const same = o => o !== c && ((c.uid && o.uid === c.uid) || (c.dev && o.dev === c.dev && o.nick === c.nick));
+    for (const o of NET.peers.concat(NET.wait || [])) if (same(o)){ o.old = true; try { if (o.open) o.send({ t:'full', why:'Você entrou nesta sala de novo por outra aba ou aparelho.' }); } catch(e){} netDrop(o, true); setTimeout(() => { try { o.close(); } catch(e){} }, 300); }
     if (NET.peers.length + (NET.wait || []).length >= 7) return no('A sala está cheia (8 jogadores).');
-    c.nick = cleanNick(m.nick) || 'Amigo'; c.uid = typeof m.uid === 'string' && UUIDRE.test(m.uid) ? m.uid : null; c.sp = POKE[m.sp] ? m.sp : 6;
+    c.sp = POKE[m.sp] ? m.sp : 6;
+    const g = G.phase !== 'menu' && G.phase !== 'over' && (NET.gone || []).find(g => same(g) && G.units.includes(g.u) && !g.u.human);
+    if (g){ NET.gone.splice(NET.gone.indexOf(g), 1); c.u = g.u; c.sp = g.sp; c.tm = g.tm; c.skin = g.u.skin || null; g.u.human = true; g.u.remote = c; g.u.mvx = g.u.mvy = 0; NET.peers.push(c); NET.osSig = ''; netStartMsg(c); feed(`${c.nick} voltou para a partida`, '#7fe05a'); roomsTrack(); return; }   // caiu ou voltou de página no meio: retoma o mesmo boneco
     if (G.phase !== 'menu'){   // partida rolando: entra na fila e joga a próxima
       c.wait = true; (NET.wait = NET.wait || []).push(c); c.send({ t:'wait', host:NET.nick, map:CFG.map });
       feed(`⏳ ${c.nick} entrou na sala e está esperando a próxima partida`, '#7fe05a'); waitInfo(); roomsTrack(); peerSkin(c); return; }
@@ -5388,9 +5422,9 @@ function netHostRecv(c, m){
   else if (m.t === 'emo' && EMOTES.includes(m.e)) emote(u, m.e);
 }
 function netCheckReady(){ if (G.phase === 'shop' && G.units.every(u => !u.human || u.out || u.ready)) closeShop(); }
-function netStartMsg(){
+function netStartMsg(only){
   const units = G.units.map(u => [u.sp, u.name, u.col, u.human ? 1 : 0, u.team, u.skin || 0]);
-  NET.peers.forEach(c => { c.seen = performance.now(); if (c.open) c.send({ t:'start', you:G.units.indexOf(c.u), units, lives:CFG.lives, mo:G.mode, fm:G.fmt, fg:CFG.map === 'fg' ? 1 : 0, pq:CFG.map === 'pq' ? 1 : 0, pqv:G.pqVira ? 1 : 0, ph:G.pqPH ? 1 : 0, pha:G.phAim ? 1 : 0 }); });
+  (only ? [only] : NET.peers).forEach(c => { c.seen = performance.now(); if (c.open) c.send({ t:'start', you:G.units.indexOf(c.u), units, lives:CFG.lives, mo:G.mode, fm:G.fmt, fg:CFG.map === 'fg' ? 1 : 0, pq:CFG.map === 'pq' ? 1 : 0, pqv:G.pqVira ? 1 : 0, ph:G.pqPH ? 1 : 0, pha:G.phAim ? 1 : 0 }); });
 }
 // objetos parados (paredes, árvores, mastros, pedras) vão só 1×/s ou quando mudam: no mapa grande são mais de 100
 const OB_STATIC = new Set(['tree','rock','xmas','wall','mast']);
@@ -5432,6 +5466,13 @@ function netBroadcast(){
 const skId = d => { for (const k in SK) if (SK[k].n === d.n) return k; return 'brasa'; };
 
 /* convidado */
+// identifica o aparelho: se a mesma pessoa entra de novo na sala, a conexão antiga sai e ela volta para o lugar dela
+const DEVID = store.get('nt-dev') || (() => { const d = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); store.set('nt-dev', d); return d; })();
+setInterval(() => { if (isClient()) netSend({ t:'hb' }); }, 3000);
+setInterval(() => { if (!(NET.on && NET.host) || G.phase !== 'menu') return; const now = performance.now(); for (const c of NET.peers.concat(NET.wait || [])) if (c.hb && now - c.seen > 60000){ try { c.close(); } catch(e){} netDrop(c); } }, 5000);   // na sala de espera, quem sumiu há 1 minuto sai da lista
+// fechou a aba ou voltou de página: avisa na hora
+addEventListener('pagehide', () => { if (!NET.on) return; NET.bye = 1; try { if (NET.host){ for (const c of NET.peers.concat(NET.wait || [])) c.close(); } else netSend({ t:'bye' }); } catch(e){} try { NET.peer.destroy(); } catch(e){} });
+addEventListener('pageshow', e => { if (e.persisted && NET.bye) location.reload(); });
 async function netJoin(){
   const nick = getNick(); if (!nick) return;
   const code = ($('#roomIn').value || '').trim().toUpperCase(); if (code.length !== 4){ $('#roomIn').focus(); return; }
@@ -5442,7 +5483,7 @@ async function netJoin(){
   NET.peer.on('error', e => { onlineErr(e.type === 'peer-unavailable' ? 'Sala ' + code + ' não encontrada. Confira o código (ou a sala já fechou).' : 'Erro no online: ' + e.type); $('#mkRoom').disabled = $('#joinRoom').disabled = false; });
   NET.peer.on('open', () => {
     const c = NET.conn = NET.peer.connect(roomId(code), { reliable:true, serialization:'json' });
-    c.on('open', () => c.send({ t:'hello', nick, sp:CFG.sp, uid:AUTH.user ? AUTH.user.id : null, pw:($('#roomPw').value || '').trim() }));
+    c.on('open', () => c.send({ t:'hello', dev:DEVID, nick, sp:CFG.sp, uid:AUTH.user ? AUTH.user.id : null, pw:($('#roomPw').value || '').trim() }));
     c.on('data', netClientRecv);
     c.on('close', () => { if (NET.on){ banner('O anfitrião saiu', 'A partida acabou', 5); feed('Conexão com o anfitrião perdida', '#ff6a3d'); NET.on = false; } });
   });
