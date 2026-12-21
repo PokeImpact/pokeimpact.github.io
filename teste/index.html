@@ -383,7 +383,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 <button style="padding:11px;border-radius:9px;border:0;background:#9be36a;color:#150f1c;font-weight:800;font-size:16px;cursor:pointer">Entrar</button>
 <small id="gateM" style="color:#ff6a3d;min-height:1em"></small>
 </form></div>
-<script>(function(){ var H='1badc98dec61a458d7c9d181f00385a17de24a75b0444da359c8c57c73cc34a4', S='pokeimpact-teste:', K='pi-teste-senha', g=document.getElementById('gate');
+<script>(function(){ var H='829e6d6115adba21fbade947e22eaaa21e9a0107d7cf07d32d59458020d2615f', S='pokeimpact-teste:', K='pi-teste-senha', g=document.getElementById('gate');
 try { if (localStorage.getItem(K) === H){ g.remove(); return; } } catch(e){}
 function sha(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2, '0'); }).join(''); }); }
 document.getElementById('gateF').onsubmit = function(e){ e.preventDefault(); var v = document.getElementById('gateP').value.trim().toLowerCase();
@@ -404,7 +404,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v109 · 21/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
+      <div class="mhead"><h1>Poke Impact <small>v110 · 21/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
         <div class="meBox"><div class="row" style="justify-content:space-between;gap:6px"><small id="nickL">Seu nome</small><button class="link" id="nickEdit" hidden style="padding:0;font-size:12px">✏️ trocar nome</button></div><input id="nick" placeholder="Digite seu nome" maxlength="12"><div id="accRow" hidden><div id="accBox"></div></div></div>
@@ -485,7 +485,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 <div class="ov" id="newsOv" hidden>
   <div class="box news">
-    <h2>📰 Nota de Atualização · v109</h2>
+    <h2>📰 Nota de Atualização · v110</h2>
     <div id="newsBody"></div>
     <div class="row" style="justify-content:flex-end"><button class="go" id="newsOk">Bora jogar!</button></div>
   </div>
@@ -535,7 +535,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 
 <div id="bgm" hidden><button id="bgmB" title="Música: liga e desliga">🔊</button><input id="bgmV" type="range" min="0" max="100" aria-label="Volume da música"></div>
-<script src="sprites.js?v=105"></script>
+<script src="sprites.js?v=110"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -556,8 +556,8 @@ const POKE = {
   76:  { n:'Golem',     hp:125, spd:1.6, kb:.85, rad:.42, sc:1.1, desc:'Tanque de pedra, o mais lento e pesado. Rola atropelando todo mundo, faz o chão tremer com força sorteada e explode (custa vida). Quando é arremessado, atropela quem estiver no caminho.', kit:['pedra','rolagem','magnitude','encolher','boom'] },
   123: { n:'Scyther',   hp:90,  spd:2.5, kb:1.15, rad:.27, sc:.85, desc:'Rápido, leve e quem mais dá dano. Fica invisível, deixa clones e corta cada vez mais forte.', kit:['lamina','agilidade','giroL','furia','danca'] },
   65:  { n:'Alakazam',  hp:100,  spd:2.2, kb:1.08, rad:.32, sc:1,   desc:'Tira todo mundo do lugar: troca de posição, se teletransporta e devolve golpes.', kit:['confusao','teleporte','psiquico','reflexo','futuro'] },
-  132: { n:'Ditto',     hp:100, spd:2.05, kb:1, rad:.3, sc:1.25, desc:'Pique-Esconde: quem se esconde.', kit:[] },
-  58:  { n:'Growlithe', hp:100, spd:2.05, kb:1, rad:.3, sc:1, desc:'Pique-Esconde: quem procura.', kit:[] },
+  132: { n:'Ditto',     hp:100, spd:2.05, kb:1, rad:.3, sc:1.25, desc:'Polícia e Ladrão: quem se esconde.', kit:[] },
+  58:  { n:'Growlithe', hp:100, spd:2.05, kb:1, rad:.3, sc:1, desc:'Polícia e Ladrão: quem procura.', kit:[] },
 };
 // k: shot · leap · cone · zone · nova · beam · dash · self
 const SK = {
@@ -868,7 +868,7 @@ function camera(snap){
   let tx = SIZE / 2, ty = SIZE / 2;
   if ((narrow || phl || big || ship || zm > 1.05) && G.phase !== 'menu'){ const f = G.me && G.me.alive ? G.me : big ? G.units.find(u => u.alive) : null; if (f){ tx = f.x; ty = f.y; } }   // celular ou com zoom: segue o seu Pokémon
   if (snap){ CAM.x = tx; CAM.y = ty; } else { CAM.x += (tx - CAM.x) * .12; CAM.y += (ty - CAM.y) * .12; }
-  OX = W / 2 - CAM.x * T; OY = top + (H - top - bot) / 2 - CAM.y * T;
+  OX = W / 2 - CAM.x * T; OY = top + (H - top - bot) / 2 - CAM.y * T; if (G.map === 'gg' && G.phase !== 'menu' && G.tilt) OY -= T * .17 * (G.tilt.x * (CAM.x - SIZE / 2) + G.tilt.y * (CAM.y - SIZE / 2));
 }
 const sizeFor = n => n <= 2 ? 10 : n <= 4 ? 12 : n <= 6 ? 14 : 16;   // arena cresce com o número de jogadores
 resize();
@@ -955,7 +955,7 @@ function buildStages(){
       if (SG.pw - k > 0 && SG.y1 - SG.y0 - 2 * k > 0){ rect(SG.xa0 + k, SG.y0 + k, SG.xa1, SG.y1 - k, ships); rect(SG.xb0, SG.y0 + k, SG.xb1 - k, SG.y1 - k, ships); }   // afundam pela borda de fora, pela proa e pela popa
       for (const [key, v] of ships){ const [i, j] = key.split(',').map(Number); if (hull(i, j) && m.get(key) !== 15) m.set(key, v); }
       add(m); if (!ships.size && (!ab || s >= 2)) break; }
-  } else if (pat === 'esconde'){ const L = pqLayout(G.seed || 1, N), m = new Map(); G.pqL = L;   // Pique-Esconde: o chão é todo andável; paredão e lago são do próprio mapa
+  } else if (pat === 'esconde'){ const L = pqLayout(G.seed || 1, N), m = new Map(); G.pqL = L;   // Polícia e Ladrão: o chão é todo andável; paredão e lago são do próprio mapa
     for (let k = 0; k < N * N; k++) if (L.wk[k]) m.set(ck(k % N, (k / N) | 0), 15); add(m);
   } else if (pat === 'fisga'){ const g = fgGeo(N), m = new Map();   // Fisgada: dois barcos, mar no meio, nada afunda
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++){ const cxx = i < N / 2 ? g.cxL : g.cxR, d = Math.min(j + .5 - g.y0, g.y1 - j - .5), hw = g.pw / 2 * Math.min(1, .35 + d * .2); if (d > 0 && Math.abs(i + .5 - cxx) <= hw + .01) m.set(ck(i, j), 15); }
@@ -993,12 +993,14 @@ function safeSpot(x, y, m){ const S = platCells(), I = sInfo(S); if (!I.cells.le
   if (edgeIn(S, x, y) >= need) return [x, y];
   let best = null, bd = 1e9; for (const c of I.cells){ if (c.e < need - 1e-6) continue; const d = Math.hypot(c.x - x, c.y - y); if (d < bd){ bd = d; best = c; } }
   return best ? [best.x + rnd(-.15, .15), best.y + rnd(-.15, .15)] : [x, y]; }
-const MAPNAME = { fg:'da Fisgada', dg:'do Desvie', sq:'quadrado', rd:'redondo', vt:'dos Voltorbs', fl:'floresta', flr:'floresta redonda', pt:'dos navios', ab:'da Abordagem', gb:'da Grande Batalha', ar:'arquipélago', pn:'pântano', sn:'do Snorlax', pq:'do Pique-Esconde' };
+const MAPNAME = { fg:'da Fisgada', dg:'do Desvie', sq:'quadrado', rd:'redondo', vt:'dos Voltorbs', fl:'floresta', flr:'floresta redonda', pt:'dos navios', ab:'da Abordagem', gb:'da Grande Batalha', ar:'arquipélago', pn:'pântano', sn:'do Snorlax', ap:'dos Portais do Abra', gg:'da Gangorra', pq:'do Polícia e Ladrão' };
 const MAPLINE = { fg:['Q joga a língua (sem limite). Foi puxado? Língua no seu mastro ou num amigo para voltar.'], dg:['Um tiro e você cai. Cave (botão Q) para sumir debaixo da terra.', 'Caiu? Você vira atirador: mire e aperte Q para acertar quem sobrou.', 'Quando um Pokémon da água faz a pose de tiro, o tiro vem.'], gb:['Mato alto esconde. Atacar revela.', 'Quebre as caixas: cada Doce Raro deixa você mais forte.', 'Aqui o golpe dói 3 vezes mais. A névoa fecha devagar.'], pt:['A ponte nunca cai. A briga final é na roda do meio.', 'Acerte o mastro do meio do seu navio 3 vezes: os canhões atiram balas retas no outro navio.', 'Ouviu BUM? Olhe os canhões: a bala vem reta.'],
   ab:['Sem ponte no começo: só dá para trocar tiro de um navio para o outro.', 'Acerte o mastro do meio do seu navio 3 vezes: os canhões atiram no outro.', 'As pranchas baixam com o tempo. Depois a briga é em cima delas.'],
   ar:['Pular de ilha em ilha custa um pouco de vida.', 'A névoa fecha pela borda: a ilha do meio é a última a cair.', 'Voo, Teleporte e Portal valem ouro aqui.'],
   pn:['Lama deixa lento: quem fica na poça vira alvo fácil.', 'Bomba de Lama aqui é covardia.', 'Pântano: pise onde está seco.'],
-  sn:['O Snorlax está dormindo… por enquanto.', 'Quando ele se vira, esmaga quem estiver do lado.', 'Bater muito nele acorda ele de mau humor.'] };
+  sn:['O Snorlax está dormindo… por enquanto.', 'Quando ele se vira, esmaga quem estiver do lado.', 'Bater muito nele acorda ele de mau humor.'],
+  ap:['Entrou em um portal, saiu no outro. Com a mesma velocidade.', 'Os golpes também passam pelos portais.', 'Acertou o Abra? Ele se assusta e muda os portais de lugar.'],
+  gg:['O chão pende para o lado com mais gente.', 'Ladeira abaixo, o empurrão fica bem mais forte.', 'Todo mundo do mesmo lado? Fuja para o outro.'] };
 const FLLINE = ['Árvores, pedras e um pinheiro de Natal escorregadio.', 'O Alakazam pode trocar de lugar com árvores e pedras.', 'Esconder atrás da árvore de Natal? Cuidado com o gelo.', 'Cada rodada a floresta muda de lugar.'];
 const VOLTLINE = { 1:['Esta rodada terá 1 Voltorb', 'Um só… mas ele não perdoa.'], 2:['Esta rodada terá 2 Voltorbs', 'Cuidado com a tabelinha dupla!'],
   3:['Esta rodada terá 3 Voltorbs', 'Ninguém vai saber de onde veio a bola.'], 4:['⚠ ESTA RODADA TERÁ 4 VOLTORBS ⚠', 'Que os deuses do pinball tenham piedade de vocês.'] };
@@ -1055,7 +1057,7 @@ const mistDps = () => (platGone() ? 12 : 4 + G.step * .7);   // fraca no começo
 
 /* ---------- obstáculos e gelo ---------- */
 // tree: Árvore de Corte (bloqueia e segura quem bate) · volt: Voltorb (rebate projéteis e Pokémon, como no Pokémon Pinball) · lapras: centro do mapa redondo
-const OBR = { mag:.45, dsh:.4,  tree:.28, mast:.24, barrel:.34, cannon:.32, volt:.38, lapras:.85, rock:.38, xmas:.62, snor:1 };
+const OBR = { mag:.45, dsh:.4,  tree:.28, mast:.24, barrel:.34, cannon:.32, volt:.38, lapras:.85, rock:.38, xmas:.62, snor:1, abra:.36 };
 const VOLT_BIG = .57;   // Voltorb sozinho: 1,5× maior, mais fácil de mirar a tabela
 // ---------- Grande Batalha ----------
 const inBush = (x, y) => !!G.bush && G.bush.has(ck(Math.floor(x), Math.floor(y))) && onPlat(x, y);
@@ -1145,6 +1147,8 @@ function makeObstacles(){
     for (let k = 0; k < n; k++) for (let t = 0; t < 200; t++){ const x = rnd(2, SIZE - 2), y = rnd(2, SIZE - 2), r = rnd(1, 1.6);
       if (G.mud.some(p => Math.hypot(p.x - x, p.y - y) < p.r + r + .6)) continue; G.mud.push({ x, y, r }); break; }
     return; }
+  if (G.map === 'ap'){ G.obs.push({ k:'abra', x:c, y:c, r:OBR.abra, face:Math.PI / 2, hitT:0, anim:0, charge:1, scr:0 }); G.apT = 1; return; }
+  if (G.map === 'gg'){ const d = SIZE * .22; for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) G.obs.push({ k:'rock', x:c + a * d, y:c + b * d, r:.38 }); return; }
   if (G.map === 'sn'){ G.obs.push({ k:'snor', x:c, y:c, r:OBR.snor, face:Math.PI / 2, cd:rnd(5, 7), charge:0, aim:0, chg:0, anim:0, frenzy:0 }); return; }
   if (G.map === 'rd'){
     G.obs.push({ k:'lapras', x:c, y:c, r:OBR.lapras, face:Math.PI / 2, cd:rnd(4, 6), charge:0, aim:0 });
@@ -1180,6 +1184,28 @@ function makeObstacles(){
 }
 const onIce = (x, y) => G.ice.some(p => Math.hypot(x - p.x, y - p.y) < p.r) && onPlat(x, y);
 const onMud = (x, y) => G.mud.length > 0 && G.mud.some(p => Math.hypot(x - p.x, y - p.y) < p.r) && onPlat(x, y);
+// ---------- Portais do Abra: um par de portais ligados, sempre em lados opostos. Ficam 13 s, somem e abrem em outro lugar ----------
+const APD = 13, apOpen = P => P.dur - P.t > .45;   // ao abrir, meio segundo só crescendo (ninguém é engolido de surpresa)
+function apPlace(){ const S = soonCells(), I = sInfo(S), c = SIZE / 2, need = Math.min(2, I.max - 1.1);
+  const ok = (x, y) => edgeIn(S, x, y) >= need && Math.hypot(x - c, y - c) >= 1.7 && !G.obs.some(o => Math.hypot(o.x - x, o.y - y) < o.r + 1.1);
+  const L = need >= .9 ? I.cells.filter(q => ok(q.x, q.y) && ok(2 * c - q.x, 2 * c - q.y)) : []; if (!L.length) return false;
+  let b = null, bs = -1e9; for (let k = 0; k < 4; k++){ const q = pick(L), last = G.apLast ? Math.min(Math.hypot(q.x - G.apLast[0], q.y - G.apLast[1]), Math.hypot(2 * c - q.x - G.apLast[0], 2 * c - q.y - G.apLast[1])) : 0, v = Math.hypot(q.x - c, q.y - c) * .5 + last; if (v > bs){ bs = v; b = q; } }   // longe do meio e do lugar de antes
+  G.apLast = [b.x, b.y]; G.portals.push({ map:1, ax:b.x, ay:b.y, bx:2 * c - b.x, by:2 * c - b.y, t:APD, dur:APD, r:.72 }); return true; }
+function abraStep(dt){ if (G.map !== 'ap') return; const o = G.obs.find(q => q.k === 'abra'), P = G.portals.find(q => q.map);
+  if (o){ if (o.anim > 0) o.anim -= dt; if (o.scr > 0) o.scr -= dt; o.charge = P && P.t > .5 ? 0 : 1; if (!onPlat(o.x, o.y)) o.gone = true; }
+  if (P){ if (P.t > .3 && !(onPlat(P.ax, P.ay) && onPlat(P.bx, P.by))) P.t = .3; G.apT = .8; return; }
+  if ((G.apT -= dt) <= 0 && !apPlace()) G.apT = 1; }
+function abraHit(o){ if (o.scr > 0) return; const P = G.portals.find(q => q.map); o.scr = 7; o.anim = .6; txt(o.x, o.y - 1.2, 'susto!', '#ffe066'); if (P && P.t > .8) P.t = .8; }   // golpe no Abra: ele muda os portais de lugar
+// ---------- Gangorra: o chão pende para o lado com mais peso ----------
+const GGA = .17;   // quanto a ponta sobe e desce no desenho
+const isGG = () => G.map === 'gg' && G.phase !== 'menu' && !!G.tilt;
+function tiltStep(dt){ if (G.map !== 'gg') return; const L = G.tilt, c = SIZE / 2; let sw = 0, mx = 0, my = 0;
+  for (const u of G.units){ if (!u.alive || u.air) continue; const w = 1 / POKE[u.sp].kb; sw += w; mx += (u.x - c) * w; my += (u.y - c) * w; }
+  const D = Math.max(1.2, (c - G.step) * .5); mx = sw ? mx / sw / D : 0; my = sw ? my / sw / D : 0; const l = Math.hypot(mx, my); if (l > 1){ mx /= l; my /= l; }
+  L.vx += ((mx - L.x) * 7 - L.vx * 3.1) * dt; L.vy += ((my - L.y) * 7 - L.vy * 3.1) * dt; L.x += L.vx * dt; L.y += L.vy * dt; }   // balança como mola: passa um pouquinho e volta
+const ggPush = (dx, dy) => { const k = dx * G.tilt.x + dy * G.tilt.y; return 1 + k * (k > 0 ? .6 : .3); };   // ladeira abaixo até +60%, ladeira acima até -30%
+// posição na tela já com o chão inclinado, e o caminho de volta (mouse)
+function tpos(x, y){ if (!isGG()) return [sx(x), sy(y)]; const c = SIZE / 2; return [sx(x), sy(c + (y - c) * (1 + GGA * G.tilt.y) + (x - c) * GGA * G.tilt.x)]; }
 // Pântano: aviso de 2 s (setas) e depois 2,2 s de vento empurrando todo mundo para o mesmo lado
 const GUSTA = 4.2;
 function gustStep(dt){ const g = G.gust; if (!g) return;
@@ -1271,7 +1297,7 @@ function dgFire(o, K){ const a = o.aim, mk = (ang, w) => ({ x:o.x + Math.cos(ang
   else if (K.pat === 'ring') for (let q = 0; q < 5; q++) S.push(mk(a + (q - 2) * .26, q * .1));
   for (let k = 0; k < 8; k++) fx(o.x + Math.cos(a) * .5, o.y + Math.sin(a) * .5, Math.cos(a) * rnd(1, 3) + rnd(-1, 1), Math.sin(a) * rnd(1, 3) + rnd(-1, 1), .4, K.col, 6); }
 // bot do Desvie: olha os tiros que vão passar perto e anda de lado; cava quando não dá tempo
-/* ---------- Pique-Esconde: minigame. Um pegador (dois com 5 ou mais jogadores) procura; o resto se esconde ---------- */
+/* ---------- Polícia e Ladrão: minigame. Um pegador (dois com 5 ou mais jogadores) procura; o resto se esconde ---------- */
 // Escondidos vencem abrindo as Pokébolas do mapa; o pegador vence pegando todo mundo ou quando o tempo acaba. Pegar = encostar.
 // Quem é pego vai para a jaula do meio; um escondido livre encosta na cerca 1,2 s: "1, 2, 3, salve todos!".
 // Mapa: dois níveis (platôs altos com paredão e rampas), lago, mato alto, árvores e objetos. Sai todo da semente (online manda só a semente).
@@ -1284,8 +1310,8 @@ const PQ = { base:2.05, hide:15, time:210, spdH:1.3, spdS:1.38, visS:7, visH:8.5
     mg:.12, pBig:.24, dit:5, spdHide:1.05, spdD:.85, spdO:.6, spdB:.52, runK:1.6, runB:1.4, runT:2, hitI:1.6, hitRun:2.4, fire:{ len:3.6, ang:.52, dur:.6 }, boom:{ r:2.3, dur:.55 } }, pts:{ ball:2, save:3, free:1, freeT:20, cap:3, win:3 } };
 const PQK = [['pqRun','pqDis','pqSub','pqSand','pqTele'], ['pqBote','pqFaro','pqRug','pqPid','pqOlho']];   // [escondido, pegador]
 const pqKitOf = r => !G.pqPH ? PQK[r ? 1 : 0] : r ? ['phBote','pqFaro','phRug','phFogo','phOlho'] : ['phRun', G.phAim ? 'phAim' : 'phMut', 'phSub','phSand','phTele'];
-const PHID = { phRun:'pqRun', phSub:'pqSub', phSand:'pqSand', phTele:'pqTele', phBote:'pqBote', phOlho:'pqOlho' };   // golpes do Prop Hunt que usam a mesma mecânica do Pique-Esconde
-// ---------- Prop Hunt: objetos novos (desenhados aqui; 1 = uma casa, base do objeto em 0,0 e altura para cima = y negativo) ----------
+const PHID = { phRun:'pqRun', phSub:'pqSub', phSand:'pqSand', phTele:'pqTele', phBote:'pqBote', phOlho:'pqOlho' };   // golpes do Pique-Esconde que usam a mesma mecânica do Polícia e Ladrão
+// ---------- Pique-Esconde: objetos novos (desenhados aqui; 1 = uma casa, base do objeto em 0,0 e altura para cima = y negativo) ----------
 // z = região onde aparece (v vila, f fazenda, a acampamento, r ruínas, p praia, m mato), r = tamanho da batida, h = altura, g = grande (mais difícil de esconder)
 const pe_ = (g, x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
 const pb_ = (g, x, y, w, h, c, r) => { g.fillStyle = c; if (r){ g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); } else g.fillRect(x, y, w, h); };
@@ -1340,7 +1366,7 @@ const PHO = {
   qflor: { n:'Flor gigante', z:'m', r:.34, h:.6, d(g){ for (const [x, y] of [[-.28, -.05], [.28, -.05], [0, .03]]) pe_(g, x, y, .17, .08, '#3f7d33'); for (let q = 0; q < 5; q++){ const a = q * 1.257 - 1.57, x = Math.cos(a) * .21, y = -.24 + Math.sin(a) * .15; pe_(g, x, y, .17, .13, '#c43a48'); pe_(g, x * 1.1, y - .02, .05, .035, '#f6c9c0'); pe_(g, x * .8 + .05, y + .05, .025, .02, '#f6c9c0'); } pe_(g, 0, -.25, .13, .1, '#e8a23c'); pe_(g, 0, -.25, .08, .06, '#5a2412'); } },
   qcupim: { n:'Cupinzeiro', z:'m', r:.34, h:.9, d(g){ pp_(g, [[-.36, .03], [-.27, -.36], [-.14, -.5], [-.08, -.82], [.05, -.86], [.13, -.54], [.26, -.4], [.36, .03]], '#8f5f3c'); pp_(g, [[-.36, .03], [-.27, -.36], [-.14, -.5], [-.08, -.82], [0, -.84], [-.05, -.4], [-.12, .03]], '#b07a50'); for (const [x, y] of [[-.1, -.2], [.1, -.34], [.02, -.6], [.2, -.1], [-.22, -.06]]) pe_(g, x, y, .04, .05, '#3a2212'); } }
 };
-// ---------- Prop Hunt: objetos GIGANTES, casas e a fonte (v107). G = gigante (aguenta 2 golpes), c = casas do mapa que ocupa, gz = região, w = meia largura do desenho ----------
+// ---------- Pique-Esconde: objetos GIGANTES, casas e a fonte (v107). G = gigante (aguenta 2 golpes), c = casas do mapa que ocupa, gz = região, w = meia largura do desenho ----------
 // Novos entram sempre no fim desta lista. Cada mapa sorteia 0, 1 ou 2 de cada: ninguém sabe quantos são de verdade.
 Object.assign(PHO, {
   gmoinho: { n:'Moinho de vento', G:1, gz:'f', c:[3, 2], w:1.9, r:.95, h:4, d(g){ pp_(g, [[-.92, 0], [-.6, -2.5], [.6, -2.5], [.92, 0]], '#d9cdb4'); pp_(g, [[.2, 0], [.16, -2.5], [.6, -2.5], [.92, 0]], '#b8ab90'); for (const y of [-.5, -1.05, -1.6, -2.1]) pl_(g, [[-.84 - y * -.12, y], [.84 + y * .12, y]], 'rgba(90,76,52,.28)', .03); pb_(g, -.22, -.72, .44, .74, '#5a3d22', .06); pe_(g, .12, -.34, .04, .04, '#ffd45e'); pb_(g, -.17, -1.6, .34, .36, '#6e4a24', .04); pb_(g, -.12, -1.55, .24, .26, '#ffe39a'); pp_(g, [[-.74, -2.46], [0, -3.2], [.74, -2.46]], '#a3402f'); pp_(g, [[-.74, -2.46], [0, -3.2], [0, -2.46]], '#c2553f'); },
@@ -1381,7 +1407,7 @@ const PQPK = ['', 'pbush', 'prock', 'pstump', 'tree', 'plog', 'pmush', ...Object
 const PQR = { pbush:.38, prock:.42, pstump:.32, tree:.3, plog:.42, pmush:.3 }; for (const k in PHO) PQR[k] = PHO[k].r;
 const PQD4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], PQD8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 function pqKit(u, role){ u.pqR = role ? 1 : 0; u.sp = u.pqR ? 58 : 132; u.sk = pqKitOf(u.pqR).map(id => ({ id, lvl:1, cd:0 })); if (G.pqPH){ u.pqCh = 0; phCh(u); } }
-const pqNm = () => G.pqPH ? '📦 Prop Hunt' : '🙈 Pique-Esconde';
+const pqNm = () => G.pqPH ? '🙈 Pique-Esconde' : '🚓 Polícia e Ladrão';
 const pqCell = (x, y) => { const L = G.pqL; if (!L) return -1; const i = Math.floor(x), j = Math.floor(y); return i < 0 || j < 0 || i >= L.N || j >= L.N ? -1 : j * L.N + i; };
 // dá para ir da casa a para a vizinha b? mesmo nível, ou pela rampa (a rampa tem mureta dos lados)
 function pqPass(L, a, b){ if (!L.wk[a] || !L.wk[b]) return false; const ra = L.rp[a], rb = L.rp[b];
@@ -1405,7 +1431,7 @@ function pqBFS(L, s, maxD, av){ const N = L.N, NN = N * N, dist = new Int16Array
       else if (!pqPass(L, a, b)) continue;
       dist[b] = dist[a] + 1; par[b] = a; q[t++] = b; } }
   return { dist, par }; }
-// ---------- Prop Hunt: regiões do mapa grande ----------
+// ---------- Pique-Esconde: regiões do mapa grande ----------
 // 0 mato, 1 vila (no meio), 2 fazenda, 3 acampamento, 4 ruínas, 5 praia. As cinco de fora trocam de lugar a cada mapa.
 const PHD = 11;   // um objeto a cada tantas casas, nas regiões
 const PHZ = [['Mato','🌲'], ['Vila','🏘️'], ['Fazenda','🌾'], ['Acampamento','⛺'], ['Ruínas','🏛️'], ['Praia','🏖️']], PHZK = { v:1, f:2, a:3, r:4, p:5, m:0 };
@@ -1445,7 +1471,7 @@ function phHouse(g, o, P){ const X = o.x * P, Y = o.y * P, w = o.w * P, h = o.h 
   if (barn){ g.strokeStyle = '#8a3324'; g.lineWidth = P * .07; g.strokeRect(dx, dy, dw, dh); g.beginPath(); g.moveTo(dx, dy); g.lineTo(dx + dw, dy + dh); g.moveTo(dx + dw, dy); g.lineTo(dx, dy + dh); g.stroke(); }
   else { g.fillStyle = '#ffd45e'; g.beginPath(); g.arc(dx + dw * .78, dy + dh * .55, P * .04, 0, 7); g.fill(); for (const s of [.2, .8]){ const wx = X + w * s - P * .2, wy = ry + P * .34; g.fillStyle = '#6b4a2a'; g.fillRect(wx - P * .04, wy - P * .04, P * .48, P * .42); g.fillStyle = '#ffe39a'; g.fillRect(wx, wy, P * .4, P * .34); g.fillStyle = '#6b4a2a'; g.fillRect(wx + P * .18, wy, P * .04, P * .34); }
     g.fillStyle = '#7b8188'; g.fillRect(X + w * .72, Y - P * .06, P * .26, P * .42); } }
-// a fonte no meio da vila (no lugar da jaula: no Prop Hunt ninguém fica preso)
+// a fonte no meio da vila (no lugar da jaula: no Pique-Esconde ninguém fica preso)
 function phFont(fx0, fy0){ const X = sx(fx0), Y = sy(fy0), R = PQ.cageR * T, c = (r, cl, dy = 0) => { cx.fillStyle = cl; cx.beginPath(); cx.arc(X, Y + dy, r, 0, 7); cx.fill(); };
   c(R * 1.02, 'rgba(0,0,0,.3)', T * .12); c(R, '#6f757b'); c(R * .96, '#a9b0b6', -T * .06); c(R * .78, '#4b5258', -T * .04); c(R * .75, '#2f7ea8');
   cx.strokeStyle = 'rgba(200,235,255,.45)'; cx.lineWidth = Math.max(1, T * .035); for (let q = 0; q < 3; q++){ const f = (G.t * .35 + q / 3) % 1; cx.globalAlpha = 1 - f; cx.beginPath(); cx.arc(X, Y, R * (.28 + f * .45), 0, 7); cx.stroke(); } cx.globalAlpha = 1;
@@ -1563,7 +1589,7 @@ function pqVis(side, e){ if (!e || !e.alive) return false; if ((e.pqR ? 1 : 0) =
   if (!side){ if (G.pqHide > 0) return true; for (const h of G.units) if (h.alive && !h.pqR && Math.hypot(h.x - e.x, h.y - e.y) < (h.pqC ? 4 : PQ.lamp)) return true; return false; }   // a lanterna do pegador se vê de longe
   if (e.pqC) return true; if (G.pqHide > 0 || e.pqInv > 0) return false; if (e.pqRv > 0 || G.pqOl > 0) return true;
   const still = Math.hypot(e.rvx || 0, e.rvy || 0) < .25, cover = still && (inBush(e.x, e.y) || pqCanopy(e.x, e.y));
-  return G.pqPH && e.pqD ? false : pqSeekSee(e.x, e.y, cover, !!e.pqD); }   // no Prop Hunt o disfarçado nunca aparece sozinho: quem procura tem que reparar
+  return G.pqPH && e.pqD ? false : pqSeekSee(e.x, e.y, cover, !!e.pqD); }   // no Pique-Esconde o disfarçado nunca aparece sozinho: quem procura tem que reparar
 function pqSrc(side){ const L = G.pqL, out = L ? [[L.cage.x, L.cage.y, PQ.cageL]] : [];
   for (const u of G.units){ if (!u.alive || (u.pqR ? 1 : 0) !== side) continue;
     if (side){ if (G.pqHide > 0) continue; out.push([u.x, u.y, u.pqBl > 0 ? PQ.sand.br : PQ.visS + (pqHigh(u) ? PQ.hiB : 0)]); }
@@ -1662,7 +1688,7 @@ function pqRoundEnd(){ G.timer = 4.5; const side = G.pqWin ?? 1, Wn = G.units.fi
   for (const u of Wn){ u.wins++; u.pqPts = (u.pqPts || 0) + PQ.pts.win; u.gold += 5; G.fx.push({ ring:1, x:u.x, y:u.y, r:1.5, t:0, life:2.4, col:u.col, st:'win' }); if (!u.human) emote(u, pick(['😎','🎉','🔥'])); }
   for (const u of G.units) u.gold += 5;
   banner(side ? (sk.length > 1 ? '🔦 Os pegadores venceram!' : `🔦 ${sk[0] ? sk[0].name : 'O pegador'} venceu!`) : '🙈 Os escondidos venceram!', `${G.pqWhy || ''} · +${PQ.pts.win} pontos para cada vencedor` + (G.round < (G.pqRounds || 1) ? ` · agora: rodada ${G.round + 1} de ${G.pqRounds}` : ''), 4); }
-// o relógio do Pique-Esconde (só no anfitrião): contagem, Pokébolas, jaula, radar, pegadas, Substituto, areia e Pidgey
+// o relógio do Polícia e Ladrão (só no anfitrião): contagem, Pokébolas, jaula, radar, pegadas, Substituto, areia e Pidgey
 function pqStep(dt){ if (G.map !== 'pq' || G.phase !== 'play' || !G.pqL) return; const L = G.pqL, cg = L.cage;
   let S = G.units.filter(u => u.alive && u.pqR), H = G.units.filter(u => u.alive && !u.pqR); const hunt = G.pqHide <= 0;
   if (!hunt){ G.pqHide -= dt; if (G.pqHide <= 0){ G.pqHide = 0; banner('Lá vou eu! 🔦', `${S.map(s => s.name).join(' e ')} saiu para procurar`, 1.6); } }
@@ -1728,7 +1754,7 @@ function pqStep(dt){ if (G.map !== 'pq' || G.phase !== 'play' || !G.pqL) return;
   const fr = H.filter(u => !u.pqC), many = G.pqVira ? G.units.length > 2 : H.length > 1; for (const u of H) u.pqHero = many && fr.length === 1 && fr[0] === u;
   if (fr.length === 1 && many && !G.pqHeroAnn){ G.pqHeroAnn = true; feed(`⭐ ${fr[0].name} é o último livre: modo herói (mais rápido e recarga menor)!`, '#ffd23f'); } else if (fr.length > 1) G.pqHeroAnn = false;
   if (G.pqT <= 0) return G.pqVira && H.length ? pqEnd(0, `${H.length === 1 ? 'um Ditto sobrou' : H.length + ' Dittos sobraram'} até o fim do tempo`) : pqEnd(1, 'o tempo acabou'); }
-// ---------- Prop Hunt: regras próprias (v107) ----------
+// ---------- Pique-Esconde: regras próprias (v107) ----------
 // Escondido começa como objeto sorteado e anda disfarçado (devagar). Só golpe pega; gigante aguenta 2. O golpe A só sai com uma Pokébola capturada.
 const phOn = () => G.map === 'pq' && G.pqPH;
 const phK = u => u.pqD ? PQPK[u.pqD] : '';
@@ -1759,14 +1785,14 @@ function phBoom(s){ const R = PQ.ph.boom.r; return phStrike(s, (x, y, r) => Math
 const phCh = u => { if (u.sk[4]) u.sk[4].lvl = u.pqCh || 0; };   // cargas do golpe A = Pokébolas capturadas e não usadas
 function phSpd(u, nrm){ const P = PQ.ph; if (u.pqR) return G.pqHide > 0 ? 0 : PQ.spdS * nrm; if (u.pqTp > 0) return 0; const big = phBig(phK(u));
   let k = u.pqRun > 0 ? (big ? P.runB : P.runK) : G.pqHide > 0 ? P.spdHide : !u.pqD ? P.spdD : big ? P.spdB : P.spdO; if (u.pqHero) k *= PQ.hero.spd; return k * nrm; }
-// o que só o Prop Hunt faz a cada passo (no anfitrião)
+// o que só o Pique-Esconde faz a cada passo (no anfitrião)
 function phStep(dt, S, H, hunt){
   for (const u of G.units) if (u.pqFx && (u.pqFx.t -= dt) <= 0) u.pqFx = null;
   for (const h of H){ if (h.pqX > 0 && (h.pqX -= dt) <= 0){ phSet(h, phRand(h)); txt(h.x, h.y - 1.2, `virou: ${PQN[phK(h)]}!`, '#e9c4f5'); }
     if (h.pqD && Math.abs(h.rvx || 0) > .35) h.pqFl = h.rvx < 0 ? 1 : 0; }
   if (!hunt) return;
   for (const s of S){ if (s.b.stun > 0) continue; if (s.pqDash) phStrike(s, (x, y, r) => Math.hypot(x - s.x, y - s.y) < r + .34); if (s.pqFx && s.pqFx.k === 1 && s.pqFx.t > .2) phCone(s, s.pqFx.a); if (G.phase !== 'play') return; } }
-// ---------- Prop Hunt: bots ----------
+// ---------- Pique-Esconde: bots ----------
 function phSpot(u){ const L = G.pqL, ai = u.ai, k = phK(u), B = pqBFS(L, pqCell(u.x, u.y), G.pqHide > 0 ? 34 : 13), S = G.units.filter(e => e.pqR && e.alive), others = G.units.filter(e => e !== u && !e.pqR && e.ai && e.ai.spot).map(e => e.ai.spot), zk = PHO[k] ? PHZK[PHO[k].z || PHO[k].gz] : null;
   let best = null, bs = -1e9; for (const c of L.cover){ const ci = pqCell(c.x, c.y), d = ci >= 0 ? B.dist[ci] : -1; if (d < 0) continue; let ds = 99; for (const s of S) ds = Math.min(ds, Math.hypot(c.x - s.x, c.y - s.y)); if (ds < (G.pqHide > 0 ? 7 : 5) || others.some(o => Math.hypot(o.x - c.x, o.y - c.y) < 2)) continue;
     const sc = (c.prop === k ? 5 : 0) + (zk != null && L.Z && L.Z.z[ci] === zk ? 3 : 0) + Math.min(ds, 16) * .18 - d * (G.pqHide > 0 ? .03 : .2) + rnd(0, 2.5); if (sc > bs){ bs = sc; best = c; } }
@@ -1808,7 +1834,7 @@ function phSBot(u, D){ const L = G.pqL, ai = u.ai, dtB = clamp(G.t - (ai.lt || G
   if (!ai.path || !ai.path.length || ai.mode !== 'patrol' || G.t > (ai.pEnd || 0)){ const b = G.pqB.slice().sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))[0];
     if (b && !(u.pqCh > 0) && Math.random() < .13){ ai.mode = 'cap'; ai.ball = b; ai.pEnd = G.t + 20; pqGo(u, b.x, b.y); return; }
     const cs = L.cover.filter(c => { const d = Math.hypot(c.x - u.x, c.y - u.y); return c.prop && d > 5 && d < 18; }), c = G.pqB.length && Math.random() < .3 ? pick(G.pqB) : cs.length ? pick(cs) : pick(L.cover); ai.mode = 'patrol'; ai.pEnd = G.t + rnd(5, 10); pqGo(u, c.x + rnd(-1, 1), c.y + rnd(-1, 1)); } }
-// ---------- Prop Hunt: desenho ----------
+// ---------- Pique-Esconde: desenho ----------
 // objeto girado/espelhado/andando: gira em volta do meio e fica sempre apoiado no chão
 function phDraw(k, x, y, a, fl, bob){ if (k === 'hfonte') return phFont(x, y); if (!a && !fl && !bob) return pqProp(k, x, y, .9); const o = PHO[k], h = o ? Math.min(o.h, 4) : .55, w = o ? Math.min(o.w || 9, Math.max(o.r, .2)) * 2 : PQR[k] * 2, A = (a || 0) * Math.PI / 12, c = (Math.abs(Math.sin(A)) * w + Math.abs(Math.cos(A)) * h) / 2, X = sx(x), Y = sy(y), m = bob || 0;
   cx.save(); cx.translate(X, Y - c * T - Math.abs(m) * T * .09); cx.rotate(A + m * .06); cx.scale(fl ? -1 : 1, 1); cx.translate(-X, -(Y - h / 2 * T)); pqProp(k, x, y, fl ? .1 : .9); cx.restore(); }
@@ -2034,10 +2060,10 @@ function pqProp(k, x, y, hv){ if (PHO[k]) return phBlit(k, x, y); const X = sx(x
   if (k === 'pstump'){ const w = T * .24, hh = T * .3; cx.fillStyle = '#5a3d22'; cx.fillRect(X - w, Y - hh, w * 2, hh); cx.fillStyle = '#7a5530'; cx.fillRect(X - w, Y - hh, w * .5, hh);
     cx.fillStyle = '#c49a64'; cx.beginPath(); cx.ellipse(X, Y - hh, w, w * .42, 0, 0, 7); cx.fill(); cx.strokeStyle = '#8a6a42'; cx.lineWidth = 1.2; for (const s of [.65, .32]){ cx.beginPath(); cx.ellipse(X, Y - hh, w * s, w * .42 * s, 0, 0, 7); cx.stroke(); }
     cx.fillStyle = '#4a311a'; for (const s of [-1, 1]){ cx.beginPath(); cx.ellipse(X + s * w * .9, Y - T * .02, w * .35, w * .16, 0, 0, 7); cx.fill(); } } }
-// cada Pokémon no Pique-Esconde: escondido que o seu lado não vê não é desenhado; disfarçado vira o objeto (para o seu time, com contorno)
+// cada Pokémon no Polícia e Ladrão: escondido que o seu lado não vê não é desenhado; disfarçado vira o objeto (para o seu time, com contorno)
 // como cada unidade aparece na minha tela: 0 = não aparece, 1 = Pokémon, 2 = o objeto em que o Ditto se transformou
 function pqShow(u){ const me = G.me, side = me.pqR ? 1 : 0, ally = (u.pqR ? 1 : 0) === side;
-  if (G.pqPH && u.pqD) return ally || (!(G.pqHide > 0) && !(u.pqInv > 0)) ? 2 : 0;   // Prop Hunt: o disfarçado aparece sempre, igual aos objetos de verdade
+  if (G.pqPH && u.pqD) return ally || (!(G.pqHide > 0) && !(u.pqInv > 0)) ? 2 : 0;   // Pique-Esconde: o disfarçado aparece sempre, igual aos objetos de verdade
   if (u.pqD && (ally || !(G.pqOl > 0 || u.pqRv > 0))) return ally || pqVis(side, u) || (side && !(G.pqHide > 0) && !(u.pqInv > 0) && pqSeekSee(u.x, u.y, false, false)) ? 2 : 0;
   return ally || pqVis(side, u) ? 1 : 0; }
 function pqFakeTrees(){ if (!G.me || !G.pqL || G.phase === 'menu' || G.phase === 'roundEnd' || G.phase === 'over') return [];
@@ -2473,7 +2499,7 @@ function obstacleStep(dt){
 }
 // Pokémon contra obstáculos: árvore e Lapras seguram; Voltorb rebate
 function obstacleUnits(){
-  if (phOn()) return phBody();   // Prop Hunt: batidas pequenas, no pé de cada objeto
+  if (phOn()) return phBody();   // Pique-Esconde: batidas pequenas, no pé de cada objeto
   for (const u of G.units){ if (!u.alive || u.air) continue;
     for (const o of G.obs){ if (o.down > 0) continue; const dx = u.x - o.x, dy = u.y - o.y, d = Math.hypot(dx, dy) || .001, rr = o.r + POKE[u.sp].rad;
       if (d >= rr) continue;
@@ -2504,12 +2530,12 @@ function obstacleShot(s){
       if (o.chg <= 0){ o.gone = true; G.picks.push({ x:o.x, y:o.y }); G.fx.push({ ring:1, x:o.x, y:o.y, r:.9, t:0, life:.7, col:'#c9a76a', st:'crate' }); for (let k = 0; k < 16; k++) fx(o.x, o.y, rnd(-3, 3), rnd(-3, 3), .5, pick(['#9a6a3a','#5a3a1c','#7fd8ff']), 7); }
       if (s.d.aoe) explode(s); return true; }
     if (o.k === 'barrel' && !s.d.tele){ const v = Math.hypot(s.vx, s.vy) || 1, f = 2.5 + (s.d.push || 4) * .45; o.vx += s.vx / v * f; o.vy += s.vy / v * f; if (s.d.aoe) explode(s); for (let k = 0; k < 6; k++) fx(s.x, s.y, rnd(-2, 2), rnd(-2, 2), .3, '#c9a76a', 5); return true; }
-    if (o.k === 'lapras') lapRage(o); else if (o.k === 'snor') snorHit(o); else if (o.k === 'bell') bellHit(o);
+    if (o.k === 'lapras') lapRage(o); else if (o.k === 'snor') snorHit(o); else if (o.k === 'bell') bellHit(o); else if (o.k === 'abra') abraHit(o);
     if ((o.k === 'wall' || o.k === 'rock') && G.fx.length < 120) G.fx.push({ ring:1, x:s.x, y:s.y, r:.3, t:0, life:.5, col:'#9da1ac', st:'stone' });   // pedra atingida: lascas e poeira
     if ((o.k === 'tree' || o.k === 'xmas') && G.fx.length < 120) G.fx.push({ ring:1, x:o.x, y:o.y, r:.3, t:0, life:.8, col:'#5cad46', st:'leaf' });   // árvore atingida: copa treme e solta folhas
     if (o.k === 'mast' && G.fx.length < 120) G.fx.push({ ring:1, x:o.x, y:o.y, r:.3, t:0, life:.6, col:'#c9a76a', st:'mast' });   // mastro atingido: treme e solta lascas (vai pela rede)
     if (s.d.tele){
-      if (o.k === 'lapras' || o.k === 'snor' || o.k === 'mast' || o.k === 'barrel' || o.k === 'wall'){ teleTo(s.o, o.x + nx * (o.r + .45), o.y + ny * (o.r + .45)); return true; }
+      if (o.k === 'lapras' || o.k === 'snor' || o.k === 'abra' || o.k === 'mast' || o.k === 'barrel' || o.k === 'wall'){ teleTo(s.o, o.x + nx * (o.r + .45), o.y + ny * (o.r + .45)); return true; }
       const u = s.o, ux = u.x, uy = u.y; teleTo(u, o.x, o.y); o.x = ux; o.y = uy; if (o.ice){ o.ice.x = ux; o.ice.y = uy; }
       G.fx.push({ ring:1, x:ux, y:uy, r:o.r + .4, t:0, life:.4, col:'#ffb3ff' }); txt(ux, uy - 1, 'trocou!', '#ffb3ff');
       if (!onPlat(ux, uy)){ o.gone = true; G.obs = G.obs.filter(q => !q.gone); G.ice = G.ice.filter(p => !p.o || !p.o.gone); feed(`${u.name} jogou ${o.k === 'volt' ? 'o Voltorb' : o.k === 'rock' ? 'uma pedra' : 'uma árvore'} na névoa`, '#ffb3ff'); }
@@ -2753,6 +2779,7 @@ function push(e, dx, dy, p){
   let kb = POKE[e.sp].kb * stat(e).kb;
   if (e.b.curl > 0) kb *= .3;                  // Defesa Encolhida
   if (e.sp === 76) kb = Math.max(GOLEM_MINKB, kb);   // o Golem nunca fica intocável
+  if (G.map === 'gg'){ const g = ggPush(dx, dy); kb *= g; if (g > 1.35 && p > 4) txt(e.x, e.y - 1.2, 'ladeira abaixo!', '#ffcf8a'); }
   const k = PUSH * (1 + 1.4 * (1 - e.hp / e.maxhp)) * kb;
   if (e.roll){ rollDeflect(e, dx, dy, p * k); return; }   // Rolagem: o golpe desvia a bola em vez de empurrar
   e.vx += dx * p * k; e.vy += dy * p * k;
@@ -2881,12 +2908,12 @@ function newMatch(){
     let bi = 0; for (const t of [0, 1]) while (n[t] < G.fmt && G.units.length < 8){ const b = mkBot(bi++); b.team = t; n[t]++; G.units.push(b); }
     const tc = [0, 0]; for (const u of G.units) u.col = TEAMCOL[rt(u.team)][tc[u.team]++ % 4];
   } else {
-    const nb = Math.min(Math.max(CFG.map === 'pq' ? 3 - G.units.length : 0, NET.on ? CFG.bots : Math.max(1, CFG.bots)), 8 - G.units.length);   // Pique-Esconde: no mínimo 3
+    const nb = Math.min(Math.max(CFG.map === 'pq' ? 3 - G.units.length : 0, NET.on ? CFG.bots : Math.max(1, CFG.bots)), 8 - G.units.length);   // Polícia e Ladrão: no mínimo 3
     for (let i = 0; i < nb; i++) G.units.push(mkBot(i));
     G.units.forEach((u, i) => u.team = i);
   }
   if (CFG.map === 'fg') for (const u of G.units) fgKit(u);
-  G.pqPH = CFG.map === 'pq' && CFG.cat === 'ph'; G.phAim = G.pqPH && CFG.phf === 'aim'; if (CFG.map === 'pq'){ G.pqVira = G.pqPH; pqMatchInit(); }   // Pique-Esconde: quem pega em cada rodada   // Fisgada: só a língua e 100 de vida
+  G.pqPH = CFG.map === 'pq' && CFG.cat === 'ph'; G.phAim = G.pqPH && CFG.phf === 'aim'; if (CFG.map === 'pq'){ G.pqVira = G.pqPH; pqMatchInit(); }   // Polícia e Ladrão: quem pega em cada rodada   // Fisgada: só a língua e 100 de vida
   if (NET.on) netStartMsg();
   G.round = 0; G.t = 0; G.kv = {}; G.rv = {}; G.diff = CFG.diff || 'normal'; { const L = ['easy','normal','hard'], ds = G.units.filter(u => !u.human).map(u => L.indexOf(u.diff || G.diff)); G.rewDiff = ds.length ? L[Math.floor(ds.reduce((a, b) => a + b, 0) / ds.length)] : G.diff; }   // moedas: pela média dos bots G.ranked = NET.on && CFG.ranked !== false;
   G.me.uid = AUTH.user ? AUTH.user.id : null; if (NET.on) for (const c of NET.peers) if (c.u) c.u.uid = c.uid || null;
@@ -2898,11 +2925,11 @@ function newMatch(){
   $('#bar').hidden = false;
   buildBar(); buildEmotes(); startRound(); if (NET.on && NET.host) roomsTrack();
 }
-const MAPFEED = { ph:'Prop Hunt: você tem 20 s para se esconder. Ande devagar disfarçado e gire o objeto com Z e X. O Growlithe só pega com fogo ou Bote, não encostando. Objeto gigante aguenta 2 golpes. Pokébola capturada libera o golpe A dos dois lados.', pq:'Pique-Esconde: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: a névoa fecha pela borda, uma fileira de cada vez. A ilha do meio é a última a cair.', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
+const MAPFEED = { ap:'Portais do Abra: dois portais ligados. Quem entra em um sai no outro com a mesma velocidade, e os golpes também passam.', gg:'Gangorra: o chão pende para o lado com mais gente. Empurrar ladeira abaixo é bem mais forte; ladeira acima, mais fraco.', ph:'Pique-Esconde: você tem 20 s para se esconder. Ande devagar disfarçado e gire o objeto com Z e X. O Growlithe só pega com fogo ou Bote, não encostando. Objeto gigante aguenta 2 golpes. Pokébola capturada libera o golpe A dos dois lados.', pq:'Polícia e Ladrão: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: a névoa fecha pela borda, uma fileira de cada vez. A ilha do meio é a última a cair.', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
 function startRound(){
   if (G.randMap && G.round >= 1){ const op = G.randMap.filter(m => m !== G.lastPm), pm = pick(op.length ? op : G.randMap); G.lastPm = pm; G.matchMap = pm === 'fl' ? pick(['fl','flr']) : pm; }
   G.round++; G.map = G.matchMap || 'sq'; { const n = G.units.filter(u => !u.out).length; SIZE = G.map === 'gb' ? (n <= 4 ? 26 : n <= 6 ? 30 : 34) : sizeFor(n) + (isRd() ? 2 : 0) + (isShip() ? 8 : 0) - (G.map === 'dg' ? 2 : 0); if (G.map === 'fg') SIZE = 24; if (G.map === 'pq') SIZE = (n <= 4 ? 32 : n <= 6 ? 36 : 40) + (G.pqPH ? n <= 4 ? 12 : n <= 6 ? 14 : 16 : 0); } G.dirty = true; camera(true); G.step = 0; G.shrinkIn = SHRINK;
-  G.R = SIZE / 2 + .45; G.pat = isZona() || isPb() ? 'anel' : pickPat(G.map); G.seed = 1 + Math.floor(Math.random() * 1e9); buildStages(); G.decals = []; G.picks = []; G.oranT = 12; G.drop = null; G.dropN = 0; G.tent = null; G.tentCd = 12; G.sdT = 3; G.dmgMul = G.map === 'gb' ? 3 : 1; if (G.map === 'gb') G.shrinkIn = 30; makeObstacles(); if (G.map === 'pq') pqRoles();
+  G.R = SIZE / 2 + .45; G.pat = isZona() || isPb() ? 'anel' : pickPat(G.map); G.seed = 1 + Math.floor(Math.random() * 1e9); buildStages(); G.decals = []; G.picks = []; G.oranT = 12; G.drop = null; G.dropN = 0; G.tilt = { x:0, y:0, vx:0, vy:0 }; G.apLast = null; G.tent = null; G.tentCd = 12; G.sdT = 3; G.dmgMul = G.map === 'gb' ? 3 : 1; if (G.map === 'gb') G.shrinkIn = 30; makeObstacles(); if (G.map === 'pq') pqRoles();
   G.shots = []; G.zones = []; G.marks = []; G.waves = []; G.decoys = []; G.portals = []; G.chains = []; G.falling = []; G.fx = []; G.txt = [];
   const live = G.units.filter(u => !u.out), n = live.length, off = Math.random() * Math.PI * 2;
   for (const u of live){ u.rounds = (u.rounds || 0) + 1; u._w0 = u.wins; } G.inRound = live.slice(); G.playT = 0; G.dgWin = null;
@@ -2926,7 +2953,7 @@ function startRound(){
   else if (G.round === 1 && isPb()) feed('Pokébol: empurre a bola até o gol do outro time com golpes e com o corpo!', '#ffd23f');
   else if (newMap && MAPFEED[G.map]) feed(G.pqPH && G.map === 'pq' ? MAPFEED.ph : MAPFEED[G.map], '#9fd8ff');
   if (G.round === 1 && teamOn()) feed('Seu time é o AZUL (nome e anel azuis). Os inimigos são os VERMELHOS.', TEAMCOL[0][0]);
-  else if (G.round === 1 && G.map !== 'pq') feed(G.map === 'rd' ? 'Mapa redondo: cuidado com o gelo do Lapras (golpes nele o deixam furioso)' : G.map === 'vt' ? 'Mapa dos Voltorbs: 1 a 4 por rodada, rebatem tudo' : 'Mapa quadrado: o Voltorb rebate tudo e explode quando enche', '#9fd8ff');
+  else if (G.round === 1 && ['sq','rd','vt'].includes(G.map)) feed(G.map === 'rd' ? 'Mapa redondo: cuidado com o gelo do Lapras (golpes nele o deixam furioso)' : G.map === 'vt' ? 'Mapa dos Voltorbs: 1 a 4 por rodada, rebatem tudo' : 'Mapa quadrado: o Voltorb rebate tudo e explode quando enche', '#9fd8ff');
   if (G.map === 'vt') feed(VOLTLINE[G.nvolt][0], G.nvolt === 4 ? '#ff5d5d' : '#ffe066');
   if (G.map === 'pq') buildBar();   // o papel (pegador ou escondido) troca a cada rodada
   hudList(true);
@@ -2954,7 +2981,7 @@ function endRound(){
 function afterRound(){
   rankRound();
   if (G.map === 'fg') return gameOver();
-  if (G.map === 'pq') return G.round >= (G.pqRounds || 1) ? gameOver() : startRound();   // Pique-Esconde: sem loja, cada rodada com outro pegador
+  if (G.map === 'pq') return G.round >= (G.pqRounds || 1) ? gameOver() : startRound();   // Polícia e Ladrão: sem loja, cada rodada com outro pegador
   if (respawns()){ if (Math.max(0, ...Object.values(G.teamWins)) >= ZWIN || G.round >= 5) return gameOver(); }
   else if (teamOn()){ if (new Set(G.units.filter(u => !u.out).map(u => u.team)).size <= 1) return gameOver(); }
   else if (G.units.filter(u => !u.out).length <= 1) return gameOver();
@@ -3353,10 +3380,10 @@ function updateWorld(dt){
       if (cd > u.b.teth){ const nx = cx0 / cd, ny = cy0 / cd; u.x = u.b.ax + nx * u.b.teth; u.y = u.b.ay + ny * u.b.teth; const vn = u.vx * nx + u.vy * ny; if (vn > 0){ u.vx -= vn * nx; u.vy -= vn * ny; } } }
     u.x = clamp(u.x, -3, SIZE + 3); u.y = clamp(u.y, -3, SIZE + 3);
     if ((G.map === 'dg' || (G.map === 'fg' && !u.fgP)) && !onPlat(u.x, u.y) && onPlat(ox, oy)){ if (onPlat(u.x, oy)) u.y = oy; else if (onPlat(ox, u.y)) u.x = ox; else { u.x = ox; u.y = oy; } u.vx = u.vy = 0; }   // Desvie: a ilha tem borda, ninguém vai para o mar
-    if (G.map === 'pq'){ pqClamp(u, ox, oy); u._sx = u.x; u._sy = u.y; }   // Pique-Esconde: paredão, lago e jaula
+    if (G.map === 'pq'){ pqClamp(u, ox, oy); u._sx = u.x; u._sy = u.y; }   // Polícia e Ladrão: paredão, lago e jaula
     u.rvx = (u.x - ox) / dt; u.rvy = (u.y - oy) / dt;
   }
-  obstacleStep(dt); cballStep(dt); cshotStep(dt); dgStep(dt); fgStep(dt); pqStep(dt); shipStep(dt); gustStep(dt); pickStep(dt); obstacleUnits();
+  obstacleStep(dt); cballStep(dt); cshotStep(dt); dgStep(dt); fgStep(dt); pqStep(dt); shipStep(dt); gustStep(dt); abraStep(dt); tiltStep(dt); pickStep(dt); obstacleUnits();
   // separação entre Pokémon
   const PHN = phOn();
   const al = G.units.filter(u => u.alive && !u.air && !u.whip && !u.fgP && !(u.b.nocol > 0));
@@ -3500,11 +3527,12 @@ function whipPull(u, dt){
 function whipLimit(u){ const W = u.whip; if (!W) return; const g = W.o, dx = u.x - g.x, dy = u.y - g.y, d = Math.hypot(dx, dy);
   if (d > W.len){ const nx = dx / d, ny = dy / d; u.x = g.x + nx * W.len; u.y = g.y + ny * W.len; const vn = u.vx * nx + u.vy * ny; if (vn > 0){ u.vx -= vn * nx; u.vy -= vn * ny; } } }
 function portalStep(dt){
-  for (const P of G.portals){ P.t -= dt; const tr = [[P.ax, P.ay, P.bx, P.by], [P.bx, P.by, P.ax, P.ay]];
+  for (const u of G.units) if (u.pcd > 0 && !G.portals.some(P => Math.min(Math.hypot(u.x - P.ax, u.y - P.ay), Math.hypot(u.x - P.bx, u.y - P.by)) < P.r)) u.pcd -= dt;   // para usar de novo é preciso sair de cima do portal
+  for (const P of G.portals){ P.t -= dt; const tr = [[P.ax, P.ay, P.bx, P.by], [P.bx, P.by, P.ax, P.ay]]; if (P.map && !apOpen(P)) continue;
     for (const q of G.shots){ if (q.dead || q.lob) continue; if (q.pcd > 0){ q.pcd -= dt; continue; }
       for (const [x0, y0, x1, y1] of tr) if (Math.hypot(q.x - x0, q.y - y0) < P.r){ q.x += x1 - x0; q.y += y1 - y0; q.bx += x1 - x0; q.by += y1 - y0; q.pcd = .4; for (let k = 0; k < 6; k++) fx(x1, y1, rnd(-2, 2), rnd(-2, 2), .3, '#c4b5fd', 5); break; } }
-    for (const u of G.units){ if (!u.alive || u.air || u.pcd > 0) continue;
-      for (const [x0, y0, x1, y1] of tr) if (Math.hypot(u.x - x0, u.y - y0) < P.r){ u.x += x1 - x0; u.y += y1 - y0; u.mt = null; u.pcd = .9; G.fx.push({ ring:1, x:u.x, y:u.y, r:.8, t:0, life:.35, col:'#8b5cf6' }); txt(u.x, u.y - 1, 'portal!', '#c4b5fd'); break; } } }
+    for (const u of G.units){ if (!u.alive || u.air || u.pcd > 0 || u.whip || u.b.chain > 0) continue;
+      for (const [x0, y0, x1, y1] of tr) if (Math.hypot(u.x - x0, u.y - y0) < P.r){ u.x += x1 - x0; u.y += y1 - y0; u.mt = null; u.pcd = .35; G.fx.push({ ring:1, x:u.x, y:u.y, r:.8, t:0, life:.35, col:'#8b5cf6' }); txt(u.x, u.y - 1, 'portal!', '#c4b5fd'); break; } } }
   G.portals = G.portals.filter(P => P.t > 0);
 }
 function shotHit(s, e, sp){
@@ -3568,7 +3596,7 @@ function rollStep(u, dt){
     R.v *= .6; txt(u.x, u.y - 1.35, R.n >= 2 ? 'STRIKE!' : 'pow!', R.n >= 2 ? '#ffcf4a' : '#f1eaf7');
     G.fx.push({ ring:1, x:e.x, y:e.y, r:.7, t:0, life:.3, col:'#c9d2dc' }); }
   for (const o of G.obs){ if (o.down > 0) continue; if (Math.hypot(u.x - o.x, u.y - o.y) < o.r + ur + .02){
-    if (o.k === 'volt') voltCharge(o, u); else if (o.k === 'lapras') lapRage(o); else if (o.k === 'snor') snorHit(o); else if (o.k === 'bell') bellHit(o);
+    if (o.k === 'volt') voltCharge(o, u); else if (o.k === 'lapras') lapRage(o); else if (o.k === 'snor') snorHit(o); else if (o.k === 'bell') bellHit(o); else if (o.k === 'abra') abraHit(o);
     endRoll(u); u.b.stun = .6; txt(u.x, u.y - 1.3, 'tonto!', '#c9b28a'); G.fx.push({ ring:1, x:u.x, y:u.y, r:.6, t:0, life:.3, col:'#fff' });
     for (let k = 0; k < 10; k++) fx(u.x, u.y, rnd(-3, 3), rnd(-3, 3), .35, pick(['#8d96a0','#c9b28a']), 6); return; } }
   if (G.ball){ const ex = G.ball.x - u.x, ey = G.ball.y - u.y, el = Math.hypot(ex, ey); if (el < ur + G.ball.r) ballPush(ex / (el || 1), ey / (el || 1), d.push0 + d.pushV * R.v); }
@@ -3623,6 +3651,8 @@ function tileRGB(i, j, m, S){ const s = tileShade(i, j), h = hsh(i, j); let c;
     case 'sn': c = [96 + s + h * 8, 156 + s + h * 10, 82 + s]; break;
     case 'gb': c = [106 + s + h * 6, 146 + s + h * 8, 80 + s]; break;
     case 'vt': c = [100 + s, 108 + s, 120 + s]; break;
+    case 'ap': { const e = S && isEdgeCell(S, i, j); c = e ? [150 + s, 126 + s, 78 + s * .6] : [104 + s, 98 + s, 128 + s]; } break;
+    case 'gg': { const e = S && isEdgeCell(S, i, j), hb = hsh(97, j) - .5; c = e ? [70 + s, 132 + s, 134 + s] : [178 + hb * 14 + s * .3, 136 + hb * 11 + s * .3, 90 + hb * 7]; } break;
     case 'pn': c = [84 + s + h * 10, 96 + s + h * 8, 60 + s]; break;
     case 'ar': case 'dg': c = S && isEdgeCell(S, i, j) ? [214 + s * .6, 192 + s * .6, 138 + s] : [80 + s, 146 + s + h * 10, 78 + s]; break;
     case 'pt': case 'ab': case 'fg': { const hb = hsh(i, 97) - .5; c = onBridge(i, j) ? [118 + s * .3, 82 + s * .3, 50 + s * .3] : [166 + hb * 14 + s * .25, 122 + hb * 10 + s * .25, 78 + hb * 6]; } break;   // convés: tábuas compridas (cor por coluna), quase sem xadrez
@@ -3646,6 +3676,9 @@ const THEME = {
     cx.fillStyle = 'rgba(30,34,42,.55)'; const r = Math.max(1.5, T * .05); for (const [a, b] of [[.15,.15],[.85,.15],[.15,.85],[.85,.85]]) cx.fillRect(X + T * a - r / 2, Y + T * b - r / 2, r, r);
     if (isEdgeCell(S, i, j)){ cx.save(); cx.beginPath(); cx.rect(X + 1, Y + 1, T - 2, T - 2); cx.clip(); cx.strokeStyle = 'rgba(255,210,63,.45)'; cx.lineWidth = T * .12;
       for (let q = -1; q < 3; q++){ cx.beginPath(); cx.moveTo(X + q * T * .5, Y + T); cx.lineTo(X + q * T * .5 + T, Y); cx.stroke(); } cx.restore(); } } },
+  ap:{ cliff:'#3a3150', edge:'rgba(40,28,60,.6)', deco(i, j, X, Y, h, S){ cx.fillStyle = 'rgba(255,255,255,.06)'; cx.fillRect(X + 1, Y + 1, T - 2, T * .1);
+    if (h < .1 && !isEdgeCell(S, i, j)){ cx.fillStyle = 'rgba(255,215,106,.28)'; const a = X + T * .5, b = Y + T * .5, q = T * .17; cx.beginPath(); for (let k = 0; k < 8; k++){ const v = k * Math.PI / 4, l = k % 2 ? q * .35 : q; cx.lineTo(a + Math.cos(v) * l, b + Math.sin(v) * l); } cx.fill(); } } },
+  gg:{ cliff:'#5a3c20', edge:'rgba(60,38,18,.7)', deco(i, j, X, Y, h, S){ if (isEdgeCell(S, i, j)) return; cx.strokeStyle = 'rgba(90,58,28,.38)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(X, Y + T * .5); cx.lineTo(X + T, Y + T * .5); cx.moveTo(X + T * h, Y + (h < .5 ? 0 : T * .5)); cx.lineTo(X + T * h, Y + (h < .5 ? T * .5 : T)); cx.stroke(); } },
   pn:{ cliff:'#3b3424', edge:'rgba(30,30,15,.6)', deco(i, j, X, Y, h){
     if (h < .16){ cx.fillStyle = 'rgba(45,58,38,.55)'; cx.beginPath(); cx.ellipse(X + T * .5, Y + T * .55, T * .3, T * .16, 0, 0, 7); cx.fill(); }
     else if (h > .84){ cx.strokeStyle = 'rgba(60,80,30,.75)'; cx.lineWidth = 1.5; cx.beginPath(); for (const a of [.35, .5, .62]){ cx.moveTo(X + T * a, Y + T * .8); cx.lineTo(X + T * (a + .04), Y + T * .35); } cx.stroke(); } } },
@@ -4107,7 +4140,7 @@ function edgeArrow(wx, wy, col, label){ const X = sx(wx), Y = sy(wy), m = 46; if
 function drawEdgeArrows(){ if (G.map === 'pq') return pqArrows(); if (G.map !== 'gb' || G.phase !== 'play' || !G.me) return;
   if (G.drop && Math.sin(G.t * 10) > -.5) edgeArrow(G.drop.x, G.drop.y, '#ffd23f', '⬤');
   if (teamOn() && G.me.alive) for (const u of G.units) if (u !== G.me && u.alive && u.team === G.me.team) edgeArrow(u.x, u.y, u.col, (u.name || '?').slice(0, 1).toUpperCase()); }
-function drawMeHints(){ const me = G.me; if (!me || !me.alive) return; const X = sx(me.x), Y = sy(me.y); drawHurt(me);
+function drawMeHints(){ const me = G.me; if (!me || !me.alive) return; const [X, Y] = tpos(me.x, me.y); drawHurt(me);
   if (G.phase === 'count' || (G.phase === 'play' && (G.playT || 0) < 1.5)){ const b = Math.sin(G.t * 8) * T * .12, ty = Y - T * 2 + b;
     cx.fillStyle = '#ffd23f'; cx.strokeStyle = '#1a1206'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(X, ty + T * .45); cx.lineTo(X - T * .25, ty); cx.lineTo(X + T * .25, ty); cx.closePath(); cx.fill(); cx.stroke();
     cx.font = `900 ${Math.max(12, T * .32)}px Nunito,system-ui,sans-serif`; cx.textAlign = 'center'; cx.lineWidth = 4; cx.strokeText('VOCÊ', X, ty - T * .12); cx.fillText('VOCÊ', X, ty - T * .12); }
@@ -4182,7 +4215,7 @@ function drawLights(){ if (G.phase === 'menu' || fxLite()) return; const t = G.t
   if (G.map === 'rd'){ for (let q = 0; q < 18; q++){ const h = hsh(q, 77), x = 1 + h * (SIZE - 2), y = 1 + hsh(77, q) * (SIZE - 2), tw = Math.sin(t * (1.5 + h * 2) + q * 2.3); if (tw < .6 || !onPlat(x, y)) continue;   // brilhos piscando no gelo
       const a = (tw - .6) / .4, X = sx(x), Y = sy(y), r = T * .22 * a; cx.strokeStyle = `rgba(255,255,255,${.9 * a})`; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(X - r, Y); cx.lineTo(X + r, Y); cx.moveTo(X, Y - r * 1.4); cx.lineTo(X, Y + r * 1.4); cx.stroke(); glow(X, Y, r * 1.2, `rgba(255,255,255,${.7 * a})`, 'rgba(200,240,255,.2)'); } } }
 const fxLite = () => CFG.fx === 'lite' || (CFG.fx !== 'full' && (W < 700 || MOB));   // efeitos leves: tira os enfeites mais pesados (nuvens, luzes, bichinhos, chuva, poeira)
-const CLOUD_MAPS = new Set(['ar','gb','fl','flr','pn','sn','sq','vt','rd']);
+const CLOUD_MAPS = new Set(['ar','gb','fl','flr','pn','sn','sq','vt','rd','ap']);
 function drawClouds(){ if (!CLOUD_MAPS.has(G.map) || G.phase === 'menu' || fxLite()) return; const t = G.t;   // sombras de nuvens passando (só desenho)
   const vx = .6, vy = .25, span = SIZE + 16;
   for (let q = 0; q < 4; q++){ const r = SIZE * (.14 + (q * 13 % 5) * .03), x = ((q * 9.7 + t * .35 * vx * (1 + q * .15)) % span + span) % span - 8, y = ((q * 6.3 + SIZE * .2 * q + t * .35 * vy) % span + span) % span - 8;
@@ -4202,7 +4235,7 @@ function drawTransition(){ const now = performance.now() / 1000; if (G.phase !==
   if (TRN.cnt && G.phase === 'count' && k > .25){ const a = Math.min(1, (k - .25) / .4), fs = Math.min(64, W * .11);   // título da rodada
     cx.globalAlpha = a; cx.textAlign = 'center'; cx.lineJoin = 'round'; cx.font = `400 ${fs}px 'Lilita One','Arial Black',system-ui,sans-serif`; cx.lineWidth = fs * .16; cx.strokeStyle = '#1a1a1a';
     const ty = cy + R * 1.5 + fs * .95; cx.strokeText(`Rodada ${G.round}`, W / 2, ty); cx.fillStyle = '#ffd23f'; cx.fillText(`Rodada ${G.round}`, W / 2, ty);
-    cx.font = `800 ${fs * .36}px Nunito,system-ui,sans-serif`; cx.lineWidth = fs * .08; const mn = 'mapa ' + (G.pqPH && G.map === 'pq' ? 'do Prop Hunt' : MAPNAME[G.map] || ''), my = ty + fs * .62; cx.strokeText(mn, W / 2, my); cx.fillStyle = '#1a1a1a'; cx.strokeStyle = '#f2f2f2'; cx.strokeText(mn, W / 2, my); cx.fillText(mn, W / 2, my); cx.globalAlpha = 1; } }
+    cx.font = `800 ${fs * .36}px Nunito,system-ui,sans-serif`; cx.lineWidth = fs * .08; const mn = 'mapa ' + (G.pqPH && G.map === 'pq' ? 'do Pique-Esconde' : MAPNAME[G.map] || ''), my = ty + fs * .62; cx.strokeText(mn, W / 2, my); cx.fillStyle = '#1a1a1a'; cx.strokeStyle = '#f2f2f2'; cx.strokeText(mn, W / 2, my); cx.fillText(mn, W / 2, my); cx.globalAlpha = 1; } }
 // Navios: cordas da prancha que balançam (mais quando tem gente em cima)
 function drawRopes(){ const B = G.bridge; if (G.map !== 'pt' || !B) return; const on = G.units.filter(u => u.alive && u.x >= B.x0 && u.x <= B.x1 && u.y >= B.y0 - .3 && u.y <= B.y1 + .3).length;
   for (const [yy, ph] of [[B.y0 + .05, 0], [B.y1 - .05, 1.3]]){ let pa = true; for (let i = B.x0; i < B.x1; i++) if (!onPlat(i + .5, yy + (ph ? -.3 : .3))){ pa = false; break; } if (!pa) continue;
@@ -4274,13 +4307,14 @@ function draw(){
       cx.save(); cx.translate(x, y); cx.rotate(a); cx.globalAlpha = .07 + h * .06; cx.strokeStyle = '#9be36a'; cx.lineWidth = Math.max(2, R * .09);
       cx.beginPath(); cx.arc(0, 0, R, 0, 7); cx.stroke(); cx.beginPath(); cx.moveTo(-R, 0); cx.lineTo(-R * .3, 0); cx.moveTo(R * .3, 0); cx.lineTo(R, 0); cx.stroke(); cx.beginPath(); cx.arc(0, 0, R * .3, 0, 7); cx.stroke();
       cx.fillStyle = '#9be36a'; cx.globalAlpha *= .35; cx.beginPath(); cx.arc(0, 0, R, Math.PI, 0); cx.fill(); cx.restore(); } cx.globalAlpha = 1; }
+  const GG = isGG(); let BASE = null; if (GG){ ggShadow(); ggTilt(); BASE = cx.getTransform(); }   // Gangorra: daqui até o fim do mundo tudo é desenhado inclinado
   // plataforma: cada mapa tem o seu chão; a beira tem paredão e contorno para dar para ler onde o chão acaba
-  const pqOn = G.map === 'pq' && G.phase !== 'menu' && !!G.pqL; if (pqOn) pqFloor();   // Pique-Esconde: o chão inteiro já vem pintado
+  const pqOn = G.map === 'pq' && G.phase !== 'menu' && !!G.pqL; if (pqOn) pqFloor();   // Polícia e Ladrão: o chão inteiro já vem pintado
   const S = pqOn ? EMPTY : platCells(), TH = THEME[G.map] || THEME.sq, play = G.phase === 'play', pulse = .25 + .25 * Math.sin(G.t * 14);
   if (G.map === 'gb' && G.stages[0]) for (const [key] of G.stages[0]){ if (S.has(key)) continue; const [i, j] = key.split(',').map(Number), X = sx(i), Y = sy(j); if (X < -T || X > W + T || Y < -T || Y > H + T) continue;   // chão tomado pelo gás
     const c = tileRGB(i, j, 15, S); cx.fillStyle = `rgb(${c[0] * .45 + 20 | 0},${c[1] * .5 + 30 | 0},${c[2] * .35 + 10 | 0})`; cx.fillRect(X, Y, T + .5, T + .5); }
   for (const [key, m] of S){ if (m !== 15 || G.map === 'gb') continue; const [i, j] = key.split(',').map(Number); if (S.get(ck(i, j + 1)) === 15) continue;
-    cx.fillStyle = TH.cliff; cx.fillRect(sx(i), sy(j + 1) - 1, T, T * .38); cx.fillStyle = 'rgba(0,0,0,.28)'; cx.fillRect(sx(i), sy(j + 1) + T * .24, T, T * .14); }
+    cx.fillStyle = TH.cliff; cx.fillRect(sx(i), sy(j + 1) - 1, T, T * (GG ? .55 : .38)); cx.fillStyle = 'rgba(0,0,0,.28)'; cx.fillRect(sx(i), sy(j + 1) + T * .24, T, T * .14); }
   if (isShip() || G.map === 'fg') drawHulls(S);
   for (const [key, m] of S){ const [i, j] = key.split(',').map(Number), X = sx(i), Y = sy(j); if (X < -T || X > W + T || Y < -T * 2 || Y > H + T) continue; const c = tileRGB(i, j, m, S);
     cx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -4293,6 +4327,7 @@ function draw(){
     if (!S.has(ck(i - 1, j))){ cx.moveTo(X, Y); cx.lineTo(X, Y + T); } if (!S.has(ck(i + 1, j))){ cx.moveTo(X + T, Y); cx.lineTo(X + T, Y + T); } }
   cx.stroke();
   drawMapDecor(); drawFg(0); drawPq(0);
+  if (GG) ggLight();
   // casas caindo: giram, encolhem e afundam na névoa
   for (const f of G.falling){ const k = Math.max(0, 1 - f.t / .8), c = f.c || [100, 92, 80], s = T * (.35 + .65 * k);
     cx.save(); cx.globalAlpha = k; cx.translate(sx(f.i + .5), sy(f.j + .5) + (1 - k) * T * .7); cx.rotate((f.rot || 0) * (1 - k));
@@ -4387,7 +4422,7 @@ function draw(){
     for (const u of G.units){ if (!u.skin || !u.skin.ra || !u.alive || u.b.inv > 0 || (u.air && u.air.sink)){ u._tx = null; continue; } trailTrack(TRAIL, u, u.x, u.y + .1); }
     trailDraw(cx, TRAIL, sx, sy, T); }
   // Pokémon (ordenados por y)
-  for (const c of G.decoys){ const u = c.o;   // clone: igual ao dono (nome e vida), para ninguém saber quem é quem
+  for (const c of G.decoys){ const u = c.o; if (GG) ggUp(BASE, c.x, c.y);   // clone: igual ao dono (nome e vida), para ninguém saber quem é quem
     cx.fillStyle = 'rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(sx(c.x), sy(c.y) + T * .12, T * POKE[c.sp].rad * .9, T * .13, 0, 0, 7); cx.fill();
     cx.beginPath(); cx.strokeStyle = u.col; cx.lineWidth = 2; cx.ellipse(sx(c.x), sy(c.y) + T * .12, T * POKE[c.sp].rad, T * POKE[c.sp].rad * .42, 0, 0, 7); cx.stroke();
     const sk = u.skin || {}, ca = u === G.me ? .6 : 1;   // o clone copia o visual do dono
@@ -4399,9 +4434,9 @@ function draw(){
     cosLabel(cx, u, sx(c.x), by, T, G.t); }
   const us = G.units.filter(u => u.alive).concat(G.obs).sort((a, b) => a.y - b.y);
   const PHL = phOn() && G.phase !== 'menu' ? phLate() : null;
-  for (const u of us){ if (PHL) phFlush(PHL, u.y);
+  for (const u of us){ if (PHL) phFlush(PHL, u.y); if (GG) ggUp(BASE, u.x, u.y);
     if (u.k){ drawObstacle(u); continue; }
-    if (G.map === 'pq' && G.phase !== 'menu' && G.me && pqUnit(u)) continue;   // Pique-Esconde: escondido que o seu lado não vê; disfarçado vira objeto
+    if (G.map === 'pq' && G.phase !== 'menu' && G.me && pqUnit(u)) continue;   // Polícia e Ladrão: escondido que o seu lado não vê; disfarçado vira objeto
     if (G.me && G.me.alive && u !== G.me && !(teamOn() && u.team === G.me.team) && gbHidden(u, G.me)) continue;   // escondido no mato
     let alpha = 1;
     if (u.b.inv > 0) alpha = u === G.me ? .35 : 0;
@@ -4491,6 +4526,7 @@ function draw(){
     if (u.emo){ cx.font = `${T * .6}px system-ui`; cx.fillText(u.emo.e, sx(u.x) + T * .6, by - 2); }
     }; if (G.map === 'gb') LATE.push(hud); else hud();
   }
+  if (GG) cx.setTransform(BASE);
   if (PHL) phFlush(PHL, 1e9); else if (G.map === 'pq'){ drawBushes(); drawCanopies(); } else { drawCanopies(); drawTent(); drawBushes(); } { const now = performance.now() / 1000, dt = Math.min(.1, now - (LEAVES.at || now)); LEAVES.at = now;   // folhinhas caindo do mato mexido
     for (let q = LEAVES.length - 1; q >= 0; q--){ const L = LEAVES[q]; L.t += dt; if (L.t > .9){ LEAVES.splice(q, 1); continue; } cx.save(); cx.translate(sx(L.x + Math.sin(L.t * 6 + L.r) * .15), sy(L.y + L.t * .6) - T * .3 * (1 - L.t)); cx.rotate(L.r + L.t * 5); cx.globalAlpha = 1 - L.t / .9; cx.fillStyle = L.r > 3 ? '#5cad46' : '#3f8e33'; cx.beginPath(); cx.ellipse(0, 0, T * .09, T * .04, 0, 0, 7); cx.fill(); cx.restore(); } cx.globalAlpha = 1; }
   for (const f of LATE) f(); LATE.length = 0; drawHideTag(); drawGas(); drawWhale(1); drawBirds(); drawCrabs(); drawClouds(); drawLights(); drawAmbient(); drawStorm(); drawSnow();
@@ -4547,8 +4583,8 @@ function draw(){
     if (tense > .9){ cx.strokeStyle = `rgba(196,181,253,${.5 + .5 * Math.sin(G.t * 24)})`; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(ux, uy, rr * 1.25, T * .22, 0, 0, 7); cx.stroke(); } }
   for (const u of G.units) if (u.whip && u.whip.o){ const g = u.whip.o; tongue(sx(g.x), sy(g.y) - T * .3, sx(u.x), sy(u.y) - T * .3); }
   for (const s of G.shots) if ((s.d.pull || s.d.whip) && s.o) tongue(sx(s.o.x), sy(s.o.y) - T * .3, sx(s.x), sy(s.y));   // língua
-  for (const P of G.portals || []){ const k = Math.min(1, P.t), a = G.t * 4;
-    for (const [x, y] of [[P.ax, P.ay], [P.bx, P.by]]){ const X = sx(x), Y = sy(y), r = P.r * T;
+  for (const P of G.portals || []){ const gr = P.map ? clamp((P.dur - P.t) / .45, 0, 1) : 1, k = Math.min(1, P.map ? P.t * 1.4 : P.t) * gr, a = G.t * 4;
+    for (const [x, y] of [[P.ax, P.ay], [P.bx, P.by]]){ const X = sx(x), Y = sy(y), r = P.r * T * (.4 + .6 * gr); if (P.map){ cx.strokeStyle = `rgba(255,215,106,${.95 * k})`; cx.lineWidth = Math.max(2, T * .09); cx.beginPath(); cx.ellipse(X, Y, r * 1.22, r * .92, 0, 0, 7); cx.stroke(); }   // aro dourado do Abra
       const g = cx.createRadialGradient(X, Y, 0, X, Y, r * 1.3); g.addColorStop(0, `rgba(10,0,25,${.95 * k})`); g.addColorStop(.6, `rgba(91,42,134,${.8 * k})`); g.addColorStop(1, 'rgba(139,92,246,0)'); cx.fillStyle = g; cx.beginPath(); cx.ellipse(X, Y, r * 1.3, r * .9, 0, 0, 7); cx.fill();
       cx.strokeStyle = `rgba(196,181,253,${.8 * k})`; cx.lineWidth = 2; for (let q = 0; q < 3; q++){ cx.beginPath(); cx.ellipse(X, Y, r * (.4 + q * .3), r * (.28 + q * .2), 0, a + q, a + q + 4); cx.stroke(); }
       for (let q = 0; q < 10; q++){ const ph = (G.t * .9 + q / 10) % 1, b = q * 2.4 + ph * 3, rr = r * (2.2 - ph * 2); cx.fillStyle = `rgba(216,200,255,${ph * k})`; cx.beginPath(); cx.arc(X + Math.cos(b) * rr, Y + Math.sin(b) * rr * .65, 1.5 + ph * 1.5, 0, 7); cx.fill(); } } }   // partículas sendo sugadas
@@ -4575,12 +4611,23 @@ function draw(){
   cx.textAlign = 'center';
   cx.lineJoin = 'round';
   for (const t of G.txt){ const num = /^\d+$/.test(t.s), v = num ? +t.s : 0, big = num ? Math.min(1.9, 1 + v / 25) : 1, pop = t.t < .12 ? 1 + (1 - t.t / .12) * .6 : 1, sz = Math.max(12, T * .32) * big * pop;
-    const X = sx(t.x) + (num ? Math.sin(t.x * 13) * T * .25 * t.t : 0), Y = sy(t.y - t.t * (num ? 1.1 : .8));
+    const TP = tpos(t.x, t.y - t.t * (num ? 1.1 : .8)), X = TP[0] + (num ? Math.sin(t.x * 13) * T * .25 * t.t : 0), Y = TP[1];
     cx.globalAlpha = t.t > .65 ? (1 - t.t) / .35 : 1; cx.font = `900 ${sz}px Nunito,system-ui,sans-serif`;
     cx.strokeStyle = 'rgba(0,0,0,.85)'; cx.lineWidth = Math.max(3, sz * .2); cx.strokeText(t.s, X, Y);
     cx.fillStyle = num && t.col === '#fff' && v >= 10 ? (v >= 20 ? '#ff5d5d' : '#ffcf4a') : t.col; cx.fillText(t.s, X, Y); }
   cx.globalAlpha = 1;
 }
+// Gangorra (desenho): sombra parada na névoa, chão inclinado, luz do lado que sobe e Pokémon sempre em pé
+function ggRect(){ const a = Math.min(G.step, SIZE / 2); return [a, SIZE - a]; }
+function ggShadow(){ const [a, b] = ggRect(); if (b - a < .5) return; cx.save(); cx.translate(0, T * 1.25); cx.fillStyle = 'rgba(8,14,8,.2)'; for (const g of [.35, .1]){ cx.beginPath(); cx.roundRect(sx(a - g), sy(a - g), (b - a + g * 2) * T, (b - a + g * 2) * T, T * .5); cx.fill(); } cx.restore(); }
+function ggTilt(){ const X = sx(SIZE / 2), Y = sy(SIZE / 2); cx.translate(X, Y); cx.transform(1, GGA * G.tilt.x, 0, 1 + GGA * G.tilt.y, 0, 0); cx.translate(-X, -Y); }
+function ggUp(B, x, y){ const k = GGA * G.tilt.x, q = 1 + GGA * G.tilt.y, X = sx(x), Y = sy(y); cx.setTransform(B); cx.transform(1, -k / q, 0, 1 / q, 0, Y + k / q * X - Y / q); }   // desfaz a inclinação em volta deste ponto
+function ggLight(){ const [a, b] = ggRect(); if (b - a < .5) return; const L = Math.hypot(G.tilt.x, G.tilt.y), X = sx(SIZE / 2), Y = sy(SIZE / 2), R = (b - a) / 2 * T;
+  if (L > .02){ const ux = G.tilt.x / L * R * 1.2, uy = G.tilt.y / L * R * 1.2, k = Math.min(1, L), g = cx.createLinearGradient(X - ux, Y - uy, X + ux, Y + uy); g.addColorStop(0, `rgba(255,248,220,${.26 * k})`); g.addColorStop(.5, 'rgba(120,90,60,0)'); g.addColorStop(1, `rgba(20,14,30,${.34 * k})`); cx.fillStyle = g; cx.fillRect(sx(a), sy(a), (b - a) * T, (b - a) * T); }
+  if (b - a < 3) return; const r = T * .95;   // nível no meio: a Pokébola rola para o lado que desce
+  cx.fillStyle = 'rgba(60,38,18,.32)'; cx.beginPath(); cx.arc(X, Y, r, 0, 7); cx.fill(); cx.strokeStyle = 'rgba(255,240,210,.45)'; cx.lineWidth = Math.max(1.5, T * .06); cx.stroke(); cx.strokeStyle = 'rgba(255,240,210,.2)'; cx.beginPath(); cx.arc(X, Y, r * .4, 0, 7); cx.stroke();
+  const bx = X + G.tilt.x * r * .66, by = Y + G.tilt.y * r * .66, q = T * .23; cx.fillStyle = 'rgba(0,0,0,.28)'; cx.beginPath(); cx.ellipse(bx, by + q * .8, q, q * .4, 0, 0, 7); cx.fill();
+  cx.save(); cx.translate(bx, by); cx.rotate(G.tilt.x * 2.6); cx.fillStyle = '#f2f2f2'; cx.beginPath(); cx.arc(0, 0, q, 0, 7); cx.fill(); cx.fillStyle = '#e0433f'; cx.beginPath(); cx.arc(0, 0, q, Math.PI, 0); cx.fill(); cx.strokeStyle = '#26202c'; cx.lineWidth = Math.max(1.5, q * .16); cx.beginPath(); cx.moveTo(-q, 0); cx.lineTo(q, 0); cx.stroke(); cx.beginPath(); cx.arc(0, 0, q, 0, 7); cx.stroke(); cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(0, 0, q * .28, 0, 7); cx.fill(); cx.stroke(); cx.restore(); }
 function cellPath(i, j, m, inset){ cx.beginPath(); let first = true;
   CORN.forEach(([a, b], k) => { if (!(m >> k & 1)) return; const px = sx(i + a) + (a ? -inset : inset), py = sy(j + b) + (b ? -inset : inset); if (first){ cx.moveTo(px, py); first = false; } else cx.lineTo(px, py); });
   cx.closePath(); }
@@ -4588,6 +4635,9 @@ function drawObstacle(o){
   if (o.k === 'dsh') return;   // atiradores do Desvie: desenhados à parte
   cx.fillStyle = 'rgba(0,0,0,.35)'; cx.beginPath(); cx.ellipse(sx(o.x), sy(o.y) + T * .12, T * o.r, T * o.r * .4, 0, 0, 7); cx.fill();
   if (o.k === 'mag'){ drawMagneton(o); return; }
+  if (o.k === 'abra'){ const ch = o.charge > 0 && G.phase === 'play', fl = .14 + .07 * Math.sin(G.t * 2.6);   // Abra flutuando; quando muda os portais, brilha
+    if (ch) glow(sx(o.x), sy(o.y) - T * .35, T * (.75 + .1 * Math.sin(G.t * 12)), 'rgba(255,225,120,.4)', 'rgba(190,150,255,.18)');
+    drawSprite(63, o.anim > 0 ? 'Hurt' : ch ? 'Charge' : 'Idle', G.t, Math.PI / 2, o.x, o.y - fl, T / 22, 1); return; }
   if (PHO[o.k] || o.k === 'prock' || o.k === 'pstump' || o.k === 'pbush' || o.k === 'plog' || o.k === 'pmush'){ if (o.a || o.f || o.k === 'hfonte') phDraw(o.k, o.x, o.y, o.a, o.f, 0); else pqProp(o.k, o.x, o.y); return; }
   if (o.k === 'tree' || o.k === 'xmas'){ const x = sx(o.x), y = sy(o.y), w = T * o.r * .75;   // só o tronco: a copa é desenhada por cima de todos (drawCanopies)
     cx.fillStyle = '#4a311a'; cx.beginPath(); cx.ellipse(x, y + T * .06, w * 1.5, w * .55, 0, 0, 7); cx.fill();
@@ -4755,7 +4805,7 @@ function myCast(i, x, y){ if (!G.me) return false; if (isClient()){ if (G.phase 
 $('#emo').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.emt){ $('#emo').classList.toggle('op'); return; } myEmote(EMOTES[+b.dataset.e]); $('#emo').classList.remove('op'); });
 
 /* ---------- entrada ---------- */
-function toWorld(){ mouse.wx = (mouse.x - OX) / T; mouse.wy = (mouse.y - OY) / T; }
+function toWorld(){ mouse.wx = (mouse.x - OX) / T; mouse.wy = (mouse.y - OY) / T; if (isGG()){ const c = SIZE / 2; mouse.wy = c + (mouse.wy - c - GGA * G.tilt.x * (mouse.wx - c)) / (1 + GGA * G.tilt.y); } }
 let binding = null;
 cv.addEventListener('contextmenu', e => e.preventDefault());
 // zoom: rodinha do mouse (ou + e −). Com zoom a câmera acompanha o seu Pokémon
@@ -4780,7 +4830,7 @@ function useKey(code){
   return false;
 }
 { const el = $('#phRot'); let tm = 0; const stop = () => { clearInterval(tm); tm = 0; }; el.addEventListener('pointerdown', e => { const b = e.target.closest('[data-rt]'); if (!b) return; e.preventDefault(); const d = +b.dataset.rt; stop(); if (!d) return phTurn(0, 1); phTurn(d, 0); tm = setInterval(() => phTurn(d, 0), 130); }); for (const n of ['pointerup','pointercancel','blur']) addEventListener(n, stop); }
-let rotAt = 0;   // Prop Hunt: Z e X (ou Ctrl + setas) giram o objeto, C (ou Ctrl + seta para cima) espelha
+let rotAt = 0;   // Pique-Esconde: Z e X (ou Ctrl + setas) giram o objeto, C (ou Ctrl + seta para cima) espelha
 function rotKey(e){ const ar = /^Arrow/.test(e.code) && (e.ctrlKey || KEYS.mode === 'mouse'), zx = !ar && !e.ctrlKey && ['KeyZ','KeyX','KeyC'].includes(e.code) && !curKeys().includes(e.code); if (!ar && !zx) return false; if (!phOn() || !G.me || G.me.pqR || !G.me.pqD) return false;
   e.preventDefault(); const now = performance.now(), mir = e.code === 'KeyC' || e.code === 'ArrowUp' || e.code === 'ArrowDown'; if (mir){ if (!e.repeat) phTurn(0, 1); return true; } if (e.repeat && now - rotAt < 110) return true; rotAt = now; phTurn(e.code === 'KeyZ' || e.code === 'ArrowLeft' ? -1 : 1, 0); return true; }
 addEventListener('keydown', e => {
@@ -4827,7 +4877,7 @@ addEventListener('touchmove', e => {
       if (l > 18 && G.me){ const s = G.me.sk[touch.sk.i], d = SK[s.id]; touch.aim = { dx:dx / l, dy:dy / l, len:d.range || d.len || d.dist || d.rad || 3 }; } else touch.aim = null; e.preventDefault(); }
   }
 }, { passive:false });
-// alvo do toque simples: o inimigo mais perto. No Pique e no Prop Hunt só vale quem está à vista (senão o botão entregaria o esconderijo)
+// alvo do toque simples: o inimigo mais perto. No Pique e no Pique-Esconde só vale quem está à vista (senão o botão entregaria o esconderijo)
 function touchFoe(me){ if (G.map !== 'pq') return nearestFoe(me); let b = null, bd = 9; for (const e of G.units){ if (e === me || !e.alive || e.pqC || !!e.pqR === !!me.pqR || e.pqD || !pqVis(me.pqR ? 1 : 0, e)) continue; const d = Math.hypot(e.x - me.x, e.y - me.y); if (d < bd){ bd = d; b = e; } } return b; }
 const touchEnd = e => { const cancel = e.type === 'touchcancel'; touch.at = performance.now();
   for (const t of e.changedTouches){
@@ -4896,13 +4946,13 @@ $('#cfgBtn').onclick = openCfg; $('#cfgBtn2').onclick = openCfg;
 // telas do menu: home → (poke) → solo/online → cfg. MS guarda a tela; MSP a anterior (para o "Pronto" do Pokémon)
 const POKE_ORDER = [6, 9, 65, 76, 94, 123];
 // modos (cada um com os seus mapas): empurrar para a névoa, batalha de navios e Grande Batalha
-const MODES = [['nv','🌫️ Névoa','Empurre todo mundo para a névoa tóxica', ['sq','rd','vt','fl','ar','pn','sn']],
+const MODES = [['nv','🌫️ Névoa','Empurre todo mundo para a névoa tóxica', ['sq','rd','vt','fl','ar','pn','sn','ap','gg']],
   ['nav','⚓ Batalha de navios','Melhor com 6 a 8 jogadores (ou em times)', ['pt','ab']],
   ['gb','🌿 Grande Batalha','Mapa enorme, mato, caixas e golpes mais fortes', ['gb']],
   ['dv','🎯 Desvie','Minigame: todo mundo de Diglett. Um tiro e você cai e vira atirador. A rodada só acaba quando o último cair: vale quem fica mais tempo de pé.', ['dg']],
   ['fs','👅 Fisgada','Minigame em times: todo mundo de Gengar, só com a língua. Puxe os inimigos para o seu barco, onde os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Primeiro time a 10 pontos.', ['fg']],
-  ['pe','🙈 Pique-Esconde','Minigame: os Dittos se escondem (no mato, embaixo das árvores ou transformados em objetos) e os Growlithes procuram com lanterna. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo.', ['pq']],
-  ['ph','📦 Prop Hunt','Minigame: mapa grande com vila, fazenda, acampamento, ruínas e praia. Os Dittos são objetos sorteados (de um balde até uma casa) e andam disfarçados; quem é achado vira Growlithe e ajuda a procurar. Os Dittos vencem abrindo as Pokébolas ou se alguém sobrar até o fim do tempo.', ['pq']]];
+  ['pe','🚓 Polícia e Ladrão','Minigame: os Dittos são os ladrões e se escondem (no mato, embaixo das árvores ou transformados em objetos) e os Growlithes são a polícia, com lanterna. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo.', ['pq']],
+  ['ph','🙈 Pique-Esconde','Minigame: mapa grande com vila, fazenda, acampamento, ruínas e praia. Os Dittos são objetos sorteados (de um balde até uma casa) e andam disfarçados; quem é achado vira Growlithe e ajuda a procurar. Os Dittos vencem abrindo as Pokébolas ou se alguém sobrar até o fim do tempo.', ['pq']]];
 const pqCat = () => CFG.cat === 'pe' || CFG.cat === 'ph';
 const fmtCfg = () => pqCat() ? 0 : CFG.cat === 'fs' ? (CFG.fmt || 2) : (CFG.fmt || 0);   // a Fisgada é sempre em times (padrão 2v2)
 // quantos bots a partida vai ter (para mostrar uma linha por bot)
@@ -4918,9 +4968,9 @@ const GAMES = [
     'Todo mundo é Diglett e só desvia. Levou um tiro, caiu: aí você vira atirador e tenta derrubar quem sobrou. Cavar te esconde debaixo da terra por um instante. A rodada acaba quando o último cair; vale quem ficou mais tempo de pé.'],
   ['fs', '👅 Fisgada', 'Times de Gengar só com a língua: puxe os inimigos para o seu barco.', ['fs'],
     'Dois times de Gengar, cada um no seu barco, só com a língua. Fisgue um inimigo e puxe para o seu barco, onde os Magnetons atiram nele. Foi puxado? Lance a língua no seu mastro ou num amigo para voltar. Primeiro time a 10 pontos vence.'],
-  ['pe', '🙈 Pique-Esconde', 'Dittos se escondem e viram objetos. Growlithes procuram com lanterna.', ['pe'],
+  ['pe', '🚓 Polícia e Ladrão', 'Os Dittos são os ladrões e se escondem. Os Growlithes são a polícia, com lanterna.', ['pe'],
     'Quem se esconde é Ditto: corra, entre no mato, fique embaixo das árvores ou se transforme em qualquer objeto do mapa. Quem procura é Growlithe, com lanterna, faro e Pidgey. Os Dittos vencem abrindo as Pokébolas do mapa; os Growlithes vencem pegando todo mundo. Quem é pego vai para a jaula do meio, até um amigo encostar na cerca: "1, 2, 3, salve todos!"'],
-  ['ph', '📦 Prop Hunt', 'Você vira um objeto sorteado, de um balde a uma casa. Esconda-se do Growlithe.', ['ph'],
+  ['ph', '🙈 Pique-Esconde', 'Você vira um objeto sorteado, de um balde a uma casa. Esconda-se do Growlithe.', ['ph'],
     'Todo Ditto começa como um objeto sorteado: pode sair um balde, um banheiro químico ou uma casa inteira. São 20 segundos para achar um bom lugar. Você anda disfarçado, devagar, e pode girar o objeto para ele combinar com o lugar. Para trocar, fica 5 segundos como Ditto, à vista, e vem outro sorteado. O Growlithe precisa acertar com o Lança-chamas, a Roda de Fogo ou o Bote; quem é pego também vira Growlithe. Pokébolas liberam o golpe especial dos dois lados. Os Dittos vencem abrindo as Pokébolas ou se alguém sobrar até o fim do tempo.'] ];
 const gameOf = c => GAMES.find(g => g[3].includes(c)) || GAMES[0];
 const COVER = {};
@@ -5006,14 +5056,14 @@ function coversTry(){ if (COVER.ok || COVER.wait) return;
   for (const [k] of GAMES){ const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d'); try { COVART[k](g, 480, 270); } catch(e){ console.warn('capa', k, e); } COVER[k] = c.toDataURL('image/jpeg', .86); }
   COVER.ok = 1; document.querySelectorAll('img[data-cov]').forEach(im => { im.src = COVER[im.dataset.cov]; }); }
 // ---------- Nota de Atualização: aparece uma vez por versão; o botão 📰 abre de novo ----------
-const NEWS_V = 'v109';
+const NEWS_V = 'v110';
 const NEWS = `<p class="sub" style="margin:0">O que mudou nesta versão:</p>
 <ul class="nlist">
-<li><b>📱 Celular sempre deitado.</b> Começou a partida, o jogo aparece de lado em qualquer celular, mesmo com o giro da tela travado. É só virar o aparelho.</li>
-<li><b>👀 Tela limpa no celular.</b> Só o essencial fica no canto de cima, à direita. No Desvie aparecem o seu tempo e o recorde.</li>
-<li><b>👥 Sem jogador repetido.</b> Quem volta de página e entra de novo na sala não aparece mais duas vezes. Se a partida já começou, retoma o mesmo Pokémon.</li>
-<li><b>🌫️ Névoa como antes.</b> O chão cai só pela borda, uma fileira de cada vez, até o centro.</li>
-<li><b>📦 Prop Hunt.</b> Os Dittos viram objetos sorteados, de um balde a uma casa inteira, e o Growlithe só pega com golpe.</li>
+<li><b>🌀 Mapa novo na Névoa: Portais do Abra.</b> Entrou em um portal, saiu no outro com a mesma velocidade. Os golpes também passam. Se acertar o Abra, ele muda os portais de lugar.</li>
+<li><b>⚖️ Mapa novo na Névoa: Gangorra.</b> O chão pende para o lado com mais gente, e empurrar ladeira abaixo é bem mais forte.</li>
+<li><b>🚓 Nomes novos.</b> O modo da jaula ("salve todos!") agora se chama Polícia e Ladrão. O Prop Hunt agora se chama Pique-Esconde.</li>
+<li><b>👻 Portal Sombrio do Gengar.</b> Dá para atravessar mais de uma vez na mesma rodada.</li>
+<li><b>📱 Celular sempre deitado e com a tela limpa.</b> É só virar o aparelho quando a partida começar.</li>
 </ul>`;
 function newsOpen(){ $('#newsBody').innerHTML = NEWS; $('#newsOv').hidden = false; }
 function newsClose(){ $('#newsOv').hidden = true; store.set('nt-news', NEWS_V); }
@@ -5056,14 +5106,14 @@ function renderMenu(){
   $('#cfgBack').textContent = NET.on ? '‹ Sair da sala' : '‹ Voltar';
   $('#cfgRows').hidden = cl;
   $('#cfgHint').textContent = cl ? 'O anfitrião escolhe o mapa e começa a partida.' : NET.on ? 'Bots completam as vagas que sobrarem.' : '';
-  if (pqCat() && !NET.on && CFG.bots < 2) CFG.bots = 2;   // Pique-Esconde: no mínimo 3 na partida
+  if (pqCat() && !NET.on && CFG.bots < 2) CFG.bots = 2;   // Polícia e Ladrão: no mínimo 3 na partida
   $('#nbots').innerHTML = (NET.on ? [0,1,2,3,5,7] : pqCat() ? [2,3,4,5,7] : [1,2,3,5,7]).map(n => `<button class="chip" data-nb="${n}" aria-pressed="${n === CFG.bots}">${n}</button>`).join('');
   CFG.mode = 'cl';   // Zona e Pokébol voltam quando estiverem prontos
   $('#nfmt').innerHTML = (CFG.cat === 'fs' ? [[1,'1v1'],[2,'2v2'],[3,'3v3'],[4,'4v4']] : [[0,'Todos contra todos'],[2,'2v2'],[3,'3v3'],[4,'4v4']]).map(([k, n]) => `<button class="chip" data-fm="${k}" aria-pressed="${k === fmtCfg()}">${n}</button>`).join('');
   $('#botsRow').hidden = !!fmtCfg();
   $('#ndif').innerHTML = [['easy','Fácil'],['normal','Normal'],['hard','Difícil']].map(([k, n]) => `<button class="chip" data-df="${k}" aria-pressed="${k === (CFG.diff || 'normal')}">${n}</button>`).join('');
   $('#phfRow').hidden = CFG.cat !== 'ph'; $('#nphf').innerHTML = [['rand','🎲 Sorteado'],['aim','🎯 Você escolhe']].map(([k, n]) => `<button class="chip" data-phf="${k}" aria-pressed="${k === (CFG.phf || 'rand')}">${n}</button>`).join('') + `<small style="color:var(--dim);font-weight:700;width:100%">${CFG.phf === 'aim' ? 'Todos começam como Ditto e viram o objeto que mirarem.' : 'Todos já começam como um objeto sorteado. Para trocar: 5 s como Ditto, à vista, e vem outro sorteado.'}</small>`;
-  $('#livesRow').hidden = CFG.cat === 'fs' || pqCat(); $('#nfmt').parentElement.hidden = pqCat();   // Pique-Esconde: sem vidas e sem times fixos (o papel troca a cada rodada)   // Fisgada: quem cai volta, não tem vidas
+  $('#livesRow').hidden = CFG.cat === 'fs' || pqCat(); $('#nfmt').parentElement.hidden = pqCat();   // Polícia e Ladrão: sem vidas e sem times fixos (o papel troca a cada rodada)   // Fisgada: quem cai volta, não tem vidas
   $('#nlives').innerHTML = [1,3,5].map(n => `<button class="chip" data-nl="${n}" aria-pressed="${n === CFG.lives}">${n}</button>`).join('');
   { const GM = gameOf(CFG.cat); coversTry();
     $('#games').innerHTML = GAMES.map(([k, n, h]) => `<button class="game" data-game="${k}" aria-pressed="${GM[0] === k}"><img data-cov="${k}" src="${COVER[k] || ''}" alt=""><b>${n}</b><small>${h}</small></button>`).join('');
@@ -5080,7 +5130,7 @@ function renderMenu(){
   $('#nbotcfg').innerHTML = Array.from({ length:nbc }, (_, i) => { const b = CFG.botCfg[i] || {}, df = b.df || CFG.diff || 'normal';
     return `<div class="bcfg"><b>${BOTNAMES[i]}</b>${dgc ? (pqCat() ? '<small style="color:var(--dim)">Ditto ou Growlithe (o papel troca a cada rodada)</small>' : CFG.cat === 'fs' ? '<small style="color:var(--dim)">Gengar (na Fisgada todos são)</small>' : '<small style="color:var(--dim)">Diglett (no Desvie todos são)</small>') : `<span class="bpk"><button class="pkmini sm" data-bi="${i}" data-bsp="0" aria-pressed="${!POKE_ORDER.includes(b.sp)}" title="Sorteado">🎲</button>${POKE_ORDER.map(sp => `<button class="pkmini sm" data-bi="${i}" data-bsp="${sp}" aria-pressed="${b.sp === sp}" title="${POKE[sp].n}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}</span>`}
       <span class="bdf">${[['easy','Fácil'],['normal','Normal'],['hard','Difícil']].map(([k, n]) => `<button class="chip sm" data-bi="${i}" data-bdf="${k}" aria-pressed="${k === df}">${n}</button>`).join('')}</span></div>`; }).join('');
-  $('#nmap').innerHTML = [['rand','🎲 Sorteado'],['sq','🏟️ Quadrado'],['rd','🧊 Redondo'],['vt','⚡ Voltorbs'],['fl','🌲 Floresta'],['pt','⛵ Navios'],['ab','🏴‍☠️ Abordagem'],['gb','🌿 Grande Batalha'],['ar','🏝️ Arquipélago'],['pn','🐸 Pântano'],['sn','😴 Snorlax'],['dg','🎯 Desvie'],['fg','👅 Fisgada'],['pq','🙈 Pique-Esconde']].filter(([k]) => k === 'rand' || pool.includes(k)).map(([k, n]) => `<button class="chip" data-mp="${k}" aria-pressed="${k === CFG.map}">${n}</button>`).join('');
+  $('#nmap').innerHTML = [['rand','🎲 Sorteado'],['sq','🏟️ Quadrado'],['rd','🧊 Redondo'],['vt','⚡ Voltorbs'],['fl','🌲 Floresta'],['pt','⛵ Navios'],['ab','🏴‍☠️ Abordagem'],['gb','🌿 Grande Batalha'],['ar','🏝️ Arquipélago'],['pn','🐸 Pântano'],['sn','😴 Snorlax'],['ap','🌀 Portais do Abra'],['gg','⚖️ Gangorra'],['dg','🎯 Desvie'],['fg','👅 Fisgada'],['pq','🚓 Polícia e Ladrão']].filter(([k]) => k === 'rand' || pool.includes(k)).map(([k, n]) => `<button class="chip" data-mp="${k}" aria-pressed="${k === CFG.map}">${n}</button>`).join('');
 }
 $('#menu').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -5140,7 +5190,7 @@ $('#quitBtn').onclick = () => {
 let last = performance.now(), hudT = 0, loopAt = 0;
 function loop(now){
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; loopAt = performance.now();
-  { const v = viewSize(); if (v[0] !== W || v[1] !== H || v[2] !== ROT.on || (MOB && loop.ph !== (G.phase === 'menu'))){ loop.ph = G.phase === 'menu'; resize(); } else camera(false); }
+  { const v = viewSize(); if (v[0] !== W || v[1] !== H || v[2] !== ROT.on || (MOB && loop.ph !== (G.phase === 'menu'))){ loop.ph = G.phase === 'menu'; resize(); } else camera(false); if (isGG()) toWorld(); }
   giroTick();
   if (isClient()) clientUpdate(dt);
   else if (!G.paused && (!document.hidden || NET.on)) update(dt);
@@ -5339,7 +5389,7 @@ function rankRound(){
 async function botReward(){ const el = $('#endCoins'); el.hidden = true;
   if (NET.on || !AUTH.ok || !AUTH.user || !G.me) return;
   const won = G.me.place === 1, secs = Math.round((performance.now() - (G.matchStart || performance.now())) / 1000);
-  try { const md = modeOf(G.matchMap), mn = { nv:'Névoa', nav:'Navios', gb:'Grande Batalha', dv:'Desvie', fs:'Fisgada', pe:'Pique-Esconde' }[md] || 'Névoa';
+  try { const md = modeOf(G.matchMap), mn = { nv:'Névoa', nav:'Navios', gb:'Grande Batalha', dv:'Desvie', fs:'Fisgada', pe:'Polícia e Ladrão', ph:'Pique-Esconde' }[md] || 'Névoa';
     const { data, error } = await AUTH.sb.rpc('pi_bot_reward', { p_mode:md, p_diff:G.rewDiff || G.diff || 'normal', p_won:won, p_secs:secs }); if (error || !data) return;
     if (data.gained > 0){ el.innerHTML = `🪙 +${data.gained} moedas<small>hoje no ${mn} contra bots: ${data.today} de ${data.cap} · cada modo tem o seu limite</small>`; if (AUTH.prof) AUTH.prof.coins += data.gained; renderAcc(); }
     else if (data.why === 'limite') el.innerHTML = `🪙 Limite de hoje no ${mn} alcançado (${data.cap}).<small>Jogue outro modo contra bots, ou online, para ganhar mais hoje.</small>`;
@@ -5400,7 +5450,7 @@ function renderLobby(list){
     list.map(p => `<span class="pl"><img src="${IMG[p.sp] ? IMG[p.sp].por : ''}" alt="">${p.nick} · ${POKE[p.sp].n}${p.ac ? ' <span title="tem conta: conta na ranqueada">✔</span>' : ''}${NET.fm ? ` · <b style="color:${p.tm >= 0 ? TEAMCOL[p.tm][0] : 'var(--dim)'}">${p.tm >= 0 ? TEAMNAME[p.tm] : 'automático'}</b>` : ''}</span>`).join('') +
     `<span class="row" style="gap:6px"><span class="lbl">Ranqueada</span>${NET.host ? `<button class="chip" data-rk="1" aria-pressed="${NET.rk}">${NET.rk ? 'Sim' : 'Não'}</button>` : `<b>${NET.rk ? 'Sim' : 'Não'}</b>`}<small style="color:var(--dim)">conta para as rixas quem tem conta (✔)</small></span>` +
     (NET.host ? `<span class="row" style="gap:6px"><span class="lbl">Quem entra</span><button class="chip" data-pv="0" aria-pressed="${!NET.pwOn}">Qualquer um</button><button class="chip" data-pv="1" aria-pressed="${!!NET.pwOn}">🔒 Com senha</button>${NET.pwOn ? `<input id="lobbyPw" placeholder="escolha a senha" maxlength="12" autocomplete="off" value="${(NET.pw || '').replace(/[<>&"'`]/g, '')}">` : ''}<small style="color:var(--dim)">${NET.pwOn ? 'a sala aparece na lista com 🔒' : 'a sala aparece na lista de salas abertas'}</small></span>` : '') +
-    (['dv','fs','ph'].includes(NET.host ? CFG.cat : NET.cat) ? `<span class="row" style="gap:6px"><span class="lbl">Seu Pokémon</span><small style="color:var(--dim)">${(NET.host ? CFG.cat : NET.cat) === 'fs' ? 'na Fisgada todo mundo é Gengar' : (NET.host ? CFG.cat : NET.cat) === 'ph' ? 'no Prop Hunt quem se esconde é Ditto e quem procura é Growlithe' : 'no Desvie todo mundo é Diglett'}</small></span>` :
+    (['dv','fs','ph'].includes(NET.host ? CFG.cat : NET.cat) ? `<span class="row" style="gap:6px"><span class="lbl">Seu Pokémon</span><small style="color:var(--dim)">${(NET.host ? CFG.cat : NET.cat) === 'fs' ? 'na Fisgada todo mundo é Gengar' : (NET.host ? CFG.cat : NET.cat) === 'ph' ? 'no Pique-Esconde quem se esconde é Ditto e quem procura é Growlithe' : 'no Desvie todo mundo é Diglett'}</small></span>` :
       `<span class="row pkq"><span class="lbl">Seu Pokémon</span>${POKE_ORDER.map(sp => `<button class="pkmini" data-sp="${sp}" aria-pressed="${sp === CFG.sp}" title="${POKE[sp].n} · ${POKE_TAG[sp]}"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt="${POKE[sp].n}"></button>`).join('')}<button class="ghost" data-go="poke" style="font-size:13px;padding:6px 12px">ver golpes</button></span>`) +
     (NET.fm ? `<span class="row" style="gap:6px"><span class="lbl">Meu time</span>${[[0,'Azul'],[1,'Vermelho'],[-1,'Automático']].map(([t, n]) => `<button class="chip" data-tm="${t}" aria-pressed="${(NET.tm ?? -1) === t}">${n}</button>`).join('')}</span>` : ''));
   $('#play').hidden = !NET.host; $('#mkRoom').disabled = $('#joinRoom').disabled = true;
@@ -5460,7 +5510,7 @@ function netBroadcast(){
     m:G.marks.map(m => [skId(m.d), r2(m.x), r2(m.y), r2(m.t), m.d.core || .35, G.units.indexOf(m.o)]),
     wv:G.waves.map(w => [r2(w.x), r2(w.y), r2(w.dx), r2(w.dy), skId(w.d)]),
     cn:G.chains.map(C => [r2(C.x), r2(C.y), C.d.rad, r2(C.t), C.d.windup]),
-    pr:G.portals.map(P => [r2(P.ax), r2(P.ay), r2(P.bx), r2(P.by), r2(P.t), P.r]),
+    pr:G.portals.map(P => [r2(P.ax), r2(P.ay), r2(P.bx), r2(P.by), r2(P.t), P.r, P.map ? r2(P.dur - P.t) : -1]), tl:G.map === 'gg' ? [r2(G.tilt.x), r2(G.tilt.y)] : 0,
     d:G.decoys.map(c => [G.units.indexOf(c.o), r2(c.x), r2(c.y), r2(c.face)]),
     mo:G.mode, fm:G.fmt, tw:G.teamWins, bl:G.ball ? [r2(G.ball.x), r2(G.ball.y), r2(G.ball.vx), r2(G.ball.vy)] : 0, gl:G.goals || [0, 0], pt:r2(G.pbT || 0), cp:G.caps.map(z => [r2(z.x), r2(z.y), z.r, z.cap, Object.entries(z.acc).map(([k, v]) => [+k, r2(v)]), z.full ? 1 : 0]),
     mp:G.map, R:G.R, ob:G.obs.filter(o => !OB_STATIC.has(o.k) && !o.pq).map(obSer), os:obStaticMsg(),
@@ -5557,7 +5607,7 @@ const verNum = x => +(String(x || '').replace(/\D/g, '') || 0);
 const roomsTipo = () => /\/teste\//.test(location.pathname) ? 'teste' : 'site';   // o link de teste e o site dos amigos não se misturam
 // aba que volta do segundo plano: confere se o canal caiu e se anuncia de novo
 document.addEventListener('visibilitychange', () => { if (document.hidden || !ROOMS.ch) return; if (ROOMS.ch.state !== 'joined'){ try { AUTH.sb.removeChannel(ROOMS.ch); } catch(e){} ROOMS.ch = null; ROOMS.on = false; } ROOMS.sig = ''; roomsTrack(); });
-const MAPN = { rand:'mapa sorteado', sq:'Quadrado', rd:'Redondo', vt:'Voltorbs', fl:'Floresta', pt:'Navios', ab:'Abordagem', gb:'Grande Batalha', ar:'Arquipélago', pn:'Pântano', sn:'Snorlax', fg:'Fisgada', pq:'Pique-Esconde', ph:'Prop Hunt' };
+const MAPN = { rand:'mapa sorteado', sq:'Quadrado', rd:'Redondo', vt:'Voltorbs', fl:'Floresta', pt:'Navios', ab:'Abordagem', gb:'Grande Batalha', ar:'Arquipélago', pn:'Pântano', sn:'Snorlax', ap:'Portais do Abra', gg:'Gangorra', fg:'Fisgada', pq:'Polícia e Ladrão', ph:'Pique-Esconde' };
 function renderRooms(){
   const box = $('#roomsBox'); if (!box) return;
   if (!AUTH.ok){ box.hidden = true; return; } box.hidden = false;
@@ -5617,7 +5667,7 @@ function applySnap(S){
   const obPar = a => ({ k:a[0], x:a[1], y:a[2], r:OBR[a[0]], face:a[3], charge:a[4], aim:a[5], hitT:a[6] ? .3 : 0, anim:a[7] ? .3 : 0, chg:a[8], boom:a[9], down:a[10], frenzy:a[11], r:a[12] || OBR[a[0]], dr:a[13] || 0, main:a[0] === 'mast' && !a[13] ? 1 : 0 });
   if (S.os) G.obsStatic = S.os.map(obPar);
   G.obs = (G.obsStatic || []).concat(S.ob.map(obPar));
-  if (G.map === 'pq' && G.pqL) G.obs = G.obs.concat(G.pqL.obs);   // o mapa do Pique-Esconde sai da semente: não vai pela rede
+  if (G.map === 'pq' && G.pqL) G.obs = G.obs.concat(G.pqL.obs);   // o mapa do Polícia e Ladrão sai da semente: não vai pela rede
   G.ice = S.ic.map(a => ({ x:a[0], y:a[1], r:a[2], t:a[3] }));
   G.mode = S.mo || 'cl'; G.fmt = S.fm || 0; G.teamWins = S.tw || {}; G.goals = S.gl; G.pbT = S.pt;
   if (S.bl){ const o = G.ball; G.ball = { x:S.bl[0], y:S.bl[1], vx:S.bl[2], vy:S.bl[3], r:.42, rot:o ? o.rot : 0 }; } else G.ball = null; G.caps = (S.cp || []).map(a => ({ x:a[0], y:a[1], r:a[2], cap:a[3], acc:Object.fromEntries(a[4]), full:!!a[5] }));
@@ -5638,7 +5688,7 @@ function applySnap(S){
   G.marks = S.m.map(a => ({ d:SK[a[0]], x:a[1], y:a[2], t:a[3], co:a[4], o:G.units[a[5]] }));
   G.waves = (S.wv || []).map(a => ({ d:SK[a[4]] || SK.explosao, x:a[0], y:a[1], dx:a[2], dy:a[3] }));
   G.chains = (S.cn || []).map(a => ({ x:a[0], y:a[1], rad:a[2], t:a[3], wu:a[4], d:SK.correntes }));
-  G.portals = (S.pr || []).map(a => ({ ax:a[0], ay:a[1], bx:a[2], by:a[3], t:a[4], r:a[5] }));
+  G.portals = (S.pr || []).map(a => ({ ax:a[0], ay:a[1], bx:a[2], by:a[3], t:a[4], r:a[5], map:a[6] >= 0 ? 1 : 0, dur:a[6] >= 0 ? a[4] + a[6] : 0 })); G.tiltN = S.tl || null;
   G.decoys = S.d.map(a => { const o = G.units[a[0]] || G.me; return { o, sp:o.sp, x:a[1], y:a[2], face:a[3], at:G.t }; });
   for (const e of S.ev){
     if (e[0] === 't') G.txt.push({ x:e[1], y:e[2], s:e[3], col:swapCol(e[4]), t:0 });
@@ -5661,7 +5711,7 @@ function applySnap(S){
   if (G.phase === 'count' && prev !== 'count') for (const u of G.units){ u.x = u.tx; u.y = u.ty; }
 }
 function clientUpdate(dt){
-  G.t += dt;
+  G.t += dt; if (!G.tilt) G.tilt = { x:0, y:0 }; { const n = G.tiltN || [0, 0], k = Math.min(1, dt * 9); G.tilt.x += (n[0] - G.tilt.x) * k; G.tilt.y += (n[1] - G.tilt.y) * k; }
   for (const u of G.units){ u.at += dt; u.anim.t += dt;
     if (u.tx != null){ const k = Math.min(1, dt * 14); u.x += (u.tx - u.x) * k; u.y += (u.ty - u.y) * k; } }
   if (bannerT > 0){ bannerT -= dt; if (bannerT <= 0){ $('#banner').innerHTML = ''; banner.h = ''; } }
