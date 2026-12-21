@@ -404,7 +404,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v111 · 21/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
+      <div class="mhead"><h1>Poke Impact <small>v112 · 21/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
         <div class="meBox"><div class="row" style="justify-content:space-between;gap:6px"><small id="nickL">Seu nome</small><button class="link" id="nickEdit" hidden style="padding:0;font-size:12px">✏️ trocar nome</button></div><input id="nick" placeholder="Digite seu nome" maxlength="12"><div id="accRow" hidden><div id="accBox"></div></div></div>
@@ -485,7 +485,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 <div class="ov" id="newsOv" hidden>
   <div class="box news">
-    <h2>📰 Nota de Atualização · v111</h2>
+    <h2>📰 Nota de Atualização · v112</h2>
     <div id="newsBody"></div>
     <div class="row" style="justify-content:flex-end"><button class="go" id="newsOk">Bora jogar!</button></div>
   </div>
@@ -501,7 +501,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 <div class="ov" id="skinOv" hidden>
   <div class="box" style="max-width:820px">
     <div class="row" style="justify-content:space-between"><h2>🛍 Loja de visuais</h2><span class="chip" id="skCoins" style="color:var(--gold)"></span></div>
-    <p class="sub" id="skSub" style="margin:0">Só visual: não muda força nenhuma. Clique num item para ver como fica. Ganhe moedas jogando: online ranqueada (vencedor +30, os outros +10) ou contra bots (vitória +8 a +25 conforme a dificuldade, derrota +4; até 40 por dia em cada modo: jogando os 4 modos, até 160 por dia).</p>
+    <p class="sub" id="skSub" style="margin:0">Só visual: não muda força nenhuma. Clique num item para ver como fica. Ganhe moedas jogando: online ranqueada (vencedor +30, os outros +10) ou contra bots (vitória +8 a +25 conforme a dificuldade, derrota +4; até 40 por dia em cada modo).</p>
     <div class="skwrap">
       <div class="skact"><canvas id="skPrev" width="260" height="230"></canvas><small id="skMsg"></small><button class="go" id="skAct" hidden></button></div>
       <div class="skside"><div class="tabs" id="skTabs"></div><div class="shop" id="skList"></div></div>
@@ -585,12 +585,12 @@ const SK = {
   phMut:    { n:'Trocar de objeto', ic:'🎲', k:'pq', cd:14, price:0, col:'#c995e0', desc:'Desfaz o disfarce: você fica 5 s como Ditto, à vista, e depois vira outro objeto sorteado.' },
   phAim:    { n:'Transformação', ic:'🪄', k:'pq', cd:8, price:0, col:'#c995e0', desc:'Vira o objeto do mapa que você mirar com o mouse (casas e gigantes também); sem mirar, o mais perto.' },
   phSub:    { n:'Cópia', ic:'🪆', k:'pq', cd:16, price:0, col:'#e9e2f5', desc:'Uma cópia do seu objeto sai correndo para onde você mirou e você some por 2 s. Você continua disfarçado. Quem acertar a cópia fica tonto 1 s.' },
-  phSand:   { n:'Ataque de Areia', ic:'🟤', k:'pq', cd:18, price:0, col:'#c9a46a', desc:'Cospe areia (6,5 casas) sem sair do disfarce. Acertou o Growlithe: ele quase não enxerga por 3 s.' },
+  phSand:   { n:'Ataque de Areia', ic:'🟤', k:'pq', cd:6, price:0, col:'#c9a46a', desc:'Cospe areia sem sair do disfarce. Vai reto e não tem limite de distância. Acertou o Growlithe: ele quase não enxerga por 3 s (depois fica 4 s protegido).' },
   phTele:   { n:'Teleporte', ic:'🌀', k:'pq', cd:1, price:0, col:'#c4b5fd', ult:1, desc:'Precisa abrir uma Pokébola: cada uma dá um uso. Concentra 1 s e aparece longe dos Growlithes, ainda disfarçado.' },
   phBote:   { n:'Bote', ic:'🐾', k:'pq', cd:4, price:0, col:'#ffb070', desc:'Avança 2,6 casas de uma vez. Quem estiver no caminho leva o golpe.' },
   phRug:    { n:'Roda de Fogo', ic:'🔥', k:'pq', cd:8, price:0, col:'#ff8a3c', desc:'Fogo em volta de você (2,3 casas). Pega quem estiver disfarçado por perto.' },
   phFogo:   { n:'Lança-chamas', ic:'🎇', k:'pq', cd:3.5, price:0, col:'#ff7a1a', desc:'Um leque de fogo na frente, para onde você mirar (3,6 casas). Pega todo disfarçado que estiver nele.' },
-  phOlho:   { n:'Olho Psíquico', ic:'🔮', k:'pq', cd:1, price:0, col:'#c4b5fd', ult:1, desc:'Precisa capturar uma Pokébola: cada uma dá um uso. Por 2 s um ❗ aparece em cima de todo disfarçado do mapa.' },
+  phOlho:   { n:'Sexto Sentido', ic:'❗', k:'pq', cd:1, price:0, col:'#c4b5fd', ult:1, desc:'Precisa capturar uma Pokébola: cada uma dá um uso. Por 15 s, um ❗ pisca na sua cabeça quando há um Ditto a até 6 casas. Ele não diz qual objeto é.' },
   cavar:    { n:'Cavar', ic:'🕳️', k:'self', cd:7, price:0, dur:1.1, desc:'Some debaixo da terra por 1,1 s: nada te acerta, mas você fica parado. Recarga de 7 s: guarde para a hora certa.' },
   splash:   { n:'Splash', ic:'💦', k:'leap', cd:2, price:0, range:3, dur:.6, desc:'Pula. Só isso. No ar nada te acerta.' },
   portal:   { n:'Portal Sombrio', ic:'🌌', k:'portal', cd:18, price:16, ult:1, range:7.5, dur:4.5, col:'#8b5cf6', l3:{ dur:6.5 }, d3:'os portais duram 6,5 s', desc:'Abre um portal na sua frente e outro onde você mirar, por 4,5 s. Golpes e Pokémon que entram em um saem no outro. Ponha a saída na beira da névoa…' },
@@ -665,6 +665,8 @@ const SHINY = {   // agora pela id do item: um Pokémon pode ter mais de um shin
   'sh-94':  [{ h:[330, 30], to:282, s:1, l:1.3 }, { h:[240, 300], to:228, s:.42, l:1.35 }],   // Gengar fantasma claro, olhos roxos brilhando
   'sh-94p': [{ h:[330, 30], to:135, s:1, l:1.6 }, { h:[240, 300], to:270, s:.18, l:.32 }],   // Gengar preto, olhos verdes brilhando (épica)
   'sh-123': [{ h:[70, 128], to:90, s:.08, l:1.55 }, { h:[25, 55], to:112, s:.85, l:.78 }, { gray:1, lmin:.95, lmax:1, to:112, s:.7 }],   // Scyther branco com garras e asas verdes
+  'sh-58':  [{ h:[340, 8], to:45, s:.72, l:1.55 }, { h:[9, 28], lmin:.6, to:54, s:.95, l:1.16 }, { h:[9, 28], to:51, s:.88, l:1.47 }, { h:[29, 48], to:57, s:.62, l:1 }],   // Growlithe amarelo, pelo creme claro
+  'sh-132': [{ h:[270, 335], to:198, s:2.2, l:1 }],                                        // Ditto azul
   'sh-129': [{ h:[335, 32], to:46, s:1, l:1.2 }],                                         // Magikarp dourado
 };
 function makeGhost(a, green){ if (!a.im.complete || !a.im.width) return null;
@@ -703,6 +705,8 @@ const COS = {
   'sh-94p': { n:'Gengar Sombrio ✦ épica', p:1500, ic:'🖤', d:'Preto, com olhos verdes brilhando. As magias também mudam: Bola Sombria verde, o susto vira um fantasminha verde fluorescente e a Forma Fantasma fica verde.', sp:94 },
   'sh-123': { n:'Scyther shiny', p:400, ic:'🦗', d:'Branco, com as garras e as asas verdes.', sp:123 },
   'sh-123p':{ n:'Scizor ✦ épica', p:1500, ic:'🦾', d:'O Scyther vira o Scizor, de aço vermelho. Os golpes também mudam: os cortes e as lâminas ficam vermelhos.', sp:123 },
+  'sh-58':  { n:'Growlithe shiny', p:400, ic:'🐕', d:'Amarelo, com o pelo creme bem claro.', sp:58, w:'Aparece quando você é o Growlithe, no Pique-Esconde e no Polícia e Ladrão.' },
+  'sh-132': { n:'Ditto shiny', p:400, ic:'🫠', d:'Azul. No Pique-Esconde ele aparece quando você está sem disfarce.', sp:132, w:'Aparece quando você é o Ditto, no Polícia e Ladrão e no Pique-Esconde (sem disfarce).' },
   'sh-129': { n:'Luquitarp dourado', p:150, ic:'🐟', d:'O Magikarp de ouro. Continua só pulando.', sp:129 },
   'nm-ouro':  { n:'Nome dourado', p:100, ic:'🟡', d:'Seu nome em ouro.', col:'#ffd23f' },
   'nm-gelo':  { n:'Nome de gelo', p:100, ic:'🧊', d:'Azul gelo, brilhando.', col:'#bff3ff', glow:'#3fc8ff' },
@@ -734,7 +738,7 @@ for (const id in COS) COS[id].c = id.slice(0, 2);
 function cleanSkin(s){
   const o = { sh:[] }; if (!s || typeof s !== 'object') return o;
   for (const k of ['nm', 'an', 'ti', 'ra', 'au']) if (typeof s[k] === 'string' && COS[s[k]] && COS[s[k]].c === k) o[k] = s[k];
-  if (Array.isArray(s.sh)) o.sh = s.sh.filter(v => typeof v === 'string' && COS[v] && COS[v].c === 'sh').slice(0, 10);
+  if (Array.isArray(s.sh)) o.sh = s.sh.filter(v => typeof v === 'string' && COS[v] && COS[v].c === 'sh').slice(0, 24);
   return o;
 }
 const isShiny = u => (u && u.skin && u.skin.sh && u.skin.sh.find(v => COS[v] && COS[v].sp === u.sp)) || false;   // devolve a id do shiny equipado para esse Pokémon
@@ -1306,11 +1310,11 @@ const PQ = { base:2.05, hide:15, time:210, spdH:1.3, spdS:1.38, visS:7, visH:8.5
   bote:{ len:2.6, spd:13 }, faro:{ dur:6, age:10 }, rug:{ r:6.5, dur:1.8 }, pid:{ rng:15, spd:10, dur:5, r:4.5 }, olho:{ dur:2 },
   run:{ dur:1.8, k:1.7 }, sub:{ inv:2, dur:3, spd:5.2, stun:1 }, sand:{ rng:6.5, spd:13, blind:3, br:1.8 }, tele:{ ch:1, inv:2 },
   nSeek:n => n >= 7 ? 3 : n >= 5 ? 2 : 1, goal:n => ({ 2:3, 3:3, 4:7, 5:5, 6:9, 7:10, 8:12 })[n] || 7, nBall:h => h >= 6 ? 3 : 2,   // pegadores e meta de Pokébolas pelo total de jogadores (testado com bots: perto de 50% para cada lado)
-  hero:{ spd:1.15, cd:.7 }, vira:{ stun:4, time:180, nSeek:n => n >= 7 ? 2 : 1, goal:n => ({ 2:3, 3:3, 4:4, 5:5, 6:5, 7:6, 8:8 })[n] || 5 }, ph:{ hide:20, get time(){ const n = G.units.length; return n <= 3 ? 100 : n <= 4 ? 115 : n <= 5 ? 135 : n <= 6 ? 155 : 175; }, radar:50, nSeek:() => 1, goal:n => ({ 2:3, 3:3, 4:3, 5:4, 6:5, 7:6, 8:7 })[n] || 4,
+  hero:{ spd:1.15, cd:.7 }, vira:{ stun:4, time:180, nSeek:n => n >= 7 ? 2 : 1, goal:n => ({ 2:3, 3:3, 4:4, 5:5, 6:5, 7:6, 8:8 })[n] || 5 }, ph:{ sense:{ dur:15, r:6 }, sandSafe:4, hide:20, get time(){ const n = G.units.length; return n <= 3 ? 110 : n <= 4 ? 125 : n <= 5 ? 160 : n <= 6 ? 180 : 190; }, radar:50, nSeek:() => 1, goal:n => Math.max(3, Math.min(8, n)),
     mg:.12, pBig:.24, dit:5, spdHide:1.05, spdD:.85, spdO:.6, spdB:.52, runK:1.6, runB:1.4, runT:2, hitI:1.6, hitRun:2.4, fire:{ len:3.6, ang:.52, dur:.6 }, boom:{ r:2.3, dur:.55 } }, pts:{ ball:2, save:3, free:1, freeT:20, cap:3, win:3 } };
 const PQK = [['pqRun','pqDis','pqSub','pqSand','pqTele'], ['pqBote','pqFaro','pqRug','pqPid','pqOlho']];   // [escondido, pegador]
 const pqKitOf = r => !G.pqPH ? PQK[r ? 1 : 0] : r ? ['phBote','pqFaro','phRug','phFogo','phOlho'] : ['phRun', G.phAim ? 'phAim' : 'phMut', 'phSub','phSand','phTele'];
-const PHID = { phRun:'pqRun', phSub:'pqSub', phSand:'pqSand', phTele:'pqTele', phBote:'pqBote', phOlho:'pqOlho' };   // golpes do Pique-Esconde que usam a mesma mecânica do Polícia e Ladrão
+const PHID = { phRun:'pqRun', phSub:'pqSub', phSand:'pqSand', phTele:'pqTele', phBote:'pqBote' };   // golpes do Pique-Esconde que usam a mesma mecânica do Polícia e Ladrão
 // ---------- Pique-Esconde: objetos novos (desenhados aqui; 1 = uma casa, base do objeto em 0,0 e altura para cima = y negativo) ----------
 // z = região onde aparece (v vila, f fazenda, a acampamento, r ruínas, p praia, m mato), r = tamanho da batida, h = altura, g = grande (mais difícil de esconder)
 const pe_ = (g, x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
@@ -1693,7 +1697,7 @@ function pqMatchInit(){ const n = G.units.length, ns = (G.pqPH ? PQ.ph : G.pqVir
   for (const S of seek) while (S.length < ns){ const i = L[Math.floor(Math.random() * L.length)]; if (!S.includes(i)) S.push(i); }
   G.pqSeek = seek; G.pqRounds = R; for (const u of G.units){ u.pqPts = 0; u.pqCaps = 0; u.pqBalls = 0; u.pqSaves = 0; pqKit(u, 0); } }
 function pqRoles(){ const seek = new Set((G.pqSeek || [[0]])[(G.round - 1) % Math.max(1, (G.pqSeek || [[0]]).length)]);
-  G.units.forEach((u, i) => { pqKit(u, seek.has(i) ? 1 : 0); Object.assign(u, { pqC:false, pqD:0, pqDT:0, pqRun:0, pqInv:0, pqRv:0, pqBl:0, pqI:0, pqF:0, pqTp:0, pqHero:false, pqFT:0, pqDash:null, _fpx:undefined, pqX:0, pqHt:0, pqA:0, pqFl:0, pqFx:null, pqLast:[] }); phCh(u);
+  G.units.forEach((u, i) => { pqKit(u, seek.has(i) ? 1 : 0); Object.assign(u, { pqC:false, pqD:0, pqDT:0, pqRun:0, pqInv:0, pqRv:0, pqBl:0, pqI:0, pqF:0, pqTp:0, pqHero:false, pqFT:0, pqDash:null, _fpx:undefined, pqX:0, pqHt:0, pqA:0, pqFl:0, pqFx:null, pqLast:[], pqSi:0, pqSn:0, pqNr:0 }); phCh(u);
     if (u.ai) Object.assign(u.ai, { path:null, mode:null, spot:null, mem:{}, last:null, ball:null, ballAt:0, seenT:G.t, relo:0 }); });
   if (G.pqPH && !G.phAim) for (const u of G.units) if (!u.pqR) u.pqD = phRand(u);   // todo mundo já começa como um objeto sorteado
   const nH = G.units.filter(u => !u.pqR).length;
@@ -1722,6 +1726,7 @@ function pqCast(u, i, ax, ay){ if (G.phase !== 'play' || G.paused || !u.alive ||
     else if (id === 'pqRug'){ G.fx.push({ ring:1, x:u.x, y:u.y, r:PQ.rug.r, t:0, life:.6, col:'#ffd76a' }); txt(u.x, u.y - 1.3, '📣 ROAR!', '#ffd76a');
       for (const h of G.units) if (h.alive && !h.pqR && !h.pqC && Math.hypot(h.x - u.x, h.y - u.y) < PQ.rug.r){ h.pqRv = Math.max(h.pqRv, PQ.rug.dur); if (h.pqD){ h.pqD = 0; txt(h.x, h.y - 1.2, 'disfarce desfeito!', '#ffd23f'); } } }
     else if (id === 'pqPid'){ const r = Math.min(l, PQ.pid.rng), N = G.pqL.N; G.pqPg.push({ o:ui, x:u.x, y:u.y, tx:clamp(u.x + dx * r, 1.5, N - 1.5), ty:clamp(u.y + dy * r, 1.5, N - 1.5), t:0, st:0 }); txt(u.x, u.y - 1.3, '🐦 vai, Pidgey!', '#e0b070'); }
+    else if (id === 'phOlho'){ u.pqSn = PQ.ph.sense.dur; u.pqNr = 0; txt(u.x, u.y - 1.3, '❗ sexto sentido', '#c4b5fd'); G.fx.push({ ring:1, x:u.x, y:u.y, r:PQ.ph.sense.r, t:0, life:.7, col:'#c4b5fd', st:'tele' }); }
     else if (id === 'pqOlho'){ G.pqOl = PQ.olho.dur; feed('🔮 Olho Psíquico! O pegador vê todo mundo por 2 segundos.', '#c4b5fd'); G.fx.push({ ring:1, x:u.x, y:u.y, r:2.5, t:0, life:.6, col:'#c4b5fd', st:'tele' }); }
     else return false; }
   else {
@@ -1731,7 +1736,7 @@ function pqCast(u, i, ax, ay){ if (G.phase !== 'play' || G.paused || !u.alive ||
     else if (id === 'pqRun'){ u.pqRun = G.pqPH ? PQ.ph.runT : PQ.run.dur; for (let k = 0; k < 8; k++) fx(u.x, u.y + .1, rnd(-1.5, 1.5), rnd(-.5, .5), .35, '#d8cbb0', 6); }
     else if (id === 'pqDis'){ if (u.pqD){ u.pqD = 0; s.cd = 1; return true; } u.pqD = pqKind(u, ax, ay); u.pqDT = 0; u.mt = null; u.mvx = u.mvy = 0; if (u.ai) u.ai.path = null; for (let k = 0; k < 10; k++) fx(u.x, u.y - .3, rnd(-1.5, 1.5), rnd(-1.5, .5), .4, pick(['#e9c4f5','#c995e0','#ffffff']), 6); }
     else if (id === 'pqSub'){ G.pqDc.push({ o:ui, x:u.x, y:u.y, vx:dx * PQ.sub.spd, vy:dy * PQ.sub.spd, t:PQ.sub.dur, face:Math.atan2(dy, dx), d:G.pqPH ? u.pqD || 0 : 0, a:u.pqA || 0 }); u.pqInv = PQ.sub.inv; for (let k = 0; k < 12; k++) fx(u.x, u.y - .3, rnd(-2, 2), rnd(-2, 1), .4, '#e9e2f5', 7); }
-    else if (id === 'pqSand'){ G.pqSd.push({ o:ui, x:u.x + dx * .4, y:u.y + dy * .4, vx:dx * PQ.sand.spd, vy:dy * PQ.sand.spd, left:PQ.sand.rng }); u.face = Math.atan2(dy, dx); u.faceLock = .3; }
+    else if (id === 'pqSand'){ G.pqSd.push({ o:ui, x:u.x + dx * .4, y:u.y + dy * .4, vx:dx * PQ.sand.spd, vy:dy * PQ.sand.spd, left:G.pqPH ? 999 : PQ.sand.rng }); u.face = Math.atan2(dy, dx); u.faceLock = .3; }
     else if (id === 'pqTele'){ u.pqTp = PQ.tele.ch; u.pqRv = Math.max(u.pqRv, PQ.tele.ch + .1); txt(u.x, u.y - 1.3, '🌀 teleporte…', '#c4b5fd'); }
     else return false; }
   if (G.pqPH && i === 4){ u.pqCh--; phCh(u); }
@@ -1799,7 +1804,8 @@ function pqStep(dt){ if (G.map !== 'pq' || G.phase !== 'play' || !G.pqL) return;
   G.pqDc = G.pqDc.filter(c => !c.dead);
   // Ataque de Areia
   for (const s of G.pqSd){ s.x += s.vx * dt; s.y += s.vy * dt; s.left -= Math.hypot(s.vx, s.vy) * dt; if (Math.random() < .8) fx(s.x, s.y, rnd(-.8, .8), rnd(-.8, .8), .35, pick(['#c9a46a','#e0c590','#9c7a48']), 6);
-    for (const e of S) if (Math.hypot(e.x - s.x, e.y - s.y) < .5 + POKE[e.sp].rad){ s.dead = true; e.pqBl = PQ.sand.blind; e.b.stun = Math.max(e.b.stun || 0, .4); e.pqDash = null; txt(e.x, e.y - 1.3, '😵 areia nos olhos!', '#e0c590');
+    if (G.pqPH && pqCell(s.x, s.y) < 0) s.dead = true;
+    for (const e of S) if (Math.hypot(e.x - s.x, e.y - s.y) < .5 + POKE[e.sp].rad){ s.dead = true; if (G.pqPH){ if (e.pqSi > G.t){ txt(e.x, e.y - 1.3, '🛡 olhos fechados', '#cfc4dd'); break; } e.pqSi = G.t + PQ.sand.blind + PQ.ph.sandSafe; } e.pqBl = PQ.sand.blind; e.b.stun = Math.max(e.b.stun || 0, .4); e.pqDash = null; txt(e.x, e.y - 1.3, '😵 areia nos olhos!', '#e0c590');
       for (let k = 0; k < 14; k++) fx(e.x, e.y - .3, rnd(-2.5, 2.5), rnd(-2.5, 1), .5, pick(['#c9a46a','#e0c590']), 7); break; }
     if (s.left <= 0) s.dead = true; }
   G.pqSd = G.pqSd.filter(s => !s.dead);
@@ -1811,7 +1817,7 @@ function pqStep(dt){ if (G.map !== 'pq' || G.phase !== 'play' || !G.pqL) return;
   for (const b of G.pqB){ b.age += dt; let op = null;
     if (hunt) for (const u of H) if (!u.pqC && !(u.pqTp > 0) && Math.hypot(u.x - b.x, u.y - b.y) < .8 && Math.hypot(u.rvx, u.rvy) < .4){ op = u; break; }
     if (hunt && G.pqPH){ const sk = S.find(u => !(u.b.stun > 0) && Math.hypot(u.x - b.x, u.y - b.y) < .8 && Math.hypot(u.rvx, u.rvy) < .4); if (sk){ if (b.sd !== 1){ b.sd = 1; b.p = 0; } b.p += dt / PQ.ballT;   // o Growlithe também captura: ganha um Olho Psíquico e os Dittos perdem a Pokébola
-        if (b.p >= 1){ b.dead = true; sk.pqCh = Math.min(3, (sk.pqCh || 0) + 1); phCh(sk); sk.pqPts += 1; G.pqBQ.push(PQ.ballGap); G.fx.push({ ring:1, x:b.x, y:b.y, r:1.2, t:0, life:.6, col:'#c4b5fd', st:'boom' }); txt(b.x, b.y - 1.2, '🔮 +1 Olho Psíquico', '#c4b5fd'); feed(`🔮 ${sk.name} capturou uma Pokébola: ganhou um Olho Psíquico`, '#c4b5fd'); } continue; } if (op && b.sd === 1){ b.sd = 0; b.p = 0; } }
+        if (b.p >= 1){ b.dead = true; sk.pqCh = Math.min(3, (sk.pqCh || 0) + 1); phCh(sk); sk.pqPts += 1; G.pqBQ.push(PQ.ballGap); G.fx.push({ ring:1, x:b.x, y:b.y, r:1.2, t:0, life:.6, col:'#c4b5fd', st:'boom' }); txt(b.x, b.y - 1.2, '❗ +1 Sexto Sentido', '#c4b5fd'); feed(`🔮 ${sk.name} capturou uma Pokébola: ganhou um Sexto Sentido`, '#c4b5fd'); } continue; } if (op && b.sd === 1){ b.sd = 0; b.p = 0; } }
     if (op){ b.p += dt / PQ.ballT; op.pqRv = Math.max(op.pqRv, .4); if (op.pqD && !G.pqPH) op.pqD = 0;
       if (b.p >= 1){ b.dead = true; G.pqN++; if (G.pqPH){ op.pqCh = Math.min(3, (op.pqCh || 0) + 1); phCh(op); } op.pqPts += PQ.pts.ball; op.pqBalls = (op.pqBalls || 0) + 1; G.fx.push({ ring:1, x:b.x, y:b.y, r:1.4, t:0, life:.6, col:'#ff5d5d', st:'boom' }); txt(b.x, b.y - 1.2, '🔴 +1', '#ff8a8a');
         feed(`🔴 ${op.name} abriu uma Pokébola (${G.pqN}/${G.pqGoal})`, '#ff8a8a'); if (G.pqN === G.pqGoal - 1) banner('Falta 1 Pokébola! 🔴', 'os escondidos estão quase lá', 1.8); if (G.pqN < G.pqGoal) G.pqBQ.push(PQ.ballGap); } }
@@ -1865,6 +1871,7 @@ function phSpd(u, nrm){ const P = PQ.ph; if (u.pqR) return G.pqHide > 0 ? 0 : PQ
   let k = u.pqRun > 0 ? (big ? P.runB : P.runK) : G.pqHide > 0 ? P.spdHide : !u.pqD ? P.spdD : big ? P.spdB : P.spdO; if (u.pqHero) k *= PQ.hero.spd; return k * nrm; }
 // o que só o Pique-Esconde faz a cada passo (no anfitrião)
 function phStep(dt, S, H, hunt){
+  for (const s of S){ if (s.pqSn > 0) s.pqSn = Math.max(0, s.pqSn - dt); s.pqNr = s.pqSn > 0 && H.some(h => h.alive && !h.pqR && Math.hypot(h.x - s.x, h.y - s.y) < PQ.ph.sense.r) ? 1 : 0; }
   for (const u of G.units) if (u.pqFx && (u.pqFx.t -= dt) <= 0) u.pqFx = null;
   for (const h of H){ if (h.pqX > 0 && (h.pqX -= dt) <= 0){ phSet(h, phRand(h)); txt(h.x, h.y - 1.2, `virou: ${PQN[phK(h)]}!`, '#e9c4f5'); }
     if (h.pqD && Math.abs(h.rvx || 0) > .35) h.pqFl = h.rvx < 0 ? 1 : 0; }
@@ -1879,7 +1886,7 @@ function phHBot(u, D){ const ai = u.ai; ai.mem = ai.mem || {}; if (u.pqTp > 0){ 
   const S = G.units.filter(e => e.pqR && e.alive), hunt = G.pqHide <= 0; let th = null, dS = 1e9; for (const s of S) if (pqVis(0, s)){ ai.mem[s.id] = { x:s.x, y:s.y, t:G.t }; const d = Math.hypot(s.x - u.x, s.y - u.y); if (d < dS){ dS = d; th = s; } }
   if (hunt && th){ if (ai.hurt > G.t || (!u.pqD && dS < 8)) return pqFlee(u, D, th, dS);
     if (dS < 9){ ai.path = []; if (ai.mode === 'flee') ai.mode = null;   // disfarçado e com o Growlithe por perto: congela
-      if (ai.cdr <= 0 && dS < 3.2 && u.sk[3].cd <= 0 && Math.random() < .015){ ai.cdr = rnd(...D.cdr); cast(u, 3, th.x, th.y); ai.hurt = G.t + 2.5; } return; } }
+      if (ai.cdr <= 0 && u.sk[3].cd <= 0 && Math.random() < (dS < 3.2 ? .015 : .006)){ ai.cdr = rnd(...D.cdr); cast(u, 3, th.x, th.y); if (dS < 3.2) ai.hurt = G.t + 2.5; } return; } }
   if (ai.mode === 'flee') ai.mode = null;
   if (G.phAim && !u.pqD && u.sk[1].cd <= 0){ const o = G.obs.filter(q => PQPK.includes(q.k)).sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))[0]; if (o) cast(u, 1, o.x, o.y); }
   if (!G.phAim && u.pqD && u.sk[1].cd <= 0 && ai.cdr <= 0 && dS > 14 && Math.random() < (phBig(phK(u)) ? .012 : .0015)){ ai.cdr = 2; cast(u, 1, u.x, u.y); }
@@ -1892,7 +1899,7 @@ function phHBot(u, D){ const ai = u.ai; ai.mem = ai.mem || {}; if (u.pqTp > 0){ 
 function phSBot(u, D){ const L = G.pqL, ai = u.ai, dtB = clamp(G.t - (ai.lt || G.t), 0, .6); ai.lt = G.t; if (G.pqHide > 0){ ai.path = []; return; }
   let tg = null, bd = 1e9; const all = G.pqOl > 0, calm = (G.units.length <= 6 ? .38 : .85) / Math.sqrt(G.units.filter(e => e.pqR).length || 1);   // menos gente ou mais Growlithes: cada um repara menos
   for (const h of G.units){ if (h.pqR || !h.alive || h.pqInv > 0) continue; const d = Math.hypot(h.x - u.x, h.y - u.y); let on = all || pqVis(1, h);
-    if (!on && h.pqD && pqSeekSee(h.x, h.y, false, false)){ const sp = Math.hypot(h.rvx || 0, h.rvy || 0), k = phK(h), z = PHO[k] ? PHZK[PHO[k].z || PHO[k].gz] : null, c = pqCell(h.x, h.y), off = z != null && L.Z && c >= 0 && L.Z.z[c] !== z; const rate = sp > 2 ? 4 * calm : sp > .3 ? calm * (.3 + .7 * D.smart) * clamp(1.35 - d / 7, .15, 1) : calm * (.003 + .012 * D.smart) * (off ? 2.6 : 1) * (phBig(k) ? 1.5 : 1) * (d < 3 ? 1.6 : 1); if (Math.random() < 1 - Math.exp(-rate * dtB)) ai.sus = { h, t:G.t }; on = !!ai.sus && ai.sus.h === h && G.t - ai.sus.t < (G.units.length <= 6 ? 3 : 4.5); }
+    if (!on && h.pqD && pqSeekSee(h.x, h.y, false, false)){ const sp = Math.hypot(h.rvx || 0, h.rvy || 0), k = phK(h), z = PHO[k] ? PHZK[PHO[k].z || PHO[k].gz] : null, c = pqCell(h.x, h.y), off = z != null && L.Z && c >= 0 && L.Z.z[c] !== z; const sn = u.pqNr && d < PQ.ph.sense.r ? 4 : 1, rate = sn * (sp > 2 ? 4 * calm : sp > .3 ? calm * (.3 + .7 * D.smart) * clamp(1.35 - d / 7, .15, 1) : calm * (.003 + .012 * D.smart) * (off ? 2.6 : 1) * (phBig(k) ? 1.5 : 1) * (d < 3 ? 1.6 : 1)); if (Math.random() < 1 - Math.exp(-rate * dtB)) ai.sus = { h, t:G.t }; on = !!ai.sus && ai.sus.h === h && G.t - ai.sus.t < (G.units.length <= 6 ? 3 : 4.5); }
     if (on && d < bd){ bd = d; tg = h; } }
   for (const c of G.pqDc) if (pqSeekSee(c.x, c.y, false, false)){ const d = Math.hypot(c.x - u.x, c.y - u.y); if (d < bd){ bd = d; tg = { x:c.x, y:c.y, rvx:c.vx, rvy:c.vy }; } }
   const hit = (x, y, d) => { const e = D.err * .8, ok = i => u.sk[i].cd <= 0; if (ai.cdr > 0) return; const go = i => { ai.cdr = rnd(...D.cdr) * .45; cast(u, i, x + rnd(-e, e), y + rnd(-e, e)); };
@@ -1905,13 +1912,14 @@ function phSBot(u, D){ const L = G.pqL, ai = u.ai, dtB = clamp(G.t - (ai.lt || G
   const rc = G.pqRad.filter(c => c.t > 1).sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))[0]; if (rc){ ai.mode = 'radar'; ai.rc = { x:rc.x, y:rc.y, t:G.t }; }
   if (ai.mode === 'radar' && ai.rc){ if (Math.hypot(ai.rc.x - u.x, ai.rc.y - u.y) < 2.2 || G.t - ai.rc.t > 14){ if (u.sk[2].cd <= 0) cast(u, 2, u.x, u.y); ai.rc = null; ai.mode = null; } else { pqGo(u, ai.rc.x, ai.rc.y); return; } }
   // cutuca um objeto qualquer que está perto, como uma pessoa faria
-  if (Math.random() < .16 * dtB * (1 + D.smart)){ const o = G.obs.concat(G.units.filter(h => h.pqD && !h.pqR && h.alive).map(h => ({ k:'x', x:h.x, y:h.y }))).filter(o => o.k !== 'tree' && Math.hypot(o.x - u.x, o.y - u.y) < 3); if (o.length){ const q = pick(o); hit(q.x, q.y, Math.hypot(q.x - u.x, q.y - u.y)); } }
+  if (Math.random() < (u.pqNr ? .5 : .16) * dtB * (1 + D.smart)){ const o = G.obs.concat(G.units.filter(h => h.pqD && !h.pqR && h.alive).map(h => ({ k:'x', x:h.x, y:h.y }))).filter(o => o.k !== 'tree' && Math.hypot(o.x - u.x, o.y - u.y) < 3); if (o.length){ const q = pick(o); hit(q.x, q.y, Math.hypot(q.x - u.x, q.y - u.y)); } }
   // captura Pokébola para ganhar o golpe A (e atrasar os Dittos)
   if (ai.mode === 'cap' && (!G.pqB.includes(ai.ball) || G.t > ai.pEnd)) ai.mode = null;
   if (ai.mode === 'cap'){ pqGo(u, ai.ball.x, ai.ball.y); return; }
+  if (u.pqNr && !ai.nr) ai.pEnd = 0; ai.nr = u.pqNr;   // acendeu agora: para e procura aqui
   if (!ai.path || !ai.path.length || ai.mode !== 'patrol' || G.t > (ai.pEnd || 0)){ const b = G.pqB.slice().sort((a, b) => Math.hypot(a.x - u.x, a.y - u.y) - Math.hypot(b.x - u.x, b.y - u.y))[0];
-    if (b && !(u.pqCh > 0) && Math.random() < .13){ ai.mode = 'cap'; ai.ball = b; ai.pEnd = G.t + 20; pqGo(u, b.x, b.y); return; }
-    const cs = L.cover.filter(c => { const d = Math.hypot(c.x - u.x, c.y - u.y); return c.prop && d > 5 && d < 18; }), c = G.pqB.length && Math.random() < .3 ? pick(G.pqB) : cs.length ? pick(cs) : pick(L.cover); ai.mode = 'patrol'; ai.pEnd = G.t + rnd(5, 10); pqGo(u, c.x + rnd(-1, 1), c.y + rnd(-1, 1)); } }
+    if (b && !(u.pqCh > 0) && !u.pqNr && Math.random() < .13){ ai.mode = 'cap'; ai.ball = b; ai.pEnd = G.t + 20; pqGo(u, b.x, b.y); return; }
+    const cs = L.cover.filter(c => { const d = Math.hypot(c.x - u.x, c.y - u.y); return c.prop && (u.pqNr ? d > 1 && d < 5.5 : d > 5 && d < 18); }), c = G.pqB.length && !u.pqNr && Math.random() < .3 ? pick(G.pqB) : cs.length ? pick(cs) : pick(L.cover); ai.mode = 'patrol'; ai.pEnd = G.t + rnd(5, 10); pqGo(u, c.x + rnd(-1, 1), c.y + rnd(-1, 1)); } }
 // ---------- Pique-Esconde: desenho ----------
 // objeto girado/espelhado/andando: gira em volta do meio e fica sempre apoiado no chão
 function phDraw(k, x, y, a, fl, bob){ if (k === 'hfonte') return phFont(x, y); if (!a && !fl && !bob) return pqProp(k, x, y, .9); const o = PHO[k], h = o ? Math.min(o.h, 4) : .55, w = o ? Math.min(o.w || 9, Math.max(o.r, .2)) * 2 : PQR[k] * 2, A = (a || 0) * Math.PI / 12, c = (Math.abs(Math.sin(A)) * w + Math.abs(Math.cos(A)) * h) / 2, X = sx(x), Y = sy(y), m = bob || 0;
@@ -1922,6 +1930,12 @@ function phLate(){ const B = drawBushes(1), R = new Map(), out = []; if (B) for 
   for (const o of G.obs.concat(pqFakeTrees())) if (o.k === 'tree' && Math.abs(sx(o.x) - W / 2) < W / 2 + T * 2 && sy(o.y) > -T && sy(o.y) < H + T * 3) out.push({ y:o.y + 1.6, f:() => drawCanopies([o]) });
   return out.sort((a, b) => a.y - b.y); }
 function phFlush(L, y){ while (L.length && L[0].y <= y) L.shift().f(); }
+// Sexto Sentido: ❗ piscando na cabeça do Growlithe quando tem Ditto por perto (não diz qual objeto é); o arco é o tempo que falta
+function phSense(u){ const X = sx(u.x), Y = sy(u.y) - T * 1.75, r = T * .34, P = PQ.ph.sense, on = u.pqNr && Math.sin(G.t * 14) > -.25; cx.save(); cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.fillStyle = 'rgba(20,14,30,.72)'; cx.beginPath(); cx.arc(X, Y, r, 0, 7); cx.fill(); cx.strokeStyle = u.pqNr ? '#ffd23f' : 'rgba(196,181,253,.85)'; cx.lineWidth = Math.max(2, T * .06); cx.beginPath(); cx.arc(X, Y, r, -Math.PI / 2, -Math.PI / 2 + Math.min(1, u.pqSn / P.dur) * 6.283); cx.stroke();
+  if (on){ glow(X, Y, r * 2.2, 'rgba(255,210,63,.5)', 'rgba(255,170,30,.14)'); cx.font = `900 ${T * .62}px Nunito,system-ui,sans-serif`; cx.strokeStyle = '#1a1206'; cx.lineWidth = 4; cx.strokeText('!', X, Y + T * .02); cx.fillStyle = '#ffd23f'; cx.fillText('!', X, Y + T * .02); }
+  else if (!u.pqNr){ cx.fillStyle = '#c4b5fd'; for (const q of [-1, 0, 1]){ cx.beginPath(); cx.arc(X + q * r * .45, Y, r * .13, 0, 7); cx.fill(); } }
+  cx.restore(); }
 // fogo do Growlithe: leque na frente (1) e roda em volta (2); sai do estado de cada um, então aparece igual para todo mundo
 function phFire(){ for (const u of G.units){ const F = u.pqFx; if (!F || !u.alive) continue; const P = PQ.ph, D = F.k === 1 ? P.fire.dur : P.boom.dur, e = clamp(1 - F.t / D, 0, 1), fade = e > .65 ? (1 - e) / .35 : 1;
     if (F.k === 2){ const R = P.boom.r * Math.min(1, .25 + e * 1.1); cx.globalAlpha = .28 * fade; cx.fillStyle = '#ff7a1a'; cx.beginPath(); cx.arc(sx(u.x), sy(u.y), R * T, 0, 7); cx.fill(); for (const [n, c, z, o] of [[26, '#ff5a1a', .3, 1], [26, '#ffb02e', .2, .93], [18, '#fff0a8', .11, .86]]){ cx.globalAlpha = .9 * fade; cx.fillStyle = c; cx.beginPath(); for (let q = 0; q < n; q++){ const a = q / n * 6.283 + e * 2, r = R * o * (.9 + .1 * Math.sin(q * 5 + G.t * 20)), X = sx(u.x + Math.cos(a) * r), Y = sy(u.y + Math.sin(a) * r) - T * .12, s = T * z * (.8 + .4 * hsh(q, 7)); cx.moveTo(X + s, Y); cx.arc(X, Y, s, 0, 7); } cx.fill(); } cx.globalAlpha = 1; continue; }
@@ -2055,11 +2069,11 @@ function pqMouse(me){ const mt = me.mt; if (!G.pqL || !mt) return null; if (G.pq
   while (Q.length > 1 && (Math.hypot(Q[0][0] - me.x, Q[0][1] - me.y) < .25 || pqLine(me.x, me.y, Q[1][0], Q[1][1]))) Q.shift();
   const dx = Q[0][0] - me.x, dy = Q[0][1] - me.y, l = Math.hypot(dx, dy); if (l < .08 && Q.length === 1) return null; return [dx / l, dy / l]; }
 // ---------- rede ----------
-const pqUSer = u => [u.pqR ? 1 : 0, (u.pqC ? 1 : 0) | (u.pqRv > 0 ? 2 : 0) | (u.pqInv > 0 ? 4 : 0) | (u.pqBl > 0 ? 8 : 0) | (u.pqRun > 0 ? 16 : 0) | (u.pqHero ? 32 : 0) | (u.pqTp > 0 ? 64 : 0) | (u.pqF > 0 ? 128 : 0) | (u.pqI > 0 ? 256 : 0) | (u.b.stun > 0 ? 512 : 0), u.pqD || 0, u.pqPts || 0, u.pqCaps || 0, u.pqBalls || 0, u.pqSaves || 0, G.pqPH ? [r2(u.pqX || 0), u.pqA || 0, u.pqFl || 0, u.pqCh || 0, u.pqFx ? [u.pqFx.k, r2(u.pqFx.a), r2(u.pqFx.t)] : 0] : 0];
+const pqUSer = u => [u.pqR ? 1 : 0, (u.pqC ? 1 : 0) | (u.pqRv > 0 ? 2 : 0) | (u.pqInv > 0 ? 4 : 0) | (u.pqBl > 0 ? 8 : 0) | (u.pqRun > 0 ? 16 : 0) | (u.pqHero ? 32 : 0) | (u.pqTp > 0 ? 64 : 0) | (u.pqF > 0 ? 128 : 0) | (u.pqI > 0 ? 256 : 0) | (u.b.stun > 0 ? 512 : 0), u.pqD || 0, u.pqPts || 0, u.pqCaps || 0, u.pqBalls || 0, u.pqSaves || 0, G.pqPH ? [r2(u.pqX || 0), u.pqA || 0, u.pqFl || 0, u.pqCh || 0, u.pqFx ? [u.pqFx.k, r2(u.pqFx.a), r2(u.pqFx.t)] : 0, u.pqSn > 0 ? [r2(u.pqSn), u.pqNr] : 0] : 0];
 function pqUPar(u, a){ if ((u.pqR ? 1 : 0) !== a[0] || !u.sk.length || !pqKitOf(a[0]).includes(u.sk[0].id)){ const was = u.pqR; pqKit(u, a[0]); if (u === G.me){ buildBar(); if (G.pqVira && !was && a[0] && G.phase === 'play' && !(G.pqHide > 0)) banner('Você virou Growlithe! 🐕', 'agora ajude a pegar os Dittos que sobraram', 2.2); } }
   const f = a[1]; u.pqC = !!(f & 1); u.pqRv = f & 2 ? 1 : 0; u.pqInv = f & 4 ? 1 : 0; u.pqBl = f & 8 ? 1 : 0; u.pqRun = f & 16 ? 1 : 0; u.pqHero = !!(f & 32); u.pqTp = f & 64 ? 1 : 0; u.pqF = f & 128 ? 1 : 0; u.pqI = f & 256 ? 1 : 0; if (f & 512) u.b.stun = 1;
   u.pqD = a[2]; u.pqPts = a[3]; u.pqCaps = a[4]; u.pqBalls = a[5]; u.pqSaves = a[6];
-  if (a[7]){ const q = a[7]; u.pqX = q[0]; if (u !== G.me || !(performance.now() - (u._rotT || 0) < 500)){ u.pqA = q[1]; u.pqFl = q[2]; } u.pqCh = q[3]; phCh(u); u.pqFx = q[4] ? { k:q[4][0], a:q[4][1], t:q[4][2] } : null; } }
+  if (a[7]){ const q = a[7]; u.pqX = q[0]; if (u !== G.me || !(performance.now() - (u._rotT || 0) < 500)){ u.pqA = q[1]; u.pqFl = q[2]; } u.pqCh = q[3]; phCh(u); u.pqFx = q[4] ? { k:q[4][0], a:q[4][1], t:q[4][2] } : null; u.pqSn = q[5] ? q[5][0] : 0; u.pqNr = q[5] ? q[5][1] : 0; } }
 function pqSer(){ const fp = G.units.some(u => u.pqR && u.pqF > 0 && u.human);
   return { b:G.pqB.map(b => [r2(b.x), r2(b.y), r2(b.p)]), n:G.pqN, g:G.pqGoal, T:r2(G.pqT), h:r2(G.pqHide), sv:r2(G.pqSv), ol:r2(G.pqOl), rn:G.pqRounds, w:G.pqWin == null ? -1 : G.pqWin,
     rd:G.pqRad.map(c => [r2(c.x), r2(c.y), r2(c.t), c.r]), pg:G.pqPg.map(p => [r2(p.x), r2(p.y), p.st, r2(p.tx), r2(p.ty)]), dc:G.pqDc.map(c => [c.o, r2(c.x), r2(c.y), r2(c.vx), r2(c.vy), c.d || 0, c.a || 0]), sd:G.pqSd.map(s => [r2(s.x), r2(s.y), r2(s.vx), r2(s.vy)]),
@@ -2210,6 +2224,7 @@ function pqFog(){ const me = G.me, L = G.pqL; if (!me || !L || G.phase === 'menu
     cx.strokeStyle = 'rgba(127,216,255,.85)'; cx.lineWidth = 2; cx.setLineDash([8, 6]); cx.stroke(); cx.setLineDash([]); cx.font = `${T * .45}px system-ui`; cx.textAlign = 'center'; cx.fillText('📡', X, Y + T * .15); cx.globalAlpha = 1; }
   for (const u of G.units){ if (!u.alive) continue;
     if (u.pqR && pqVis(side, u) && !(side && G.pqHide > 0)) pqLamp(u);
+    if (live && u.pqSn > 0 && pqVis(side, u)) phSense(u);
     if (live && !u.pqR && !u.pqC && side && (u.pqRv > 0 || G.pqOl > 0) && pqVis(1, u)){ const X = sx(u.x), Y = sy(u.y) - T * Math.max(1.55, u.pqD && PHO[phK(u)] ? PHO[phK(u)].h + .45 : 0) + Math.sin(G.t * 9) * T * .05; cx.font = `900 ${T * .55}px Nunito,system-ui,sans-serif`; cx.textAlign = 'center'; cx.fillStyle = G.pqOl > 0 ? '#c4b5fd' : '#ffd23f'; cx.strokeStyle = '#1a1206'; cx.lineWidth = 4; cx.strokeText('!', X, Y); cx.fillText('!', X, Y);
       cx.strokeStyle = G.pqOl > 0 ? 'rgba(196,181,253,.8)' : 'rgba(255,210,63,.8)'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(sx(u.x), sy(u.y) + T * .12, T * .6, T * .26, 0, 0, 7); cx.stroke(); }
     if (live && u.pqHero && (!side || pqVis(1, u))){ cx.font = `${T * .4}px system-ui`; cx.textAlign = 'center'; cx.fillText('⭐', sx(u.x), sy(u.y) - T * 1.8 + Math.sin(G.t * 5) * T * .05); } }
@@ -2993,7 +3008,8 @@ function newMatch(){
   if (CFG.map === 'fg') for (const u of G.units) fgKit(u);
   G.pqPH = CFG.map === 'pq' && CFG.cat === 'ph'; G.phAim = G.pqPH && CFG.phf === 'aim'; if (CFG.map === 'pq'){ G.pqVira = G.pqPH; pqMatchInit(); }   // Polícia e Ladrão: quem pega em cada rodada   // Fisgada: só a língua e 100 de vida
   if (NET.on) netStartMsg();
-  G.round = 0; G.t = 0; G.kv = {}; G.rv = {}; G.diff = CFG.diff || 'normal'; { const L = ['easy','normal','hard'], ds = G.units.filter(u => !u.human).map(u => L.indexOf(u.diff || G.diff)); G.rewDiff = ds.length ? L[Math.floor(ds.reduce((a, b) => a + b, 0) / ds.length)] : G.diff; }   // moedas: pela média dos bots G.ranked = NET.on && CFG.ranked !== false;
+  G.round = 0; G.t = 0; G.kv = {}; G.rv = {}; G.diff = CFG.diff || 'normal'; { const L = ['easy','normal','hard'], ds = G.units.filter(u => !u.human).map(u => L.indexOf(u.diff || G.diff)); G.rewDiff = ds.length ? L[Math.floor(ds.reduce((a, b) => a + b, 0) / ds.length)] : G.diff; }   // moedas: pela média dos bots
+  G.ranked = NET.on && CFG.ranked !== false;
   G.me.uid = AUTH.user ? AUTH.user.id : null; if (NET.on) for (const c of NET.peers) if (c.u) c.u.uid = c.uid || null;
   const pm = CFG.map === 'rand' ? pick(modePool()) : CFG.map;
   G.randMap = CFG.map === 'rand' && G.mode !== 'pb' && modePool().length > 1 ? modePool().slice() : null; G.lastPm = pm; G.prevMapR = null;   // sorteado: troca de mapa a cada rodada
@@ -3003,7 +3019,7 @@ function newMatch(){
   $('#bar').hidden = false;
   buildBar(); buildEmotes(); startRound(); if (NET.on && NET.host) roomsTrack();
 }
-const MAPFEED = { ap:'Portais do Abra: dois portais ligados. Quem entra em um sai no outro com a mesma velocidade, e os golpes também passam.', gg:'Gangorra: o chão pende para o lado com mais gente. Empurrar ladeira abaixo é bem mais forte; ladeira acima, mais fraco.', ph:'Pique-Esconde: você tem 20 s para se esconder. Ande devagar disfarçado e gire o objeto com Z e X. O Growlithe só pega com fogo ou Bote, não encostando. Objeto gigante aguenta 2 golpes. Pokébola capturada libera o golpe A dos dois lados.', pq:'Polícia e Ladrão: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: a névoa fecha pela borda, uma fileira de cada vez. A ilha do meio é a última a cair.', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
+const MAPFEED = { ap:'Portais do Abra: dois portais ligados. Quem entra em um sai no outro com a mesma velocidade, e os golpes também passam.', gg:'Gangorra: o chão pende para o lado com mais gente. Empurrar ladeira abaixo é bem mais forte; ladeira acima, mais fraco.', ph:'Pique-Esconde: você tem 20 s para se esconder. Ande devagar disfarçado e gire o objeto com Z e X. O Growlithe só pega com fogo ou Bote, não encostando. Objeto gigante aguenta 2 golpes. Pokébola capturada libera o golpe A dos dois lados. A areia do Ditto não tem limite de distância.', pq:'Polícia e Ladrão: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: a névoa fecha pela borda, uma fileira de cada vez. A ilha do meio é a última a cair.', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
 function startRound(){
   if (G.randMap && G.round >= 1){ const op = G.randMap.filter(m => m !== G.lastPm), pm = pick(op.length ? op : G.randMap); G.lastPm = pm; G.matchMap = pm === 'fl' ? pick(['fl','flr']) : pm; }
   G.round++; G.map = G.matchMap || 'sq'; { const n = G.units.filter(u => !u.out).length; SIZE = G.map === 'gb' ? (n <= 4 ? 26 : n <= 6 ? 30 : 34) : sizeFor(n) + (isRd() ? 2 : 0) + (isShip() ? 8 : 0) - (G.map === 'dg' ? 2 : 0); if (G.map === 'fg') SIZE = 24; if (G.map === 'pq') SIZE = (n <= 4 ? 32 : n <= 6 ? 36 : 40) + (G.pqPH ? n <= 4 ? 26 : n <= 6 ? 30 : 34 : 0); } G.dirty = true; camera(true); G.step = 0; G.shrinkIn = SHRINK;
@@ -5134,16 +5150,15 @@ function coversTry(){ if (COVER.ok || COVER.wait) return;
   for (const [k] of GAMES){ const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d'); try { COVART[k](g, 480, 270); } catch(e){ console.warn('capa', k, e); } COVER[k] = c.toDataURL('image/jpeg', .86); }
   COVER.ok = 1; document.querySelectorAll('img[data-cov]').forEach(im => { im.src = COVER[im.dataset.cov]; }); }
 // ---------- Nota de Atualização: aparece uma vez por versão; o botão 📰 abre de novo ----------
-const NEWS_V = 'v111';
+const NEWS_V = 'v112';
 const NEWS = `<p class="sub" style="margin:0">O que mudou nesta versão:</p>
 <ul class="nlist">
-<li><b>🙈 Pique-Esconde bem maior.</b> O mapa cresceu e ganhou três regiões: 🎡 parque de diversões, ⛄ neve e 👻 vila assombrada.</li>
-<li><b>🎲 O dobro de objetos.</b> Agora são mais de 100: roda-gigante, farol, ônibus, iglu, trenó, caixão, carrinho de pipoca e muito mais.</li>
-<li><b>🌀 Mapa novo na Névoa: Portais do Abra.</b> Entrou em um portal, saiu no outro com a mesma velocidade. Os golpes também passam. Se acertar o Abra, ele muda os portais de lugar.</li>
-<li><b>⚖️ Mapa novo na Névoa: Gangorra.</b> O chão pende para o lado com mais gente, e empurrar ladeira abaixo é bem mais forte.</li>
-<li><b>🚓 Nomes novos.</b> O modo da jaula ("salve todos!") agora se chama Polícia e Ladrão. O Prop Hunt agora se chama Pique-Esconde.</li>
-<li><b>👻 Portal Sombrio do Gengar.</b> Dá para atravessar mais de uma vez na mesma rodada.</li>
-<li><b>📱 Celular sempre deitado e com a tela limpa.</b> É só virar o aparelho quando a partida começar.</li>
+<li><b>🟤 Areia sem limite de distância.</b> No Pique-Esconde, o Ditto cospe areia de qualquer lugar do mapa, e a recarga caiu para 6 segundos.</li>
+<li><b>❗ Sexto Sentido do Growlithe.</b> A Pokébola não mostra mais onde os Dittos estão. Agora um ❗ pisca na cabeça dele quando há um Ditto por perto.</li>
+<li><b>✨ Growlithe e Ditto shiny na loja.</b> Growlithe amarelo e Ditto azul.</li>
+<li><b>🪙 Partidas ranqueadas voltaram a contar.</b> Elas não estavam dando moedas nem rixas. Corrigido.</li>
+<li><b>🙈 Pique-Esconde bem maior.</b> Mapa novo com parque de diversões, neve e vila assombrada, e mais de 100 objetos.</li>
+<li><b>🌀⚖️ Dois mapas na Névoa.</b> Portais do Abra e Gangorra.</li>
 </ul>`;
 function newsOpen(){ $('#newsBody').innerHTML = NEWS; $('#newsOv').hidden = false; }
 function newsClose(){ $('#newsOv').hidden = true; store.set('nt-news', NEWS_V); }
@@ -5379,13 +5394,13 @@ async function openRivals(){
 }
 $('#rivOk').onclick = () => { $('#rivOv').hidden = true; };
 /* ---------- loja de visuais ---------- */
-const SKIN = { eq:cleanSkin(null), own:new Set(), off:false };
+const SKIN = { eq:cleanSkin(null), own:new Set(), off:false, cat:null };   // cat = itens que o servidor já vende
 async function loadSkins(){
   if (!AUTH.user){ SKIN.eq = cleanSkin(null); SKIN.own = new Set(); SKIN.off = false; if (!$('#skinOv').hidden) renderSkin(); return; }
   try {
-    const [p, o] = await Promise.all([AUTH.sb.from('pi_profiles').select('skin').eq('id', AUTH.user.id).maybeSingle(), AUTH.sb.from('pi_owned').select('item')]);
+    const [p, o, c] = await Promise.all([AUTH.sb.from('pi_profiles').select('skin').eq('id', AUTH.user.id).maybeSingle(), AUTH.sb.from('pi_owned').select('item'), AUTH.sb.from('pi_items').select('id')]);
     if (p.error || o.error) throw p.error || o.error;
-    SKIN.off = false; SKIN.eq = cleanSkin(p.data && p.data.skin); SKIN.own = new Set((o.data || []).map(r => r.item));
+    SKIN.off = false; SKIN.eq = cleanSkin(p.data && p.data.skin); SKIN.own = new Set((o.data || []).map(r => r.item)); SKIN.cat = c.data && c.data.length ? new Set(c.data.map(r => r.id)) : null;
   } catch(e){ SKIN.off = true; }   // o supabase-loja.sql ainda não foi rodado
   if (!$('#skinOv').hidden) renderSkin();
 }
@@ -5414,8 +5429,9 @@ function renderSkin(){
   b.hidden = false;
   if (on){ b.textContent = 'Tirar'; b.dataset.do = 'off'; }
   else if (own){ b.textContent = 'Usar'; b.dataset.do = 'on'; }
+  else if (SKIN.cat && !SKIN.cat.has(skSel)){ b.textContent = 'Em breve'; b.disabled = true; m.textContent = 'Este visual chega à loja em breve.'; }
   else { b.textContent = `Comprar por 🪙 ${d.p}`; b.dataset.do = 'buy'; if (coins < d.p){ b.disabled = true; m.textContent = `Faltam ${d.p - coins} moedas.`; } }
-  if (d.c === 'sh' && !m.textContent) m.textContent = `Aparece quando você joga de ${POKE[d.sp].n}.`;
+  if (d.c === 'sh' && !m.textContent) m.textContent = d.w || `Aparece quando você joga de ${POKE[d.sp].n}.`;
 }
 $('#skTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; skTab = b.dataset.c; skSel = null; renderSkin(); });
 $('#skList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; skSel = skSel === b.dataset.id ? null : b.dataset.id; renderSkin(); });
@@ -5469,7 +5485,7 @@ function rankRound(){
 async function botReward(){ const el = $('#endCoins'); el.hidden = true;
   if (NET.on || !AUTH.ok || !AUTH.user || !G.me) return;
   const won = G.me.place === 1, secs = Math.round((performance.now() - (G.matchStart || performance.now())) / 1000);
-  try { const md = modeOf(G.matchMap), mn = { nv:'Névoa', nav:'Navios', gb:'Grande Batalha', dv:'Desvie', fs:'Fisgada', pe:'Polícia e Ladrão', ph:'Pique-Esconde' }[md] || 'Névoa';
+  try { const md = modeOf(G.matchMap), mn = G.pqPH && G.map === 'pq' ? 'Pique-Esconde e Polícia e Ladrão' : { nv:'Névoa', nav:'Navios', gb:'Grande Batalha', dv:'Desvie', fs:'Fisgada', pe:'Polícia e Ladrão', ph:'Pique-Esconde' }[md] || 'Névoa';
     const { data, error } = await AUTH.sb.rpc('pi_bot_reward', { p_mode:md, p_diff:G.rewDiff || G.diff || 'normal', p_won:won, p_secs:secs }); if (error || !data) return;
     if (data.gained > 0){ el.innerHTML = `🪙 +${data.gained} moedas<small>hoje no ${mn} contra bots: ${data.today} de ${data.cap} · cada modo tem o seu limite</small>`; if (AUTH.prof) AUTH.prof.coins += data.gained; renderAcc(); }
     else if (data.why === 'limite') el.innerHTML = `🪙 Limite de hoje no ${mn} alcançado (${data.cap}).<small>Jogue outro modo contra bots, ou online, para ganhar mais hoje.</small>`;
