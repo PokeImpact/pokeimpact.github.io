@@ -383,7 +383,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 <button style="padding:11px;border-radius:9px;border:0;background:#9be36a;color:#150f1c;font-weight:800;font-size:16px;cursor:pointer">Entrar</button>
 <small id="gateM" style="color:#ff6a3d;min-height:1em"></small>
 </form></div>
-<script>(function(){ var H='cfca7f9de9d411247070bf5f4b6f9957c5e9b2baaf5762f9b92bd9ab011f4bbb', S='pokeimpact-teste:', K='pi-teste-senha', g=document.getElementById('gate');
+<script>(function(){ var H='1badc98dec61a458d7c9d181f00385a17de24a75b0444da359c8c57c73cc34a4', S='pokeimpact-teste:', K='pi-teste-senha', g=document.getElementById('gate');
 try { if (localStorage.getItem(K) === H){ g.remove(); return; } } catch(e){}
 function sha(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2, '0'); }).join(''); }); }
 document.getElementById('gateF').onsubmit = function(e){ e.preventDefault(); var v = document.getElementById('gateP').value.trim().toLowerCase();
@@ -405,7 +405,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v107 · 13/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
+      <div class="mhead"><h1>Poke Impact <small>v108 · 20/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
         <div class="meBox"><div class="row" style="justify-content:space-between;gap:6px"><small id="nickL">Seu nome</small><button class="link" id="nickEdit" hidden style="padding:0;font-size:12px">✏️ trocar nome</button></div><input id="nick" placeholder="Digite seu nome" maxlength="12"><div id="accRow" hidden><div id="accBox"></div></div></div>
@@ -486,7 +486,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 <div class="ov" id="newsOv" hidden>
   <div class="box news">
-    <h2>📰 Nota de Atualização · v107</h2>
+    <h2>📰 Nota de Atualização · v108</h2>
     <div id="newsBody"></div>
     <div class="row" style="justify-content:flex-end"><button class="go" id="newsOk">Bora jogar!</button></div>
   </div>
@@ -908,8 +908,8 @@ function platCenter(x, y, S = platCells()){ const I = sInfo(S); if (!I.cells.len
   for (const c of I.cells){ const s = c.e - (x == null ? Math.hypot(c.x - SIZE / 2, c.y - SIZE / 2) * .05 : Math.hypot(c.x - x, c.y - y) * .3); if (s > bs){ bs = s; best = c; } }
   return best; }
 // ---------- formas de encolher ----------
-const PATS = { gb:['anel'], sq:['anel','lado','buraco'], rd:['anel','lado','buraco'], vt:['anel','lado','buraco'], fl:['anel','lado','buraco'], flr:['anel','lado','buraco'], pt:['ponte'], ab:['abord'], ar:['ilha'], dg:['fixo'], fg:['fisga'], pq:['esconde'], pn:['anel','lado'], sn:['anel','buraco'] };
-const PATNAME = { fixo:'a ilha não afunda: um tiro e você cai', anel:'a borda cai toda de uma vez', lado:'cai um lado de cada vez: o meio vai andando!', buraco:'a borda cai e abrem buracos no meio', ponte:'os navios afundam por fora; a ponte e a roda do meio nunca caem', abord:'as pranchas baixam com o tempo; depois os navios afundam por fora', ilha:'uma ilha afunda de cada vez', fisga:'os barcos não afundam', esconde:'nada cai: é só se esconder' };
+const PATS = { pt:['ponte'], ab:['abord'], ar:['ilha'], dg:['fixo'], fg:['fisga'], pq:['esconde'] };   // os outros mapas: 'anel' (v108: a névoa fecha pela borda, uma fileira por vez; 'lado' e 'buraco' ficaram guardados)
+const PATNAME = { fixo:'a ilha não afunda: um tiro e você cai', anel:'a névoa fecha pela borda, uma fileira de cada vez', lado:'cai um lado de cada vez: o meio vai andando!', buraco:'a borda cai e abrem buracos no meio', ponte:'os navios afundam por fora; a ponte e a roda do meio nunca caem', abord:'as pranchas baixam com o tempo; depois os navios afundam por fora', ilha:'a névoa fecha pela borda; a ilha do meio é a última', fisga:'os barcos não afundam', esconde:'nada cai: é só se esconder' };
 const PATSHORT = { fixo:'firme', anel:'borda', lado:'por lados', buraco:'buracos', ponte:'ponte', abord:'pranchas', ilha:'ilhas', fisga:'barcos', esconde:'esconde' };
 function rng32(s){ return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 // monta todas as fases da rodada. Usa um sorteio com semente: o anfitrião manda só (forma, semente) e todo mundo monta igual.
@@ -928,11 +928,10 @@ function buildStages(){
     const k = N >= 14 ? 3 : 2, g = k === 2 ? 2 : (N >= 16 ? 2 : 1), s = Math.floor((N - (k - 1) * g) / k), off = Math.floor((N - (k * s + (k - 1) * g)) / 2);
     let isl = [];
     for (let a = 0; a < k; a++) for (let b = 0; b < k; b++){ const x0 = off + a * (s + g), y0 = off + b * (s + g); isl.push({ x0, y0, x1:x0 + s, y1:y0 + s, mid:k === 3 && a === 1 && b === 1 }); }
-    isl = isl.filter(q => !q.mid).map(q => [R(), q]).sort((a, b) => a[0] - b[0]).map(a => a[1]).concat(isl.filter(q => q.mid));   // a do meio afunda por último
-    const draw = L => L.reduce((m, q) => rect(q.x0, q.y0, q.x1, q.y1, m), new Map());
-    let alive = isl.slice(); add(draw(alive));
-    while (alive.length > 1){ alive = alive.slice(alive.length > 5 ? 2 : 1); add(draw(alive)); }
-    let q = alive[0]; for (let n = 0; n < 20; n++){ q = { x0:q.x0 + 1, y0:q.y0 + 1, x1:q.x1 - 1, y1:q.y1 - 1 }; if (!add(draw([q]))) break; }
+    const all = isl.reduce((m, q) => rect(q.x0, q.y0, q.x1, q.y1, m), new Map());   // a névoa fecha pela borda do mapa todo, uma fileira por vez
+    for (let k = 0; k < N; k++){ const m = new Map(); for (const [key, v] of all){ const [i, j] = key.split(',').map(Number); if (Math.min(i, j, N - 1 - i, N - 1 - j) >= k) m.set(key, v); }
+      if (st.length && m.size === st[st.length - 1].size) continue;   // fileira só de canal: não conta
+      if (!add(m)) break; }
   } else if (pat === 'ponte' || pat === 'abord'){
     const ab = pat === 'abord', SG = shipGeo(N), pw = SG.xa1, mid = N / 2, by = mid - 1, rr = 3;
     const rows = ab ? [by, Math.round(N * .22) - 1, Math.round(N * .78) - 1] : [by];   // pranchas (2 casas de largura)
@@ -942,7 +941,7 @@ function buildStages(){
       return m; };
     G.bridgeSet = new Set(fixed(99).keys()); G.bridge = { x0:pw, x1:N - pw, y0:by, y1:by + 2 };
     const hull = (i, j) => { const ccx = i < N / 2 ? SG.cxL : SG.cxR, d = Math.min(j + .5 - SG.y0, SG.y1 - j - .5), hw = SG.pw / 2 * Math.min(1, .35 + d * .22); return d > 0 && Math.abs(i + .5 - ccx) <= hw + .01; };   // formato de barco: proa e popa finas
-    for (let s = 0; s < 40; s++){ const k = Math.floor((ab ? Math.max(0, s - 2) : s) * 1.4), m = fixed(s), ships = new Map();   // navio grande afunda um pouco mais rápido
+    for (let s = 0; s < 40; s++){ const k = ab ? Math.max(0, s - 2) : s, m = fixed(s), ships = new Map();   // uma fileira por vez
       if (SG.pw - k > 0 && SG.y1 - SG.y0 - 2 * k > 0){ rect(SG.xa0 + k, SG.y0 + k, SG.xa1, SG.y1 - k, ships); rect(SG.xb0, SG.y0 + k, SG.xb1 - k, SG.y1 - k, ships); }   // afundam pela borda de fora, pela proa e pela popa
       for (const [key, v] of ships){ const [i, j] = key.split(',').map(Number); if (hull(i, j) && m.get(key) !== 15) m.set(key, v); }
       add(m); if (!ships.size && (!ab || s >= 2)) break; }
@@ -987,7 +986,7 @@ function safeSpot(x, y, m){ const S = platCells(), I = sInfo(S); if (!I.cells.le
 const MAPNAME = { fg:'da Fisgada', dg:'do Desvie', sq:'quadrado', rd:'redondo', vt:'dos Voltorbs', fl:'floresta', flr:'floresta redonda', pt:'dos navios', ab:'da Abordagem', gb:'da Grande Batalha', ar:'arquipélago', pn:'pântano', sn:'do Snorlax', pq:'do Pique-Esconde' };
 const MAPLINE = { fg:['Q joga a língua (sem limite). Foi puxado? Língua no seu mastro ou num amigo para voltar.'], dg:['Um tiro e você cai. Cave (botão Q) para sumir debaixo da terra.', 'Caiu? Você vira atirador: mire e aperte Q para acertar quem sobrou.', 'Quando um Pokémon da água faz a pose de tiro, o tiro vem.'], gb:['Mato alto esconde. Atacar revela.', 'Quebre as caixas: cada Doce Raro deixa você mais forte.', 'Aqui o golpe dói 3 vezes mais. A névoa fecha devagar.'], pt:['A ponte nunca cai. A briga final é na roda do meio.', 'Acerte o mastro do meio do seu navio 3 vezes: os canhões atiram balas retas no outro navio.', 'Ouviu BUM? Olhe os canhões: a bala vem reta.'],
   ab:['Sem ponte no começo: só dá para trocar tiro de um navio para o outro.', 'Acerte o mastro do meio do seu navio 3 vezes: os canhões atiram no outro.', 'As pranchas baixam com o tempo. Depois a briga é em cima delas.'],
-  ar:['Pular de ilha em ilha custa um pouco de vida.', 'Fique de olho: a ilha que pisca é a próxima a afundar.', 'Voo, Teleporte e Portal valem ouro aqui.'],
+  ar:['Pular de ilha em ilha custa um pouco de vida.', 'A névoa fecha pela borda: a ilha do meio é a última a cair.', 'Voo, Teleporte e Portal valem ouro aqui.'],
   pn:['Lama deixa lento: quem fica na poça vira alvo fácil.', 'Bomba de Lama aqui é covardia.', 'Pântano: pise onde está seco.'],
   sn:['O Snorlax está dormindo… por enquanto.', 'Quando ele se vira, esmaga quem estiver do lado.', 'Bater muito nele acorda ele de mau humor.'] };
 const FLLINE = ['Árvores, pedras e um pinheiro de Natal escorregadio.', 'O Alakazam pode trocar de lugar com árvores e pedras.', 'Esconder atrás da árvore de Natal? Cuidado com o gelo.', 'Cada rodada a floresta muda de lugar.'];
@@ -1035,7 +1034,7 @@ function doShrink(){
   if (G.map === 'ab'){ const add = [...platCells().keys()].filter(k => !before.has(k)); if (add.length){ feed('As pranchas baixaram! Agora dá para atravessar.', '#e0b878');
     for (const k of add){ const [i, j] = k.split(',').map(Number); if (Math.random() < .5) G.fx.push({ ring:1, x:i + .5, y:j + .5, r:.6, t:0, life:.5, col:'#c9a76a', st:'land' }); } } }
   if (isShip() && lastStage()) feed('Os navios afundaram. Agora é tudo ou nada na madeira do meio!', '#ffcf4a');
-  else feed(platGone() ? 'A plataforma sumiu! Só resta a névoa.' : G.pat === 'ilha' ? 'Uma ilha afundou' : 'A plataforma encolheu', '#9be36a');
+  else feed(platGone() ? 'A plataforma sumiu! Só resta a névoa.' : 'A plataforma encolheu', '#9be36a');
 }
 function addFalling(before, after){ if (G.map === 'gb') return;   // no mapa grande o chão não cai: o gás vai cobrindo
   for (const [k, m] of before) if (after.get(k) !== m){ const [i, j] = k.split(',').map(Number), c = tileRGB(i, j, m, before);
@@ -2889,7 +2888,7 @@ function newMatch(){
   $('#bar').hidden = false;
   buildBar(); buildEmotes(); startRound(); if (NET.on && NET.host) roomsTrack();
 }
-const MAPFEED = { ph:'Prop Hunt: você tem 20 s para se esconder. Ande devagar disfarçado e gire o objeto com Z e X. O Growlithe só pega com fogo ou Bote, não encostando. Objeto gigante aguenta 2 golpes. Pokébola capturada libera o golpe A dos dois lados.', pq:'Pique-Esconde: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: uma ilha afunda de cada vez (a que pisca é a próxima).', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
+const MAPFEED = { ph:'Prop Hunt: você tem 20 s para se esconder. Ande devagar disfarçado e gire o objeto com Z e X. O Growlithe só pega com fogo ou Bote, não encostando. Objeto gigante aguenta 2 golpes. Pokébola capturada libera o golpe A dos dois lados.', pq:'Pique-Esconde: o pegador conta 15 s e sai procurando com a lanterna. Parado no mato ou embaixo de uma árvore ninguém te vê. Abra as Pokébolas (fique parado em cima) e salve os presos encostando na cerca da jaula: "1, 2, 3, salve todos!"', fg:'Fisgada: todo mundo de Gengar, só com a língua (Q), que vai até bater em algo. Puxe os inimigos para o seu barco: os Magnetons atiram neles. Foi puxado? Língua no seu mastro ou num amigo. Os tiros te seguem até a meia-lua 🛡 do seu barco. Primeiro time a 10 pontos.', dg:'Desvie: todo mundo de Diglett. Os Pokémon da água atiram em você: um tiro e você cai. Quem cai vira atirador até o fim da rodada.', gb:'Grande Batalha: mapa enorme, você só vê perto de você. Golpes tiram 3× mais vida, o mato esconde, caixas soltam Doce Raro e a névoa fecha devagar até o centro.', pt:'Navios: metade da sala em cada barco. Os barcos afundam por fora; a ponte e a roda do meio nunca caem. Mastro do meio acertado 3 vezes = os canhões atiram balas retas no outro navio.', ab:'Abordagem: os navios começam separados pelo mar. As pranchas baixam com o tempo; depois os navios afundam por fora.', ar:'Arquipélago: a névoa fecha pela borda, uma fileira de cada vez. A ilha do meio é a última a cair.', pn:'Pântano: poças de lama deixam lento.', sn:'Snorlax: ele se vira de vez em quando e esmaga quem estiver do lado. Muitos golpes nele o acordam.' };
 function startRound(){
   if (G.randMap && G.round >= 1){ const op = G.randMap.filter(m => m !== G.lastPm), pm = pick(op.length ? op : G.randMap); G.lastPm = pm; G.matchMap = pm === 'fl' ? pick(['fl','flr']) : pm; }
   G.round++; G.map = G.matchMap || 'sq'; { const n = G.units.filter(u => !u.out).length; SIZE = G.map === 'gb' ? (n <= 4 ? 26 : n <= 6 ? 30 : 34) : sizeFor(n) + (isRd() ? 2 : 0) + (isShip() ? 8 : 0) - (G.map === 'dg' ? 2 : 0); if (G.map === 'fg') SIZE = 24; if (G.map === 'pq') SIZE = (n <= 4 ? 32 : n <= 6 ? 36 : 40) + (G.pqPH ? n <= 4 ? 12 : n <= 6 ? 14 : 16 : 0); } G.dirty = true; camera(true); G.step = 0; G.shrinkIn = SHRINK;
@@ -4979,16 +4978,15 @@ function coversTry(){ if (COVER.ok || COVER.wait) return;
   for (const [k] of GAMES){ const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d'); try { COVART[k](g, 480, 270); } catch(e){ console.warn('capa', k, e); } COVER[k] = c.toDataURL('image/jpeg', .86); }
   COVER.ok = 1; document.querySelectorAll('img[data-cov]').forEach(im => { im.src = COVER[im.dataset.cov]; }); }
 // ---------- Nota de Atualização: aparece uma vez por versão; o botão 📰 abre de novo ----------
-const NEWS_V = 'v107';
+const NEWS_V = 'v108';
 const NEWS = `<p class="sub" style="margin:0">O que mudou nesta versão:</p>
 <ul class="nlist">
-<li><b>📱 Celular de verdade.</b> Em todos os jogos a partida fica deitada e em tela cheia, com controles brancos e grandes. Para andar, arraste o dedo em qualquer lugar da metade esquerda.</li>
-<li><b>📦 Prop Hunt: esconder, não fugir.</b> Todo Ditto começa como um objeto sorteado e anda devagar disfarçado. Para trocar, fica 5 segundos como Ditto e vem outro sorteado.</li>
-<li><b>😂 Objetos gigantes.</b> Casas, trator, navio, bolo, pato e até um Snorlax. Os gigantes aguentam 2 golpes.</li>
-<li><b>↻ Gire o seu objeto</b> com Z e X (C espelha), ou com os botões na tela.</li>
-<li><b>🔥 Growlithe só pega com golpe.</b> Encostar não vale mais. Golpe novo: Lança-chamas na frente; a Roda de Fogo recarrega mais rápido.</li>
-<li><b>🔴 O golpe A agora custa uma Pokébola</b>, dos dois lados.</li>
-<li><b>🚶 Dá para chegar perto das coisas.</b> Árvores e objetos ocupam menos espaço no chão, e os pequenos não travam ninguém.</li>
+<li><b>📦 Jogo novo: Prop Hunt.</b> Os Dittos viram objetos sorteados, de um balde a uma casa inteira, e andam devagar disfarçados. Quem é achado vira Growlithe e ajuda a procurar.</li>
+<li><b>🎲 Trocar de objeto</b> custa 5 segundos como Ditto, à vista. Gire o seu com Z e X (C espelha). Os gigantes aguentam 2 golpes.</li>
+<li><b>🔥 O Growlithe só pega com golpe:</b> Bote, Lança-chamas ou Roda de Fogo. O golpe A custa uma Pokébola, dos dois lados.</li>
+<li><b>🌫️ Névoa como antes.</b> O chão cai só pela borda, uma fileira de cada vez, até o centro. Sem buracos no meio e sem cair de duas em duas.</li>
+<li><b>📱 Celular de verdade.</b> Em todos os jogos: tela deitada, tela cheia e controles brancos e grandes. Para andar, arraste o dedo na metade esquerda.</li>
+<li><b>🙈 Pique-Esconde</b> agora é só polícia e ladrão: quem é pego vai para a jaula e os amigos podem salvar todos.</li>
 </ul>`;
 function newsOpen(){ $('#newsBody').innerHTML = NEWS; $('#newsOv').hidden = false; }
 function newsClose(){ $('#newsOv').hidden = true; store.set('nt-news', NEWS_V); }
