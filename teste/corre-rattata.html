@@ -256,6 +256,14 @@ const danger = (x, y, t) => near(x, y, (s, a, b) => keysOf(s).some(k => HZ[k].da
 const onIce = (x, y) => !!near(x, y, (s, a, b) => s.k === 'gelo' && a > .6 && a < s.L - .6 && Math.abs(b) <= W / 2);
 function rideAt(x, y, t){ return near(x, y, (s, a, b) => { if (s.k !== 'rio' || !HZ.rio.water(s, a, b)) return null; const p = HZ.rio.ride(s, a, b, t); return p ? { vx:s.dx * p.v, vy:s.dy * p.v } : null; }); }
 
+/* ---------- batida: pelo corpo desenhado, não pelo ponto dos pés ---------- */
+// O Rattata bate com um círculo no meio do corpo (RB, um pouco menor que o desenho). Cada bicho tem uma elipse [centro x, centro y, raio x, raio y]
+// medida nos sprites e reduzida uns 15%: raspar o pelo não derruba, encostar de verdade derruba.
+const RB = .24, BY = .25, GY = .12;   // BY = altura do meio do corpo; GY = ponto que conta para coisas pintadas no chão (explosão, gás)
+const HB = { tauV:[0, -.46, .27, .42], tauH:[0, -.46, .42, .37], geo:[0, -.15, .33, .28], dig:[0, -.06, .29, .2], dug:[0, -.14, .42, .34], onix:[0, -.4, .66, .5], gas:[0, -.27, .28, .31], zub:[0, -.27, .26, .25], kof:[0, -.28, .32, .3], rhy:[0, -.24, .34, .36] };
+function hitB(s, a, b, oa, ob, h, m){ const [x, y] = toW(s, a, b), [ox, oy] = toW(s, oa, ob), k = RB + m, dx = (x - ox - h[0]) / (h[2] + k), dy = (y - BY - oy - h[1]) / (h[3] + k); return dx * dx + dy * dy < 1; }
+const gdist = (s, a, b, oa, ob, up = GY) => Math.hypot(a - up * s.dy - oa, b - up * s.py - ob);   // distância no chão, com o ponto do Rattata um pouco acima dos pés
+
 /* ---------- obstáculos ---------- */
 const HZ = {};
 const anyAt = (s, t, list, fn) => { for (const o of list){ if (fn(o)) return true; } return false; };
@@ -264,7 +272,7 @@ HZ.pasto = {
   init(s){ s.lanes = []; let i = 0; for (let a = 3.2; a < s.L - 2; a += 2.9, i++){ const h = hash(s.i * 31 + i * 7.3), h2 = hash(i * 19.1 + 4); const n = h2 < .45 ? 1 : 2, C = W + 4 + n * 2.5 + h * 3;
     s.lanes.push({ a, v:(2.7 + h2 * 2.6) * (i % 2 ? -1 : 1), n, C, off:h * 20 }); } },
   pos(l, j, t){ const p = ((l.off + Math.abs(l.v) * t + j * l.C / l.n) % l.C + l.C) % l.C - (W / 2 + 2); return l.v > 0 ? p : -p; },
-  kill(s, a, b, t, m){ for (const l of s.lanes){ if (Math.abs(a - l.a) > 1.3) continue; for (let j = 0; j < l.n; j++){ const bb = this.pos(l, j, t); if (Math.abs(a - l.a) < .45 + R + m && Math.abs(b - bb) < .7 + R + m) return true; } } return false; },
+  kill(s, a, b, t, m){ for (const l of s.lanes){ if (Math.abs(a - l.a) > 1.3) continue; for (let j = 0; j < l.n; j++){ const bb = this.pos(l, j, t); if (hitB(s, a, b, l.a, bb, s.py ? HB.tauV : HB.tauH, m)) return true; } } return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .12); },
   ground(s, t){ cx.fillStyle = '#4c7a37'; cx.fillRect(0, -W / 2, s.L, W);
     for (let i = 0; i < 90; i++){ const a = hash(i * 3.3 + s.i) * s.L, b = (hash(i * 7.1 + s.i) - .5) * W; cx.fillStyle = i % 2 ? '#5b8c42' : '#43702f'; cx.fillRect(a, b, .12, .3); }
@@ -279,7 +287,7 @@ HZ.ladeira = {
   rk(s, k){ return { b:(hash(k * 7.13 + s.i) - .5) * (W - 1.1), v:3 + hash(k * 3.7 + 1) * 2.3, t0:k * s.I }; },
   each(s, t, fn){ const k1 = Math.floor(t / s.I), k0 = Math.floor((t - (s.L + 1) / 3) / s.I) - 1;
     for (let k = k0; k <= k1; k++){ const g = this.rk(s, k), a = s.L - (t - g.t0) * g.v; if (a > -1.2 && a <= s.L) if (fn(a, g.b, g, k)) return true; } return false; },
-  kill(s, a, b, t, m){ if (a > s.L + 1.5 || a < -2) return false; return this.each(s, t, (ga, gb) => Math.hypot(a - ga, b - gb) < .48 + R + m); },
+  kill(s, a, b, t, m){ if (a > s.L + 1.5 || a < -2) return false; return this.each(s, t, (ga, gb) => hitB(s, a, b, ga, gb, HB.geo, m)); },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .12); },
   ground(s, t){ cx.fillStyle = '#7a5b3d'; cx.fillRect(0, -W / 2, s.L, W);
     cx.strokeStyle = 'rgba(0,0,0,.13)'; cx.lineWidth = .16;
@@ -294,7 +302,7 @@ HZ.toca = {
     for (let a = 2.4; a < s.L - 1.5; a += 2, row++){ const cols = row % 2 ? [-1.5, 0, 1.5] : [-2.25, -.75, .75, 2.25];
       cols.forEach((b, ci) => { const h = hash(row * 13 + ci * 7 + s.i * 3); s.holes.push({ a, b, ph:(row * .45 + h * 1.1) % s.P, big:h > .8 }); }); } },
   st(s, h, t){ const u = ((t + h.ph) % s.P + s.P) % s.P; return u < .7 ? 1 : u < 1.45 ? 2 : 0; },
-  kill(s, a, b, t, m){ for (const h of s.holes){ if (Math.abs(a - h.a) > 1.6) continue; if (this.st(s, h, t) === 2 && Math.hypot(a - h.a, b - h.b) < (h.big ? .8 : .52) + R * .6 + m) return true; } return false; },
+  kill(s, a, b, t, m){ for (const h of s.holes){ if (Math.abs(a - h.a) > 1.6) continue; if (this.st(s, h, t) === 2 && hitB(s, a, b, h.a, h.b, h.big ? HB.dug : HB.dig, m)) return true; } return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .1) || this.kill(s, a, b, t + .15, .1); },
   ground(s, t){ cx.fillStyle = '#6a4e33'; cx.fillRect(0, -W / 2, s.L, W); this.marks(s, t); },
   marks(s, t){ for (const h of s.holes){ const st = this.st(s, h, t), r = h.big ? .62 : .44, sh = st === 1 ? Math.sin(t * 60) * .05 : 0;
@@ -313,15 +321,15 @@ HZ.campo = {
   reset(s){ for (const m of s.mines){ m.st = 0; m.f = 0; } },
   trig: m => m.big ? .88 : .75, blast: m => m.big ? 2.2 : 1.7,
   update(s, dt){ for (const m of s.mines){
-    if (m.st === 0){ for (const u of G.units){ if (!u.alive) continue; const [a, b] = toL(s, u.x, u.y); if (Math.hypot(a - m.a, b - m.b) < this.trig(m) + R){ m.st = 1; m.f = m.big ? .45 : .6; break; } } }
+    if (m.st === 0){ for (const u of G.units){ if (!u.alive) continue; const [a, b] = toL(s, u.x, u.y); if (gdist(s, a, b, m.a, m.b) < this.trig(m) + .2){ m.st = 1; m.f = m.big ? .45 : .6; break; } } }
     else if (m.st === 1){ m.f -= dt; if (m.f <= 0) this.boom(s, m); }
     else { m.f -= dt; if (m.f <= 0){ m.st = m.st === 2 ? 3 : 0; m.f = m.st === 3 ? 3 : 0; } } } },
   boom(s, m){ m.st = 2; m.f = .35; const r = this.blast(m), [x, y] = toW(s, m.a, m.b);
     emit({ k:'boom', x:r2(x), y:r2(y), r });
-    for (const u of G.units){ if (!u.alive) continue; const [a, b] = toL(s, u.x, u.y); if (Math.hypot(a - m.a, b - m.b) < r + R * .5) die(u, 'explodiu num ' + (m.big ? 'Electrode' : 'Voltorb')); }
+    for (const u of G.units){ if (!u.alive) continue; const [a, b] = toL(s, u.x, u.y); if (gdist(s, a, b, m.a, m.b) < r + .06) die(u, 'explodiu num ' + (m.big ? 'Electrode' : 'Voltorb')); }
     for (const o of s.mines) if (o.st === 0 && Math.hypot(o.a - m.a, o.b - m.b) < r + .3){ o.st = 1; o.f = .22; } },
   kill(){ return false; },
-  danger(s, a, b, t, look){ for (const m of s.mines){ const d = Math.hypot(a - m.a, b - m.b);
+  danger(s, a, b, t, look){ for (const m of s.mines){ const d = gdist(s, a, b, m.a, m.b);
     if (m.st === 0 && d < this.trig(m) + R + .12) return true;
     if (m.st === 1 && m.f < look + .25 && d < this.blast(m) + R + .2) return true;
     if (m.st === 2 && d < this.blast(m) + R) return true; } return false; },
@@ -341,7 +349,7 @@ HZ.gruta = {
   init(s){ s.onix = []; const n = 3; for (let k = 0; k < n; k++) s.onix.push({ a:s.L * (k + 1) / (n + 1), b:0, w:[1.1, -1.25, 1.4][k], ph:k * 1.9, len:3.3 }); },
   ang: (o, t) => o.ph + o.w * t,
   kill(s, a, b, t, m){ for (const o of s.onix){ if (Math.abs(a - o.a) > 4.2) continue; const an = this.ang(o, t), ex = Math.cos(an), ey = Math.sin(an), px = a - o.a, py = b - o.b;
-    const pr = clamp(px * ex + py * ey, 0, o.len); if (Math.hypot(px - ex * pr, py - ey * pr) < .4 + R + m) return true; if (Math.hypot(px, py) < .85 + R * .5 + m) return true; } return false; },
+    const qx = px - BY * s.dy, qy = py - BY * s.py, pr = clamp(qx * ex + qy * ey, 0, o.len); if (Math.hypot(qx - ex * pr, qy - ey * pr) < .3 + pr / o.len * .08 + RB + m) return true; if (hitB(s, a, b, o.a, o.b, HB.onix, m)) return true; } return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .12) || this.kill(s, a, b, t + .12, .08); },
   ground(s, t){ cx.fillStyle = '#3e3b45'; cx.fillRect(0, -W / 2, s.L, W);
     for (let i = 0; i < 40; i++){ cx.fillStyle = i % 2 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.18)'; cx.beginPath(); cx.arc(hash(i * 6.1 + s.i) * s.L, (hash(i * 2.3) - .5) * W, .1 + hash(i * 3) * .25, 0, 7); cx.fill(); }
@@ -372,7 +380,7 @@ HZ.cemit = {
       else { [ta, tb] = toL(s, u.x, u.y); sp = 3.9; } }
     if (g.st === 2){ ta = g.ha; tb = g.hb; sp = 3; if (Math.hypot(g.a - ta, g.b - tb) < .3){ g.st = 0; g.tt = 1.2; } }
     const da = ta - g.a, db = tb - g.b, d = Math.hypot(da, db); if (d > .01){ const k = Math.min(1, sp * dt / d); g.a += da * k; g.b = clamp(g.b + db * k, -W / 2 + .4, W / 2 - .4); }
-    for (const u of G.units){ if (!u.alive) continue; const [a, b] = toL(s, u.x, u.y); if (Math.hypot(a - g.a, b - g.b) < .45 + R) die(u, 'foi pego por um Gastly'); } } },
+    for (const u of G.units){ if (!u.alive) continue; const [a, b] = toL(s, u.x, u.y); if (hitB(s, a, b, g.a, g.b, HB.gas, 0)) die(u, 'foi pego por um Gastly'); } } },
   kill(){ return false; },
   danger(s, a, b, t, look){ for (const g of s.gh){ if (Math.hypot(a - g.a, b - g.b) < .45 + R + .15 + (g.st === 1 ? 3.9 : 2.2) * look) return true; } return false; },
   ground(s, t){ cx.fillStyle = '#353042'; cx.fillRect(0, -W / 2, s.L, W);
@@ -383,7 +391,7 @@ HZ.cemit = {
       L.push({ y, f:() => { const X = sx(x), Y = sy(y), w = .5 * T, h = .62 * T; cx.fillStyle = '#7d7889'; cx.beginPath(); cx.moveTo(X - w / 2, Y); cx.lineTo(X - w / 2, Y - h + w / 2); cx.arc(X, Y - h + w / 2, w / 2, Math.PI, 0); cx.lineTo(X + w / 2, Y); cx.fill();
         cx.fillStyle = '#5b5668'; cx.fillRect(X - w * .08, Y - h * .78, w * .16, h * .45); cx.fillRect(X - w * .25, Y - h * .62, w * .5, h * .12); } }); }
     for (const g of s.gh){ const [x, y] = toW(s, g.a, g.b);
-      L.push({ y, f:() => spr(92, 'Idle', t + g.ph, Math.PI / 2, x, y - .2 + Math.sin(t * 3 + g.ph) * .08, 1.1, .9) }); } },
+      L.push({ y, f:() => spr(92, 'Idle', t + g.ph, Math.PI / 2, x, y + .26 + Math.sin(t * 3 + g.ph) * .08, 1.1, .9) }); } },
   dark: true,
 };
 // 7) Lago congelado: escorrega; buracos derrubam; pedras seguram
@@ -392,7 +400,7 @@ HZ.gelo = {
     s.rocks = [[3, 2.2], [7, -2.3], [10.3, 2.3], [13.4, -.4], [16.4, -2.4], [19.6, .9], [9, -1.6]].map(([a, b]) => ({ a, b:b * fl }));
     for (const r of s.rocks){ const [x, y] = toW(s, r.a, r.b); SOLIDS.push({ x, y, r:.45 }); } },
   unsafe(s, a, b){ for (const h of s.holes) if (Math.hypot(a - h.a, b - h.b) < h.r + .35) return true; return false; },
-  kill(s, a, b, t, m){ for (const h of s.holes) if (Math.hypot(a - h.a, b - h.b) < h.r + m) return true; return false; },
+  kill(s, a, b, t, m){ for (const h of s.holes) if (gdist(s, a, b, h.a, h.b, .06) < h.r - .04 + m) return true; return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .3); },
   ground(s, t){ cx.fillStyle = '#7fa7b8'; cx.fillRect(0, -W / 2, s.L, W); cx.fillStyle = '#bfe0ee'; cx.fillRect(.6, -W / 2, s.L - 1.2, W);
     cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = .05;
@@ -410,8 +418,9 @@ HZ.rio = {
     if (u < s.dur) return { a:s.a0 + u * s.spd, b:l.b, v:s.spd }; u -= s.dur;
     if (u < s.pause) return { a:s.a1, b:l.b, v:0 }; u -= s.pause;
     return { a:s.a1 - u * s.spd, b:l.b, v:-s.spd }; },
+  onBack(s, da, db){ const x = s.dx * da + s.px * db, y = s.dy * da + s.py * db; return Math.hypot(x / 1.15, (y + .14) / .92) < 1; },   // as costas da Lapras, como aparecem na tela
   water: (s, a, b) => a > s.bank && a < s.L - s.bank && Math.abs(b) <= W / 2,
-  ride(s, a, b, t){ for (const l of s.lp){ const p = this.lpos(s, l, t); if (Math.hypot((a - p.a) / 1.15, (b - p.b) / .78) < 1) return p; } return null; },
+  ride(s, a, b, t){ for (const l of s.lp){ const p = this.lpos(s, l, t); if (this.onBack(s, a - p.a, b - p.b)) return p; } return null; },
   unsafe(s, a, b){ return this.water(s, a, b); },
   kill(s, a, b, t){ return this.water(s, a, b) && !this.ride(s, a, b, t); },
   danger(s, a, b, t){ return this.water(s, a, b) && !this.ride(s, a, b, t); },
@@ -430,7 +439,7 @@ HZ.rio = {
 HZ.cerca = {
   init(s){ s.P = 2.8; s.gates = []; let i = 0; for (let a = 3; a < s.L - 1.5; a += 3, i++) s.gates.push({ a, ph:(i * .75 + hash(i * 3.3 + s.i) * .5) % s.P }); },
   st(s, g, t){ const u = ((t + g.ph) % s.P + s.P) % s.P; return u < .6 ? 1 : u < 1.5 ? 2 : 0; },
-  kill(s, a, b, t, m){ for (const g of s.gates) if (Math.abs(a - g.a) < .2 + R + m && this.st(s, g, t) === 2) return true; return false; },
+  kill(s, a, b, t, m){ for (const g of s.gates) if (Math.abs(a - .2 * s.dy - g.a) < .1 + RB + m && this.st(s, g, t) === 2) return true; return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .12) || this.kill(s, a, b, t + .12, .1); },
   ground(s, t){ cx.fillStyle = '#474c58'; cx.fillRect(0, -W / 2, s.L, W);
     cx.strokeStyle = 'rgba(0,0,0,.2)'; cx.lineWidth = .04; for (let a = 1.5; a < s.L; a += 1.5){ cx.beginPath(); cx.moveTo(a, -W / 2); cx.lineTo(a, W / 2); cx.stroke(); }
@@ -447,26 +456,26 @@ HZ.cerca = {
 HZ.zubat = {
   init(s){ s.bats = []; for (let i = 0; i < 7; i++) s.bats.push({ ca:2.6 + i * (s.L - 5.2) / 6, ra:.55 + hash(i * 2.1 + s.i) * .5, rb:W / 2 - .55, w:(1.05 + hash(i * 5.3) * .6) * (i % 2 ? -1 : 1), ph:hash(i * 9.7) * 6 }); },
   pos(z, t){ const q = z.ph + z.w * t; return [z.ca + z.ra * Math.sin(2 * q), z.rb * Math.sin(q)]; },
-  kill(s, a, b, t, m){ for (const z of s.bats){ if (Math.abs(a - z.ca) > 2) continue; const [za, zb] = this.pos(z, t); if (Math.hypot(a - za, b - zb) < .36 + R + m) return true; } return false; },
+  kill(s, a, b, t, m){ for (const z of s.bats){ if (Math.abs(a - z.ca) > 2) continue; const [za, zb] = this.pos(z, t); if (hitB(s, a, b, za, zb, HB.zub, m)) return true; } return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .15) || this.kill(s, a, b, t + .1, .12); },
   ground(s, t){ cx.fillStyle = '#2f3542'; cx.fillRect(0, -W / 2, s.L, W);
     for (let i = 0; i < 45; i++){ cx.fillStyle = i % 3 ? 'rgba(0,0,0,.22)' : 'rgba(150,170,210,.07)'; cx.beginPath(); cx.arc(hash(i * 4.9 + s.i) * s.L, (hash(i * 3.1) - .5) * W, .06 + hash(i * 7) * .2, 0, 7); cx.fill(); } },
   sprites(s, t, L){ for (const z of s.bats){ const [a, b] = this.pos(z, t), [a2, b2] = this.pos(z, t + .05), [x, y] = toW(s, a, b), [x2, y2] = toW(s, a2, b2);
-    L.push({ y:y + .6, f:() => { shadow(x, y + .3, .28); spr(41, 'Idle', t * 1.5 + z.ph, Math.atan2(y2 - y, x2 - x), x, y - .3, 1.15); } }); } },
+    L.push({ y:y + .6, f:() => { shadow(x, y + .55, .24); spr(41, 'Idle', t * 1.5 + z.ph, Math.atan2(y2 - y, x2 - x), x, y + .2, 1.15); } }); } },
 };
 // 11) Pântano: Koffings flutuam; incham e soltam uma nuvem de gás que fica um tempo
 HZ.koffing = {
   init(s){ s.P = 3.4; s.kf = []; for (let i = 0; i < 5; i++) s.kf.push({ ca:3 + i * (s.L - 6) / 4, cb:(i % 2 ? 1 : -1) * 1.1, ph:hash(i * 4.4 + s.i) * s.P, wa:.5 + hash(i + 1) * .4, wb:.7 + hash(i * 3 + 2) * .5 }); },
   pos(k, t){ return [k.ca + Math.sin(t * k.wa + k.ph) * 1.1, clamp(k.cb + Math.sin(t * k.wb + k.ph * 2) * 1.4, -W / 2 + .6, W / 2 - .6)]; },
   cyc(s, k, t){ const u = ((t + k.ph) % s.P + s.P) % s.P; return { u, t0:t - u }; },   // u < .8 incha; .8 a 2.1 gás
-  kill(s, a, b, t, m){ for (const k of s.kf){ if (Math.abs(a - k.ca) > 3.5) continue; const [ka, kb] = this.pos(k, t); if (Math.hypot(a - ka, b - kb) < .42 + R + m) return true;
-    const c = this.cyc(s, k, t); if (c.u >= .8 && c.u < 2.1){ const [ga, gb] = this.pos(k, c.t0 + .8); if (Math.hypot(a - ga, b - gb) < 1.3 + R * .4 + m) return true; } } return false; },
+  kill(s, a, b, t, m){ for (const k of s.kf){ if (Math.abs(a - k.ca) > 3.5) continue; const [ka, kb] = this.pos(k, t); if (hitB(s, a, b, ka, kb, HB.kof, m)) return true;
+    const c = this.cyc(s, k, t); if (c.u >= .8 && c.u < 2.1){ const [ga, gb] = this.pos(k, c.t0 + .8); if (gdist(s, a, b, ga, gb, .2) < 1.27 + m) return true; } } return false; },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .12) || this.kill(s, a, b, t + .15, .1); },
   ground(s, t){ cx.fillStyle = '#3d4934'; cx.fillRect(0, -W / 2, s.L, W);
     for (let i = 0; i < 14; i++){ cx.fillStyle = 'rgba(40,55,45,.6)'; cx.beginPath(); cx.ellipse(hash(i * 6.1 + s.i) * s.L, (hash(i * 2.7) - .5) * (W - 1), .5 + hash(i) * .5, .3 + hash(i * 3) * .25, 0, 0, 7); cx.fill(); }
     for (const k of s.kf){ const c = this.cyc(s, k, t); if (c.u < .8){ const [ka, kb] = this.pos(k, t); cx.strokeStyle = 'rgba(190,140,255,' + (.15 + c.u * .35) + ')'; cx.lineWidth = .05; cx.setLineDash([.2, .15]); cx.beginPath(); cx.arc(ka, kb, 1.3, 0, 7); cx.stroke(); cx.setLineDash([]); } } },
   sprites(s, t, L){ for (const k of s.kf){ const [a, b] = this.pos(k, t), [x, y] = toW(s, a, b), c = this.cyc(s, k, t), sw = c.u < .8 ? 1 + c.u * .3 : 1;
-    L.push({ y:y + .5, f:() => { shadow(x, y + .3, .35); spr(109, 'Idle', t + k.ph, Math.PI / 2, x, y - .35, 1.15 * sw); } });
+    L.push({ y:y + .5, f:() => { shadow(x, y + .55, .3); spr(109, 'Idle', t + k.ph, Math.PI / 2, x, y + .2, 1.15 * sw); } });
     if (c.u >= .8 && c.u < 2.1){ const [ga, gb] = this.pos(k, c.t0 + .8), [gx, gy] = toW(s, ga, gb), al = Math.min(1, (c.u - .8) * 5, (2.1 - c.u) * 3);
       L.push({ y:gy + 1.4, f:() => { for (let j = 0; j < 7; j++){ const an = j * .9 + t * .6, r = j ? .7 : .9, d = j ? .7 : 0; cx.fillStyle = 'rgba(150,90,200,' + (.32 * al) + ')'; cx.beginPath(); cx.arc(sx(gx + Math.cos(an) * d), sy(gy + Math.sin(an) * d), r * T, 0, 7); cx.fill(); } } }); } } },
 };
@@ -476,7 +485,7 @@ HZ.rhyhorn = {
   ch(s, k){ return { b:s.lanes[Math.floor(hash(k * 3.7 + s.i) * 3)], t0:k * s.I }; },
   each(s, t, fn){ const k1 = Math.floor(t / s.I), k0 = Math.floor((t - s.wn - (s.L + 3) / s.v) / s.I) - 1;
     for (let k = k0; k <= k1; k++){ const g = this.ch(s, k), dt = t - g.t0; if (dt < 0) continue; const a = dt < s.wn ? null : s.L + 1.5 - (dt - s.wn) * s.v; if (a !== null && a < .2) continue; if (fn(g, a)) return true; } return false; },   // some antes da clareira
-  kill(s, a, b, t, m){ return this.each(s, t, (g, ga) => ga !== null && ga <= s.L + .6 && Math.abs(a - ga) < .8 + R + m && Math.abs(b - g.b) < .65 + R + m); },
+  kill(s, a, b, t, m){ return this.each(s, t, (g, ga) => ga !== null && ga <= s.L + .6 && hitB(s, a, b, ga, g.b, HB.rhy, m)); },
   danger(s, a, b, t){ return this.kill(s, a, b, t, .15) || this.kill(s, a, b, t + .15, .1); },
   ground(s, t){ cx.fillStyle = '#86765a'; cx.fillRect(0, -W / 2, s.L, W);
     for (const b of s.lanes){ cx.fillStyle = 'rgba(60,45,30,.22)'; cx.fillRect(0, b - .6, s.L, 1.2); }
@@ -539,13 +548,14 @@ function stepU(s, ix, iy, dt, t){
   if (ice){ s.vx += ix * ICE_ACC * dt; s.vy += iy * ICE_ACC * dt; s.vx *= 1 - .25 * dt; s.vy *= 1 - .25 * dt; const v = Math.hypot(s.vx, s.vy); if (v > ICE_MAX){ s.vx *= ICE_MAX / v; s.vy *= ICE_MAX / v; } }
   else { s.vx = ix * SPD; s.vy = iy * SPD; }
   const rd = rideAt(s.x, s.y, t), cvx = rd ? rd.vx : 0, cvy = rd ? rd.vy : 0;
-  const nx = s.x + (s.vx + cvx) * dt, ny = s.y + (s.vy + cvy) * dt;
+  const ox = s.x, oy = s.y, nx = s.x + (s.vx + cvx) * dt, ny = s.y + (s.vy + cvy) * dt;
   if (walk(nx, ny)){ s.x = nx; s.y = ny; }
   else if (walk(nx, s.y)){ s.x = nx; if (ice) s.vy = 0; }
   else if (walk(s.x, ny)){ s.y = ny; if (ice) s.vx = 0; }
   else if (ice){ s.vx = s.vy = 0; }
   for (const o of SOLIDS){ const dx = s.x - o.x, dy = s.y - o.y; if (Math.abs(dx) > 1.2 || Math.abs(dy) > 1.2) continue; const d = Math.hypot(dx, dy), m = o.r + R;
     if (d < m && d > 1e-6){ const nx2 = dx / d, ny2 = dy / d; s.x = o.x + nx2 * m; s.y = o.y + ny2 * m; const vn = s.vx * nx2 + s.vy * ny2; if (ice && vn < 0){ s.vx -= vn * nx2; s.vy -= vn * ny2; } } }
+  if (!walk(s.x, s.y) && walk(ox, oy)){ s.x = ox; s.y = oy; if (ice){ s.vx *= -.3; s.vy *= -.3; } }   // pedra contra a parede: não deixa empurrar para fora da trilha (prendia para sempre)
 }
 
 /* ---------- bots: testam 17 direções olhando ~0,8 s no futuro ---------- */
@@ -553,7 +563,8 @@ const OPTS = [[0, 0]]; for (let i = 0; i < 16; i++) OPTS.push([Math.cos(i * Math
 function botThink(u){
   const pu = prog(u.x, u.y);
   // se não avança há um tempo, escolhe um lado para tentar (acha a brecha entre os obstáculos)
-  if (pu > (u.bestP || -1e9) + .4){ u.bestP = pu; u.stuck = 0; } else u.stuck = (u.stuck || 0) + .11;
+  if (pu > (u.bestP || -1e9) + .4){ u.bestP = pu; u.stuck = 0; u.jam = 0; } else { u.stuck = (u.stuck || 0) + .11; u.jam = (u.jam || 0) + .11; }
+  const bad = u.jam > 4 ? hzKill : danger;   // preso num cantinho apertado: aceita passar raspando
   if (u.wT > 0) u.wT -= .11;
   else if (u.stuck > 1.2){ const s = segAt(u.x, u.y) || SEGS[Math.min(padAt(u.x, u.y), SEGS.length - 1)] || SEGS[0], sg = Math.random() < .5 ? 1 : -1; u.wx = s.px * sg; u.wy = s.py * sg; u.wT = .5 + Math.random() * .5; u.stuck = .6; }
   let goal = null, gd = 1e9;
@@ -567,7 +578,7 @@ function botThink(u){
       let jx = ix, jy = iy;
       if (k >= 5){ if (onIce(s.x, s.y)){ const v = Math.hypot(s.vx, s.vy); jx = v > .3 ? -s.vx / v : 0; jy = v > .3 ? -s.vy / v : 0; } else { jx = 0; jy = 0; } }
       stepU(s, jx, jy, .08, t); t += .08;
-      if ((!careless || k < 2) && danger(s.x, s.y, t)){ deadAt = k; break; }
+      if ((!careless || k < 2) && bad(s.x, s.y, t)){ deadAt = k; break; }
       if (goal && Math.hypot(goal.x - s.x, goal.y - s.y) < .8){ got = k; break; }
     }
     let sc = goal ? (got >= 0 ? 100 - got : -Math.hypot(goal.x - s.x, goal.y - s.y) * 1.2) : prog(s.x, s.y);
@@ -677,7 +688,7 @@ function draw(){
     fx.globalCompositeOperation = 'destination-out';
     for (const u of G.units){ const r = (u.alive ? 3 : 1.1) * T, g = fx.createRadialGradient(sx(u.x), sy(u.y), r * .3, sx(u.x), sy(u.y), r); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); fx.fillStyle = g; fx.beginPath(); fx.arc(sx(u.x), sy(u.y), r, 0, 7); fx.fill(); }
     fx.globalCompositeOperation = 'source-over'; cx.drawImage(fogC, 0, 0, VW, VH);
-    for (const g of s.gh){ const [x, y] = toW(s, g.a, g.b); cx.fillStyle = 'rgba(190,120,255,.35)'; cx.beginPath(); cx.arc(sx(x) - T * .12, sy(y) - T * .35, T * .06, 0, 7); cx.arc(sx(x) + T * .12, sy(y) - T * .35, T * .06, 0, 7); cx.fill(); } }
+    for (const g of s.gh){ const [x, y] = toW(s, g.a, g.b); cx.fillStyle = 'rgba(190,120,255,.35)'; cx.beginPath(); cx.arc(sx(x) - T * .12, sy(y) + T * .11, T * .06, 0, 7); cx.arc(sx(x) + T * .12, sy(y) + T * .11, T * .06, 0, 7); cx.fill(); } }
   for (const p of G.parts){ cx.globalAlpha = clamp(p.life / p.max, 0, 1);
     if (p.ring){ cx.strokeStyle = p.c; cx.lineWidth = 3; cx.beginPath(); cx.arc(sx(p.x), sy(p.y), p.ring * T * (1.1 - p.life / p.max * .4), 0, 7); cx.stroke(); }
     else { cx.fillStyle = p.c; cx.beginPath(); cx.arc(sx(p.x), sy(p.y), p.r * T, 0, 7); cx.fill(); } }
