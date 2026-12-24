@@ -380,6 +380,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 <b style="font-size:22px">🔒 Poke Impact · Teste</b>
 <small style="color:#a596b5;font-size:14px;line-height:1.4">Versão de testes com as novidades. Digite a senha que o Felipe mandou.</small>
 <input id="gateP" type="password" autocomplete="off" placeholder="senha" style="padding:11px 12px;border-radius:9px;border:1px solid #3b2d4a;background:#1a1323;color:#f1eaf7;font-size:16px">
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#a596b5;cursor:pointer"><input type="checkbox" onchange="document.getElementById('gateP').type=this.checked?'text':'password'"> Mostrar a senha</label>
 <button style="padding:11px;border-radius:9px;border:0;background:#9be36a;color:#150f1c;font-weight:800;font-size:16px;cursor:pointer">Entrar</button>
 <small id="gateM" style="color:#ff6a3d;min-height:1em"></small>
 </form></div>
@@ -387,7 +388,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 try { if (localStorage.getItem(K) === H){ g.remove(); return; } } catch(e){}
 function sha(s){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return x.toString(16).padStart(2, '0'); }).join(''); }); }
 document.getElementById('gateF').onsubmit = function(e){ e.preventDefault(); var v = document.getElementById('gateP').value.trim().toLowerCase();
-  sha(S + v).then(function(r){ if (r === H){ try { localStorage.setItem(K, H); } catch(x){} g.remove(); } else { document.getElementById('gateM').textContent = 'Senha errada.'; } }); };
+  sha(S + v).then(function(r){ if (r === H){ try { localStorage.setItem(K, H); } catch(x){} g.remove(); } else { document.getElementById('gateM').textContent = 'Senha errada. Marque Mostrar a senha para conferir.'; } }); };
 setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(); }, 60); })();</script>
 <canvas id="cv"></canvas>
 <div id="top" hidden></div>
