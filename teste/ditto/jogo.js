@@ -180,10 +180,10 @@ function netAll(m){ if (NET.on && NET.host) for (const c of NET.peers) if (c.ope
 function loadPeer(){ if (window.Peer) return Promise.resolve(); return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'; s.onload = res; s.onerror = () => rej(new Error('peerjs')); document.head.appendChild(s); }); }
 const roomId = c => 'dittoentrenos-' + c.toLowerCase();
 const roomLink = () => location.origin + location.pathname + '?sala=' + NET.code;
-async function netHost(){
+async function netHost(cod){
   const nick = getNick(); if (!nick || NET.busy) return; NET.busy = 1; say('Criando sala…');
   try { await loadPeer(); } catch(e){ NET.busy = 0; return say('Não deu para carregar o online. Confira a internet.'); }
-  const code = Array.from({ length:4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join(''), P = NET.peer = new Peer(roomId(code), { debug:0 });
+  const code = typeof cod === 'string' ? cod : Array.from({ length:4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join(''), P = NET.peer = new Peer(roomId(code), { debug:0 });
   P.on('open', () => { if (NET.on) return; Object.assign(NET, { on:true, host:true, nick, code, peers:[], ev:[], busy:0 }); CFG.bots = 0; say(''); netLobby(); });
   P.on('disconnected', () => { if (NET.peer === P && !P.destroyed) setTimeout(() => { try { P.reconnect(); } catch(e){} }, 1000); });
   P.on('error', e => { if (NET.peer !== P) return; if (e.type === 'unavailable-id'){ P.destroy(); NET.busy = 0; netHost(); } else if (!NET.on){ NET.busy = 0; say('Não deu para criar a sala (' + e.type + '). Tente de novo.'); } });
@@ -211,12 +211,12 @@ async function netJoin(again){
   const nick = again ? NET.nick : getNick(); if (!nick || NET.busy) return; const code = again ? NET.code : ($('#roomIn').value || '').trim().toUpperCase(); if (code.length !== 4){ $('#roomIn').focus(); return say('O código tem 4 letras.'); }
   NET.busy = 1; say('Entrando na sala ' + code + '…'); try { await loadPeer(); } catch(e){ NET.busy = 0; return say('Não deu para carregar o online. Confira a internet.'); }
   Object.assign(NET, { nick, code }); const P = NET.peer = new Peer({ debug:0 }); let done = false;
-  const fail = s => { if (done || NET.peer !== P) return; done = true; NET.busy = 0; try { P.destroy(); } catch(e){} NET.peer = null; NET.on = false; say(s); if (G.phase === 'menu') renderMenu(); };
+  const fail = s => { if (done || NET.peer !== P) return; done = true; NET.busy = 0; try { P.destroy(); } catch(e){} NET.peer = null; NET.on = false; if (NET.espera > performance.now()){ say('O líder está abrindo a sala aqui…'); setTimeout(() => { if (!NET.on && !NET.busy) netJoin(); }, 1300); } else say(s); if (G.phase === 'menu') renderMenu(); };
   const wait = setTimeout(() => fail('A sala ' + code + ' não respondeu. Confira o código e a internet, e tente de novo.'), 15000);
   P.on('error', e => { clearTimeout(wait); fail(e.type === 'peer-unavailable' ? 'Sala ' + code + ' não encontrada. Confira o código (ou a sala já fechou).' : 'Erro no online: ' + e.type); });
   P.on('open', () => { if (NET.conn && NET.conn.open) return; const c = NET.conn = P.connect(roomId(code), { reliable:true, serialization:'json' });
     c.on('open', () => { c.send({ t:'hello', n:nick, dev:DEV }); });
-    c.on('data', m => { if (NET.conn !== c) return; if (!done && m.t !== 'no'){ done = true; clearTimeout(wait); NET.busy = 0; Object.assign(NET, { on:true, host:false, peers:[] }); say(''); } if (m.t === 'no'){ clearTimeout(wait); return fail(m.w); } clientRecv(m); });
+    c.on('data', m => { if (NET.conn !== c) return; if (!done && m.t !== 'no'){ done = true; clearTimeout(wait); NET.busy = 0; Object.assign(NET, { on:true, host:false, peers:[] }); SALAS.anunciar(null); say(''); } if (m.t === 'no'){ clearTimeout(wait); return fail(m.w); } clientRecv(m); });
     c.on('close', () => { if (NET.conn !== c || !NET.on) return; const inRun = G.phase !== 'menu'; NET.tries = (NET.tries || 0) + 1; const T = NET.tries; netLeave(inRun ? 'A conexão com a sala caiu. Tentando voltar…' : 'A sala fechou.'); if (inRun && T < 3){ NET.nick = nick; NET.code = code; NET.tries = T; setTimeout(() => { if (!NET.on) netJoin(true); }, 1200); } }); }); }
 function clientRecv(m){
   if (m.t === 'l'){ NET.code = cleanNick(m.code); NET.list = m.list; ['bots', 'dit', 'disc', 'vote', 'tk', 'kcd', 'diff', 'reveal'].forEach((k, i) => { NET['c_' + k] = m.g[i]; }); if (G.phase === 'menu'){ renderMenu(); renderLobby(m.list); } return; }

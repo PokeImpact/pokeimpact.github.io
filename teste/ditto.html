@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icone-192.png">
 <title>Tem um Ditto Entre Nós · Poke Impact</title>
 <style>
 :root{ --bg:#0f1716; --pn:#1b2726; --in:#131d1c; --bd:#33504c; --tx:#eef6f1; --dim:#9db5ad; --ok:#8fe06a; --bad:#ff6a3d; --wat:#5fb8f0; --dit:#c08bf0; --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px) }
@@ -27,6 +32,10 @@ input{ background:var(--in); border:1px solid var(--bd); color:var(--tx); border
 .col{ display:flex; flex-direction:column; gap:8px; margin-top:10px } #msg{ color:#ffd23d; font-size:14px; min-height:1.2em; margin-top:6px }
 #lobby{ margin-top:10px } .lobTop{ display:flex; justify-content:space-between; align-items:center } .code{ font-size:28px; letter-spacing:6px; color:var(--ok); vertical-align:middle }
 .pls{ display:flex; flex-wrap:wrap; gap:7px } .pls span,.pls button{ border:1px solid var(--bd); border-left:5px solid var(--c,var(--ok)); border-radius:9px; padding:7px 12px; background:#223130; font-size:15px }
+#sls{ display:flex; flex-direction:column; gap:7px; margin-top:10px } #sls h4{ margin:0; font-size:14px; color:var(--dim); font-weight:600 } .slv{ color:var(--dim); font-size:14px; text-align:center; padding:12px; border:1px dashed var(--bd); border-radius:12px }
+.sl{ display:grid; grid-template-columns:44px 1fr auto; gap:11px; align-items:center; background:var(--in); border:1px solid var(--bd); border-radius:12px; padding:8px 10px } .sl img{ width:44px; height:44px; image-rendering:pixelated; border-radius:9px } .sl b{ display:block } .sl small{ color:var(--dim); font-size:12px } .sl i{ font-style:normal; color:var(--ok) } .sl i.on2{ color:#ffd23d }
+.bon{ display:flex; gap:3px; align-items:center; margin-top:3px } .bon u{ width:9px; height:9px; border-radius:50%; background:#2b413e } .bon u.c{ background:var(--ok) } .bon small{ margin-left:5px } .nk input[readonly]{ color:#ffd23d; border-style:dashed }
+.online.so{ grid-template-columns:1fr } .online.so .chips{ justify-content:flex-start } .online.on1{ display:block } .on1 #onBox{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px } .on1 #onBox b,.on1 #onBox small{ grid-column:1/-1 } .on1 #onBox .b2{ margin:0 }
 .two{ display:grid; grid-template-columns:1fr 1fr; gap:18px } .tip{ background:var(--in); border-radius:10px; padding:10px 12px } .keys{ font-size:13.5px !important }
 #optIn .r{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid #263836; font-size:15px } #optIn .r span{ min-width:130px }
 /* tela de jogo */
@@ -102,11 +111,12 @@ body.desk #tkT{ display:none }
   <canvas id="cover" width="720" height="150"></canvas>
   <p>O <b>Esquadrão Squirtle</b> cuida da floresta: faz tarefas e apaga queimadas. Só que um de vocês é um <b>Ditto</b> disfarçado, e ele quer ver tudo queimar.</p>
   <div class="nk"><label class="lbl" for="nick">Seu nome</label><input id="nick" maxlength="12" autocomplete="off" placeholder="Seu nome"></div>
-  <div class="online">
+  <div id="sls" class="hide"><h4>🟢 Salas abertas agora</h4><div id="salas" style="display:flex;flex-direction:column;gap:7px"></div></div>
+  <div class="online" id="modos">
     <div class="box" id="soloBox"><b>Treino com bots</b><small>Sozinho, para aprender o mapa.</small><div class="chips" data-k="want"><button data-v="rand">Sortear</button><button data-v="crew">Ser Squirtle</button><button data-v="ditto">Ser Ditto</button></div><button class="b2" id="soloBtn">Jogar</button></div>
     <div class="box" id="onBox"><b>Online com amigos</b><small>De 4 a 10 jogadores. Bots completam as vagas.</small><button class="b2" id="mkRoom">Criar sala</button><div class="rw"><input id="roomIn" maxlength="4" placeholder="CÓDIGO" autocomplete="off"><button class="b3" id="joinRoom">Entrar</button></div></div>
   </div>
-  <div class="box hide" id="lobby"><div class="lobTop"><span>Sala <b class="code" id="code"></b></span><button class="b3" id="copyLink">Copiar link</button></div><div class="pls" id="pls"></div><small id="lobMsg"></small><button class="b2" id="goBtn">Começar</button><button class="b3" id="leaveBtn">Sair da sala</button></div>
+  <div class="box hide" id="lobby"><div class="lobTop"><span>Sala <b class="code" id="code"></b></span><span style="display:flex;gap:7px"><button class="b3" id="pub"></button><button class="b3" id="copyLink">Copiar link</button></span></div><div class="pls" id="pls"></div><small id="lobMsg"></small><button class="b2" id="goBtn">Começar</button><button class="b3" id="leaveBtn">Sair da sala</button></div>
   <div id="msg" role="status"></div>
   <div class="row2"><button id="optBtn">⚙️ Regras da partida</button><button id="howBtn">❔ Como jogar</button></div>
 </div></div>
@@ -126,5 +136,5 @@ body.desk #tkT{ display:none }
 <div class="ov hide" id="res"><div class="rs"><canvas id="resCv" width="900" height="260"></canvas><h1></h1><p></p></div></div>
 <div class="ov hide" id="end"><div class="card"><h2></h2><p id="endY"></p><div id="endL"></div><p id="endS"></p><div class="row2"><button class="pri" id="again">Jogar de novo</button><button id="toMenu">Menu</button></div><p id="endM"></p></div></div>
 <div id="rot"><b>📱↻</b>Vire o celular de lado para jogar</div>
-<script src="ditto/sprites.js?v=118"></script><script src="ditto/mapa.js?v=118"></script><script src="ditto/jogo.js?v=118"></script><script src="ditto/bots.js?v=118"></script><script src="ditto/tarefas.js?v=118"></script><script src="ditto/tela.js?v=118"></script>
+<script src="tela-cheia.js?v=119"></script><script src="salas.js?v=119"></script><script src="ditto/sprites.js?v=119"></script><script src="ditto/mapa.js?v=119"></script><script src="ditto/jogo.js?v=119"></script><script src="ditto/bots.js?v=119"></script><script src="ditto/tarefas.js?v=119"></script><script src="ditto/tela.js?v=119"></script>
 </body></html>

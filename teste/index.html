@@ -219,14 +219,16 @@ th{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase
 #accBox button{padding:6px 10px;font-size:13px}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gtit{margin:2px 0 -4px;font-family:var(--font-d);font-weight:400;font-size:22px;letter-spacing:.5px}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.game .nw{position:absolute;top:7px;left:7px;background:var(--gas);color:#13240c;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:11px;border-radius:999px;padding:2px 8px}.game{position:relative}
+.games{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.game .nw{position:absolute;top:7px;left:7px;background:var(--gas);color:#13240c;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:11px;border-radius:999px;padding:2px 8px}.game{position:relative}
 .game{display:flex;flex-direction:column;gap:4px;padding:0 0 10px;border-radius:14px;border:2px solid var(--line);background:#1a1323;text-align:left;overflow:hidden;transition:transform .12s,border-color .12s}
 .game img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0e0a13}
-.game b{font-family:var(--font-d);font-weight:400;font-size:19px;padding:2px 10px 0;line-height:1.1}
+.game b{font-family:var(--font-d);font-weight:400;font-size:18px;padding:2px 10px 0;line-height:1.1}
 .game small{color:var(--dim);font-weight:700;font-size:12px;padding:0 10px;line-height:1.3}
 .game:hover{transform:translateY(-2px);border-color:#6a5780}
 .game[aria-pressed=true]{border-color:var(--gas);box-shadow:0 0 0 3px rgba(155,227,106,.25)}
 .game[aria-pressed=true] b{color:var(--gas)}
+@media (max-width:930px){.games{grid-template-columns:repeat(3,1fr)}}
+@media (min-height:600px){#scHome .modes{position:sticky;bottom:-22px;background:linear-gradient(transparent,var(--panel,#231a2e) 14px);padding:14px 0 8px;margin-top:-6px;z-index:2}}
 @media (max-width:760px){.games{grid-template-columns:1fr 1fr}.game:last-child:nth-child(odd){grid-column:1/-1}}
 .news{max-width:620px}.nlist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;line-height:1.45}.nlist b{color:var(--fg)}.nlist li{color:var(--dim)}
 .mode{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;text-align:left;border-radius:14px;padding:16px;border:2px solid var(--line);background:#1a1323}
@@ -268,13 +270,17 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 .rhead small{color:var(--dim);font-weight:700}
 .live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gas);margin-right:6px;vertical-align:2px;box-shadow:0 0 8px var(--gas);animation:live 1.6s ease-in-out infinite}
 @keyframes live{50%{opacity:.35}}
-#roomList{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+#roomList{display:flex;flex-direction:column;gap:7px;max-height:min(440px,56vh);overflow:auto}#roomList>*{flex:none}
 .rm{display:grid;grid-template-columns:44px 1fr auto;gap:2px 10px;align-items:center;background:#120c19;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .rm img{width:44px;height:44px;image-rendering:pixelated;border-radius:8px;background:#0e0a13;grid-row:span 2}
 .rm b{font-size:15px}
 .rm small{color:var(--dim);font-weight:700;font-size:12px}
 .rm .st{color:var(--gas)}.rm .st.play{color:var(--gold)}
 .rm button{grid-column:3;grid-row:1/3}
+.rm.rg{grid-template-columns:128px 1fr auto;gap:12px;padding:0;overflow:hidden;border-width:2px}.rm.rg:hover{border-color:#6a5780}.rm.rg img{width:128px;height:78px;object-fit:cover;image-rendering:auto;border-radius:0;grid-row:auto}.rm.rg button{grid-column:3;grid-row:auto;margin-right:12px;font-size:16px;padding:9px 16px}.ri{display:flex;flex-direction:column;gap:3px;min-width:0;padding:6px 0}.ri b{font-family:var(--font-d);font-weight:400;font-size:18px;line-height:1.1}.rs{font-size:13px;color:#d9cde6}.rs u{text-decoration:none;font-weight:800;color:#fff}
+.bon{display:flex;gap:3px;align-items:center;flex-wrap:wrap}.bon i{width:9px;height:9px;border-radius:50%;background:#3b2d4a}.bon i.c{background:var(--gas)}.bon small{margin:0 3px 0 5px}
+.gcur{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;background:#1a1323;border:2px solid var(--line);border-radius:14px;overflow:hidden;width:100%}.gcur img{width:150px;height:84px;object-fit:cover;display:block;background:#0e0a13}.gcur span{display:flex;flex-direction:column;gap:2px;padding:6px 0;min-width:0}.gcur b{font-family:var(--font-d);font-weight:400;font-size:21px;line-height:1.1}.gcur small{color:var(--dim);font-weight:700;font-size:12px;line-height:1.3}.gcur button{margin-right:14px;border-color:var(--gas);color:var(--gas);white-space:nowrap}
+.shopbn{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;border-radius:14px;border:2px solid #7a5a1e;background:linear-gradient(100deg,#3a2a12,#2a1b33 65%);padding:8px 16px 8px 8px}.shopbn[hidden]{display:none}.shopbn:hover{border-color:var(--gold)}.shopbn canvas{width:220px;height:60px;border-radius:10px;background:rgba(0,0,0,.25)}.shopbn b{display:block;font-family:var(--font-d);font-weight:400;font-size:20px;color:var(--gold)}.shopbn small{color:#d9cde6;font-weight:700}.shopbn em{font-style:normal;font-weight:800;color:var(--gold);white-space:nowrap}
 .rempty{color:var(--dim);font-weight:700;text-align:center;padding:14px 8px;line-height:1.5}
 #pwRow input,#lobbyPw{text-transform:none!important;letter-spacing:0!important;font-size:15px!important}
 .wait{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
@@ -309,7 +315,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 .mv>span{grid-row:span 2;font-size:20px;text-align:center}
 .mv b{font-size:13px}
 .mv small{color:var(--dim);font-size:11px;line-height:1.3;font-weight:600}
-@media (max-width:700px){.hero,.modes,.onl{grid-template-columns:1fr}.pkwrap{grid-template-columns:1fr}.pkd{position:static;order:-1}.pkgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pkc{padding:8px 4px 6px}.pkc img{width:48px;height:48px}.pkc .stt{display:none}.cfgg>.row{flex-wrap:wrap}.cfgg>.row>.lbl{padding-top:0;min-width:0;width:100%}.mvs .mv small{display:none}.heroPk img{width:64px;height:64px}.mhead h1 small{display:block;margin-top:4px}.sc.has:not(.just) .ds{display:none}#shopOv .shop{grid-template-columns:1fr}.rm{grid-template-columns:36px 1fr auto;padding:7px 8px}.rm img{width:36px;height:36px}.rm button{font-size:13px!important;padding:7px 10px!important}.onl .row{flex-wrap:nowrap}.onl .row input{min-width:0}}
+@media (max-width:700px){.gcur{grid-template-columns:96px 1fr}.gcur img{width:96px;height:72px}.gcur button{grid-column:1/-1;margin:0 10px 10px}.rm.rg{grid-template-columns:84px 1fr auto;gap:9px}.rm.rg img{width:84px;height:74px}.rm.rg button{margin-right:8px}.ri b{font-size:15px}.shopbn canvas{width:110px;height:56px;object-fit:cover}.shopbn{gap:10px}.hero,.modes,.onl{grid-template-columns:1fr}.pkwrap{grid-template-columns:1fr}.pkd{position:static;order:-1}.pkgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pkc{padding:8px 4px 6px}.pkc img{width:48px;height:48px}.pkc .stt{display:none}.cfgg>.row{flex-wrap:wrap}.cfgg>.row>.lbl{padding-top:0;min-width:0;width:100%}.mvs .mv small{display:none}.heroPk img{width:64px;height:64px}.mhead h1 small{display:block;margin-top:4px}.sc.has:not(.just) .ds{display:none}#shopOv .shop{grid-template-columns:1fr}.rm{grid-template-columns:36px 1fr auto;padding:7px 8px}.rm img{width:36px;height:36px}.rm button{font-size:13px!important;padding:7px 10px!important}.onl .row{flex-wrap:nowrap}.onl .row input{min-width:0}}
 @keyframes need{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 #nick.need{animation:need .4s;border-color:var(--hot)}
 #phRot{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--sb));display:flex;gap:8px;z-index:8}
@@ -358,6 +364,7 @@ details.how p{margin:8px 0 0;line-height:1.5;max-width:70ch}
 .phl #banner{font-size:28px;top:30%;white-space:normal;width:calc(var(--W)*.56)}
 .phl #spec{display:none}
 .phl #susto img{width:calc(var(--H)*.8)}
+@media (max-width:1180px) and (min-height:560px){#bgm{left:52%;bottom:auto;top:12px;padding:3px 10px}#bgm input{width:70px}}
 .phl .ov{padding-block:8px}.phl .box{padding:14px;gap:10px;max-width:900px}.phl h1{font-size:32px}.phl .box{box-sizing:border-box;overflow-x:hidden}.phl #bgm input{display:none}.phl #bgm{padding:2px;left:50%;bottom:auto;top:14px}
 .phl .acapa{max-height:46vh}
 /* celular em pé na partida: o jogo inteiro é desenhado de lado ("rot"), sem depender de o aparelho girar */
@@ -405,12 +412,13 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
   <div class="box">
     <!-- 1. tela inicial -->
     <section class="scr" id="scHome">
-      <div class="mhead"><h1>Poke Impact <small>v118 · 24/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
+      <div class="mhead"><h1>Poke Impact <small>v119 · 24/12 · TESTE</small></h1><span class="row" style="gap:6px"><button class="ghost" id="newsBtn">📰 Novidades</button><button class="ghost" id="cfgBtn2">⚙ Teclas</button></span></div>
       <div class="hero">
         <button class="heroPk" data-go="poke" hidden><img id="heroImg" alt=""><span><small>Seu Pokémon</small><b id="heroName"></b><em>Trocar de Pokémon ›</em></span></button>
         <div class="meBox"><div class="row" style="justify-content:space-between;gap:6px"><small id="nickL">Seu nome</small><button class="link" id="nickEdit" hidden style="padding:0;font-size:12px">✏️ trocar nome</button></div><input id="nick" placeholder="Digite seu nome" maxlength="12"><div id="accRow" hidden><div id="accBox"></div></div></div>
       </div>
-      <div id="ioTip" hidden><span>📱 <b>iPhone em tela cheia:</b> no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Depois abra o jogo pelo ícone.</span><button class="ghost" id="ioNo">Entendi</button></div>
+      <div id="ioTip" hidden><span>📱 <b><span id="ioDev">iPhone</span> sem a barra do site:</b> no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Abra o jogo pelo ícone: fica em tela cheia de verdade.</span><button class="ghost" id="ioNo">Entendi</button></div>
+      <button class="shopbn" data-shop="1" id="homeShop" hidden><canvas id="shopCv" width="264" height="72"></canvas><span><b>🛍 Loja de visuais</b><small id="shopBnT"></small></span><em>Abrir ›</em></button>
       <h3 class="gtit">Escolha o jogo</h3>
       <div class="games" id="games"></div>
       <div class="modes">
@@ -445,7 +453,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
       <div class="row pkq" id="soloPk"></div>
       <div class="mini" hidden><img id="miniImg" alt=""><span><small>Seu Pokémon</small><b id="miniName"></b></span><button class="ghost" data-go="poke">Trocar</button></div>
       <div class="cfgg" id="cfgRows">
-        <div class="row"><span class="lbl">Jogo</span><span class="row" id="ngame"></span></div>
+        <div id="ngame"></div>
         <div class="row" id="catRow"><span class="lbl">Modo</span><span class="row" id="ncat"></span></div>
         <div class="row"><span class="lbl">Formato</span><span class="row" id="nfmt"></span></div>
         <div class="row" id="botsRow"><span class="lbl">Oponentes (bots)</span><span class="row" id="nbots"></span></div>
@@ -457,6 +465,13 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
       </div>
       <div class="mfoot"><small style="color:var(--dim);font-weight:700" id="cfgHint"></small><button class="go" id="play">Jogar</button></div>
     </section>
+  </div>
+</div>
+
+<div class="ov" id="gameOv" hidden>
+  <div class="box">
+    <h2>Alterar jogo</h2><p class="sub" id="gameSub" style="margin:0"></p>
+    <div class="games" id="gamePick"></div>
   </div>
 </div>
 
@@ -486,7 +501,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 <div class="ov" id="newsOv" hidden>
   <div class="box news">
-    <h2>📰 Nota de Atualização · v118</h2>
+    <h2>📰 Nota de Atualização · v119</h2>
     <div id="newsBody"></div>
     <div class="row" style="justify-content:flex-end"><button class="go" id="newsOk">Bora jogar!</button></div>
   </div>
@@ -536,7 +551,7 @@ setTimeout(function(){ var i = document.getElementById('gateP'); if (i) i.focus(
 </div>
 
 <div id="bgm" hidden><button id="bgmB" title="Música: liga e desliga">🔊</button><input id="bgmV" type="range" min="0" max="100" aria-label="Volume da música"></div>
-<script src="sprites.js?v=117"></script>
+<script src="tela-cheia.js?v=119"></script><script src="sprites.js?v=117"></script>
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
@@ -870,7 +885,7 @@ const sx = x => OX + x * T, sy = y => OY + y * T;
 // câmera: no PC mostra a arena inteira; no celular segue o seu Pokémon
 const CAM = { x:8, y:8 };
 // celular (tela de toque): tela cheia, deitado e controles próprios. ?mob=1 liga à força, para testar no computador
-const MOB = /[?&]mob=1/.test(location.search) || (navigator.maxTouchPoints > 0 && (/Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches));   // celular com caneta também conta
+const MOB = /[?&]mob=1/.test(location.search) || TELA.ipad || (navigator.maxTouchPoints > 0 && (/Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches));   // celular com caneta também conta
 ROT.ok = MOB;
 const SAFE = { r:0 };   // entalhe da câmera (lado direito)
 const phoneL = () => MOB && W > H;   // celular deitado
@@ -3193,6 +3208,7 @@ function damage(e, a, by, quiet){
 // janelas por cima de outra tela: cada uma diz como fecha (igual ao botão de fechar dela). × no canto, ESC e clique fora usam isso.
 const JANELAS = [   // da mais "de cima" para a mais de baixo
   ['newsOv', () => newsClose(), true],
+  ['gameOv', () => { $('#gameOv').hidden = true; }, true],
   ['cfgOv',  () => $('#cfgOk').click(), true],
   ['skinOv', () => $('#skOk').click(), true],
   ['rivOv',  () => $('#rivOk').click(), true],
@@ -5326,13 +5342,12 @@ addEventListener('touchend', touchEnd); addEventListener('touchcancel', touchEnd
 const FULL = { ask:0 }, rootEl = document.documentElement;
 const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || matchMedia('(display-mode:fullscreen)').matches || matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
 function lockLand(){ try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => {}); } catch(e){} }
-function goFull(){ if (!MOB) return; if (isFull()){ lockLand(); return; }
-  const f = rootEl.requestFullscreen || rootEl.webkitRequestFullscreen; if (!f || performance.now() - FULL.ask < 600) return; FULL.ask = performance.now();
-  try { const p = f.call(rootEl, { navigationUI:'hide' }); if (p && p.then) p.then(lockLand, () => {}); else setTimeout(lockLand, 300); } catch(e){} }
+TELA.toque = TELA.toque || MOB; TELA.jogando = () => G.phase !== 'menu';
+function goFull(){ if (MOB) TELA.ir(); }   // iPhone, iPad e Android: tela-cheia.js
 if (MOB){
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('input,textarea,select,label,#gate,#accOv')) return; goFull(); }, true);
   addEventListener('touchend', () => { if (G.phase !== 'menu') goFull(); });   // saiu da tela cheia sem querer: o próximo toque na partida volta
-  const ios = /iPhone|iPod/.test(navigator.userAgent); $('#ioTip').hidden = !(ios && !isFull() && !store.get('nt-iotip')); $('#ioNo').onclick = () => { store.set('nt-iotip', 1); $('#ioTip').hidden = true; };
+  $('#ioDev').textContent = TELA.ipad ? 'iPad' : 'iPhone'; $('#ioTip').hidden = !(TELA.instalar() && !store.get('nt-iotip2')); $('#ioNo').onclick = () => { store.set('nt-iotip2', 1); $('#ioTip').hidden = true; };
 }
 // "voltar" do navegador ou do celular: na partida abre as opções; na sala de espera sai da sala direito (sem deixar um boneco para trás)
 const backMark = () => { try { if (!(history.state && history.state.jogo)) history.pushState({ jogo:1 }, ''); } catch(e){} };
@@ -5510,11 +5525,17 @@ const COVART = {
 function coversTry(){ if (COVER.ok || COVER.wait) return;
   const need = [6, 9, 65, 94, 50, 110, 58, 132, 448, 66, 67, 68, 54, 79, 61, 7, 80, 121, 116, 120]; if (need.some(sp => IMG[sp] && Object.values(IMG[sp].a).some(a => !a.im.complete))){ COVER.wait = 1; setTimeout(() => { COVER.wait = 0; coversTry(); }, 150); return; }
   for (const [k] of GAMES){ const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d'); try { COVART[k](g, 480, 270); } catch(e){ console.warn('capa', k, e); } COVER[k] = c.toDataURL('image/jpeg', .86); }
+  { const c = $('#shopCv'), g = c.getContext('2d'); g.clearRect(0, 0, 264, 72); Object.keys(COS).filter(k => k.startsWith('sh-') && IMG[COS[k].sp] && COS[k].sp !== 132).sort((a, b) => COS[b].p - COS[a].p).slice(0, 5).forEach((k, i) => { try { const a = IMG[COS[k].sp].a.Idle || IMG[COS[k].sp].a.Walk, sc = Math.min(1.7, 58 / a.h); covGlow(g, 28 + i * 52, 42, 30, 'rgba(255,207,74,.28)'); g.imageSmoothingEnabled = false; g.drawImage(sheetSh(a, k), 0, 0, a.w, a.h, 28 + i * 52 - a.w * sc / 2, 40 - a.h * sc / 2, a.w * sc, a.h * sc); } catch(e){} }); }
   COVER.ok = 1; document.querySelectorAll('img[data-cov]').forEach(im => { im.src = COVER[im.dataset.cov]; }); }
 // ---------- Nota de Atualização: aparece uma vez por versão; o botão 📰 abre de novo ----------
-const NEWS_V = 'v118';
+const NEWS_V = 'v119';
 const NEWS = `<p class="sub" style="margin:0">O que mudou nesta versão:</p>
 <ul class="nlist">
+<li><b>🐭 Corre, Rattata! refeito.</b> Pista sorteada a cada corrida, 14 trechos, Ataque Rápido para pular buracos e água, queijos no caminho e som. Escolha Disputa (chegar primeiro) ou Em equipe (salvar os amigos).</li>
+<li><b>🔄 Alterar jogo.</b> Na sala, quem criou aperta um botão e escolhe o próximo jogo com capa e explicação. Todo mundo vai junto, até para o Rattata e o Ditto.</li>
+<li><b>🌐 Lista de salas nova.</b> Mostra o jogo, o mapa e quantas pessoas já estão em cada sala.</li>
+<li><b>🛍 Loja na tela inicial.</b> Os visuais ganharam um lugar só deles.</li>
+<li><b>📱 iPad.</b> O dedo na borda não sai mais do jogo, e a tela cheia volta sozinha.</li>
 <li><b>🟣 Jogo novo: Tem um Ditto Entre Nós.</b> De 4 a 10 Squirtles cuidam da floresta, com tarefas e queimadas, mas um deles é um Ditto disfarçado. Conversem, votem e descubram quem é. Dá para treinar com bots.</li>
 <li><b>🙈 Pique-Esconde sem mato.</b> O mapa cresceu, tem quase o dobro de objetos e 18 tipos novos. Agora você some no meio de objetos iguais ao seu.</li>
 <li><b>🤫 Ninguém sabe quem é quem.</b> No Pique-Esconde, os outros escondidos aparecem como objetos comuns, sem nome.</li>
@@ -5526,6 +5547,18 @@ const NEWS = `<p class="sub" style="margin:0">O que mudou nesta versão:</p>
 </ul>`;
 function newsOpen(){ $('#newsBody').innerHTML = NEWS; $('#newsOv').hidden = false; }
 function newsClose(){ $('#newsOv').hidden = true; store.set('nt-news', NEWS_V); }
+// jogos que moram em página própria (mesmo menu, mesma sala: o líder leva todo mundo junto)
+const PAGS = {
+  dit:{ n:'🟣 Tem um Ditto Entre Nós', url:'ditto.html', img:DITCOVER, h:'De 4 a 10. Faça tarefas, apague o fogo e descubra quem é o Ditto disfarçado.', how:'Todo mundo é Squirtle e cuida da floresta: faça as tarefas da sua lista e apague as queimadas com o jato de água. Só que um de vocês (dois, a partir de 8 pessoas) é um Ditto disfarçado, que nocauteia, copia a cara dos outros e sabota a floresta. Achou alguém caído? Denuncie, converse e vote. Os Squirtles vencem com todas as tarefas feitas ou expulsando os Dittos.' },
+  rat:{ n:'🐭 Corre, Rattata!', url:'corre-rattata.html', img:RATCOVER, h:'Corrida de 1 a 8 numa pista sorteada, cheia de Pokémon no caminho. Disputa ou em equipe.', how:'Corra até a bandeira final desviando dos Pokémon. O Ataque Rápido pula buracos e água, e cada queijo recarrega ele na hora. Na Disputa, quem cai volta para a última bandeira e quem chega primeiro vence: dá para trombar nos outros. Em equipe, quem cai vira fantasma até um amigo encostar nele, e o time junta queijos para ganhar estrelas.' } };
+const gameNow = (cat, muda) => { const g = gameOf(cat || 'nv'); return `<div class="gcur"><img data-cov="${g[0]}" src="${COVER[g[0]] || ''}" alt=""><span><small>Jogo</small><b>${g[1]}</b><small>${MODES.find(M => M[0] === cat) && g[3].length > 1 ? MODES.find(M => M[0] === cat)[2] : g[2]}</small></span>${muda ? '<button class="ghost" data-alt="1">🔄 Alterar jogo</button>' : ''}</div>`; };
+function gamePicker(){ $('#gameOv').hidden = false; $('#gameSub').textContent = NET.on ? 'Escolha o próximo jogo da sala. Todo mundo que está nela vai junto.' : 'Escolha o que você quer jogar.'; renderMenu(); $('#gameOv .box').scrollTop = 0; }
+function setGame(k){ const g = GAMES.find(x => x[0] === k); if (!g) return; CFG.pag = ''; if (!g[3].includes(CFG.cat)){ CFG.cat = g[3][0]; fmtFix(); CFG.map = modePool().length > 1 ? 'rand' : modePool()[0]; } }
+// abre um jogo de página própria. Com sala aberta: o líder abre a sala lá e avisa os amigos, que entram sozinhos
+function goPag(k, v){ const P = PAGS[k]; if (!P) return; store.set('nt-cfg', CFG);
+  if (!NET.on){ location.href = P.url + '?v=' + v; return; } if (!NET.host) return;
+  const code = Array.from({ length:4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join(''); store.set('nt-nick', NET.nick);
+  for (const c of NET.peers) if (c.open) c.send({ t:'goto', g:k, code }); lobbyMsg('Abrindo ' + P.n + ' para todo mundo…'); $('#gameOv').hidden = true; setTimeout(() => { location.href = P.url + '?criar=' + code; }, 600); }
 let MS = 'home', MSP = 'home';
 const bars = (v, c) => `<span class="bars" style="--c:${c}">${[1,2,3,4,5].map(k => `<i class="${k <= v ? 'on' : ''}"></i>`).join('')}</span>`;
 const lv5 = (v, a, b) => Math.max(1, Math.min(5, Math.round(1 + 4 * (v - a) / (b - a))));
@@ -5548,7 +5581,7 @@ function renderMenu(){
   const me = POKE[CFG.sp], img = IMG[CFG.sp] ? IMG[CFG.sp].por : '';
   $('#heroImg').src = $('#miniImg').src = img; $('#heroName').textContent = $('#miniName').textContent = me.n;
   // nome: com conta fica o da conta; sem conta, o que a pessoa digitou (guardado no aparelho)
-  const acc = !!(AUTH.user && AUTH.prof && AUTH.prof.nick); $('#nickEdit').hidden = true;   // nick fixo (v96): troca só pelo Felipe, no banco $('#nick').readOnly = acc && !NICKED;
+  const acc = !!(AUTH.user && AUTH.prof && AUTH.prof.nick); $('#nickEdit').hidden = true; $('#nick').readOnly = acc && !NICKED;   // nick fixo (v96): escolhido ao criar a conta; troca só pelo Felipe, no banco
   if (acc && !NICKED) $('#nick').value = AUTH.prof.nick;
   $('#nickL').textContent = acc ? 'Seu nome (da conta)' : 'Seu nome';
   $('#nick').title = acc ? 'É o nome da sua conta: fica fixo e aparece igual em todo lugar.' : '';
@@ -5560,7 +5593,7 @@ function renderMenu(){
     <div class="mvs">${me.kit.map((id, i) => { const d = SK[id]; return `<div class="mv"><span>${d.ic}</span><b>${d.n}<span class="kb">${keyName(kk[i])}</span>${i === 0 ? ' <small style="color:var(--gas)">· já começa com</small>' : d.ult ? ' <small style="color:var(--gold)">· especial</small>' : ''}</b><small>${d.desc}</small></div>`; }).join('')}</div>`;
   // partida
   const cl = isClient();
-  $('#cfgShop').hidden = !AUTH.ok; $('#endShop').hidden = !AUTH.ok;   // loja de visuais também dentro da sala e no fim da partida
+  $('#cfgShop').hidden = $('#homeShop').hidden = !AUTH.ok; $('#shopBnT').textContent = AUTH.user ? `Você tem 🪙 ${AUTH.prof ? AUTH.prof.coins : 0} moedas. Deixe seu Pokémon único: brilhos, auras e muito mais.` : 'Deixe seu Pokémon único. Crie uma conta e junte moedas jogando.'; $('#endShop').hidden = !AUTH.ok;   // loja de visuais também dentro da sala e no fim da partida
   $('#cfgT').textContent = NET.on ? (NET.host ? 'Sua sala' : NET.hostNick ? 'Sala de ' + NET.hostNick : 'Sala ' + NET.code) : 'Contra bots · ' + gameOf(CFG.cat || 'nv')[1];
   $('#cfgBack').textContent = NET.on ? '‹ Sair da sala' : '‹ Voltar';
   $('#cfgRows').hidden = cl;
@@ -5575,9 +5608,11 @@ function renderMenu(){
   $('#livesRow').hidden = tmCat() || pqCat(); $('#nfmt').parentElement.hidden = pqCat();   // Polícia e Ladrão: sem vidas e sem times fixos (o papel troca a cada rodada)   // Fisgada: quem cai volta, não tem vidas
   $('#nlives').innerHTML = [1,3,5].map(n => `<button class="chip" data-nl="${n}" aria-pressed="${n === CFG.lives}">${n}</button>`).join('');
   { const GM = gameOf(CFG.cat); coversTry();
-    $('#games').innerHTML = GAMES.map(([k, n, h]) => `<button class="game" data-game="${k}" aria-pressed="${GM[0] === k}"><img data-cov="${k}" src="${COVER[k] || ''}" alt="">${k === 'da' || k === 'qm' ? '<span class="nw">NOVO</span>' : ''}<b>${n}</b><small>${h}</small></button>`).join('') + `<button class="game" data-ditto="1"><img src="${DITCOVER}" alt=""><span class="nw">NOVO</span><b>🟣 Tem um Ditto Entre Nós</b><small id="ditMsg">De 4 a 10. Faça tarefas, apague o fogo e descubra quem é o Ditto disfarçado</small></button><button class="game" data-rat="1"><img src="${RATCOVER}" alt=""><b>🐭 Corre, Rattata!</b><small id="ratMsg">Atravesse a pista com até 8 amigos, desviando de tudo. Quem cai é salvo por quem encostar.</small></button>`;
-    $('#soloSub').textContent = GM[1] + ' · sozinho, na hora que quiser'; $('#howT').textContent = '❓ Como jogar ' + GM[1].replace(/^\S+\s/, ''); $('#howP').textContent = GM[4];
-    $('#ngame').innerHTML = GAMES.map(([k, n, h]) => `<button class="chip" data-game="${k}" aria-pressed="${GM[0] === k}" title="${h}">${n}</button>`).join('') + `<small style="color:var(--dim);font-weight:700;width:100%">${MODES.find(M => M[0] === CFG.cat)[2]}</small>`;
+    const P = NET.on ? null : PAGS[CFG.pag], card = ([k, n, h, img, nw], on, at) => `<button class="game" ${at} aria-pressed="${on}"><img ${img ? '' : `data-cov="${k}"`} src="${img || COVER[k] || ''}" alt="">${nw ? '<span class="nw">NOVO</span>' : ''}<b>${n}</b><small>${h}</small></button>`;
+    const todos = at => GAMES.map(([k, n, h]) => card([k, n, h, '', k === 'da' || k === 'qm'], !P && GM[0] === k, `data-${at}="${k}"`)).concat(Object.entries(PAGS).map(([k, q]) => card([k, q.n, q.h, q.img, 1], CFG.pag === k && !!P, `data-${at}="${k}"`))).join('');
+    $('#games').innerHTML = todos('game'); if (!$('#gameOv').hidden) $('#gamePick').innerHTML = todos('pick');
+    const nome = P ? P.n : GM[1]; $('#soloSub').textContent = nome + ' · sozinho, na hora que quiser'; $('#howT').textContent = '❓ Como jogar ' + nome.replace(/^\S+\s/, ''); $('#howP').textContent = P ? P.how : GM[4];
+    $('#ngame').innerHTML = gameNow(CFG.cat, true);
     $('#catRow').hidden = GM[3].length < 2;
     $('#ncat').innerHTML = MODES.filter(M => GM[3].includes(M[0])).map(([k, n, h]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === CFG.cat}" title="${h}">${n}</button>`).join(''); }
   const pool = modePool(); if (CFG.map !== 'rand' && !pool.includes(CFG.map)) CFG.map = pool.length > 1 ? 'rand' : pool[0];
@@ -5593,9 +5628,10 @@ function renderMenu(){
 }
 $('#menu').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.ditto){ if (NET.on){ $('#ditMsg').textContent = 'Você está numa sala. Saia dela para abrir este jogo.'; return; } location.href = 'ditto.html'; return; }
-  if (b.dataset.rat){ if (NET.on){ $('#ratMsg').textContent = 'Você está numa sala. Saia dela para abrir este jogo.'; return; } location.href = 'corre-rattata.html'; return; }
+  if (b.dataset.alt) return gamePicker();
+  if ((b.dataset.go === 'solo' || b.dataset.go === 'online') && PAGS[CFG.pag]){ if (b.dataset.go === 'online' && !cleanNick($('#nick').value)) return menuScreen('online'); store.set('nt-nick', cleanNick($('#nick').value)); return goPag(CFG.pag, b.dataset.go); }
   if (b.dataset.go) return menuScreen(b.dataset.go);
+  if (b.dataset.pgs && PAGS[b.dataset.pgs]){ store.set('nt-nick', cleanNick($('#nick').value)); location.href = PAGS[b.dataset.pgs].url + '?sala=' + b.dataset.room; return; }
   if (b.dataset.room) return roomPick(b.dataset.room, b.dataset.lock === '1');
   if (b.dataset.rref) return roomsRefresh();
   if (b.dataset.shop) return openSkins();
@@ -5612,9 +5648,11 @@ $('#menu').addEventListener('click', e => {
   if (b.dataset.tm != null){ NET.tm = +b.dataset.tm; if (isClient()){ netSend({ t:'tm', tm:NET.tm }); b.parentNode.querySelectorAll('[data-tm]').forEach(x => x.setAttribute('aria-pressed', x === b)); } else if (NET.on) netLobby(); return; }
   if (b.dataset.rk){ CFG.ranked = CFG.ranked === false; store.set('nt-cfg', CFG); netLobby(); return; }
   if (b.dataset.fm) CFG.fmt = +b.dataset.fm;
-  if (b.dataset.game){ const g = GAMES.find(x => x[0] === b.dataset.game); if (g && !g[3].includes(CFG.cat)){ CFG.cat = g[3][0]; fmtFix(); CFG.map = modePool().length > 1 ? 'rand' : modePool()[0]; } }
+  if (b.dataset.game){ if (PAGS[b.dataset.game]) CFG.pag = b.dataset.game; else setGame(b.dataset.game); }
   store.set('nt-cfg', CFG); renderMenu(); if (NET.on && NET.host && G.phase === 'menu') netLobby();
 });
+$('#gamePick').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; const k = b.dataset.pick; if (PAGS[k]){ if (!NET.on){ CFG.pag = k; store.set('nt-cfg', CFG); return goPag(k, 'solo'); } return goPag(k); }
+  setGame(k); $('#gameOv').hidden = true; store.set('nt-cfg', CFG); renderMenu(); if (NET.on && NET.host && G.phase === 'menu') netLobby(); });
 $('#roomIn').addEventListener('keydown', e => { if (e.key === 'Enter') netJoin(); });
 // trocar o nome da conta (o "Host" do Felipe veio do campo de sala antigo)
 let NICKED = false;
@@ -5686,7 +5724,7 @@ async function initAuth(){
   renderAcc();
 }
 async function loadProfile(){
-  if (!AUTH.user){ AUTH.prof = null; $('#nick').value = store.get('nt-pick') || store.get('nt-nick') || ''; renderAcc(); loadSkins(); renderMenu(); return; }
+  store.set('nt-acc', AUTH.user ? 1 : 0); if (!AUTH.user){ AUTH.prof = null; $('#nick').value = store.get('nt-pick') || store.get('nt-nick') || ''; renderAcc(); loadSkins(); renderMenu(); return; }
   let { data } = await AUTH.sb.from('pi_profiles').select('nick,coins').eq('id', AUTH.user.id).maybeSingle();
   if (!data){ const nick = cleanNick(store.get('nt-pendnick')) || cleanNick($('#nick').value) || cleanNick((AUTH.user.email || 'jogador').split('@')[0]) || 'Jogador';
     let nk = nick; for (let q = 0; q < 4; q++){ const { error } = await AUTH.sb.from('pi_profiles').insert({ id:AUTH.user.id, nick:nk }); if (!error || error.code !== '23505') break; nk = nick.slice(0, 10) + Math.floor(10 + Math.random() * 90); }   // nome já pego (dois criando ao mesmo tempo): ganha um número
@@ -5697,8 +5735,8 @@ const authErr = m => /Invalid login/i.test(m) ? 'E-mail ou senha errados.' : /no
 function renderAcc(){
   const row = $('#accRow'); if (!row) return; row.hidden = !AUTH.ok; if (!AUTH.ok) return;
   $('#accBox').innerHTML = AUTH.user
-    ? `<small>🪙 ${AUTH.prof ? AUTH.prof.coins : 0} moedas</small><button class="ghost" id="accShop">🛍 Loja</button><button class="ghost" id="accRiv">📊 Rixas</button><button class="ghost" id="accOut">Sair</button>`
-    : `<button class="ghost" id="accOpen">👤 Entrar ou criar conta</button><button class="ghost" id="accShop">🛍 Loja</button>`;
+    ? `<small>🪙 ${AUTH.prof ? AUTH.prof.coins : 0} moedas</small><button class="ghost" id="accRiv">📊 Rixas</button><button class="ghost" id="accOut">Sair</button>`
+    : `<button class="ghost" id="accOpen">👤 Entrar ou criar conta</button>`;
 }
 // tela de conta: entrar / criar / esqueci a senha / nova senha
 let accMode = 'in';
@@ -5918,7 +5956,7 @@ function netLobby(){
   renderLobby(list); roomsTrack();
 }
 function renderLobby(list){
-  lobbyMsg(`<span class="lbl">Código da sala</span><span class="code">${NET.code}</span><small style="color:var(--dim)">${NET.host ? 'Passe o código para os amigos (a sala também aparece na lista de salas abertas). Deixe esta tela aberta: no celular, se trocar de app, a sala some.' : 'Você entrou. Esperando o anfitrião começar…'}</small><span class="lbl" style="margin-top:4px">Jogadores · ${list.length} de ${['da','qm'].includes(NET.host ? CFG.cat : NET.cat) ? 10 : 8}</span>` +
+  lobbyMsg((NET.host ? '' : gameNow(NET.cat || 'nv')) + `<span class="lbl">Código da sala</span><span class="code">${NET.code}</span><small style="color:var(--dim)">${NET.host ? 'Passe o código para os amigos (a sala também aparece na lista de salas abertas). Deixe esta tela aberta: no celular, se trocar de app, a sala some.' : 'Você entrou. Esperando o anfitrião começar…'}</small><span class="lbl" style="margin-top:4px">Jogadores · ${list.length} de ${['da','qm'].includes(NET.host ? CFG.cat : NET.cat) ? 10 : 8}</span>` +
     list.map(p => `<span class="pl"><img src="${IMG[p.sp] ? IMG[p.sp].por : ''}" alt="">${p.nick} · ${POKE[p.sp].n}${p.ac ? ' <span title="tem conta: conta na ranqueada">✔</span>' : ''}${NET.fm ? ` · <b style="color:${p.tm >= 0 ? TEAMCOL[p.tm][0] : 'var(--dim)'}">${p.tm >= 0 ? TEAMNAME[p.tm] : 'automático'}</b>` : ''}</span>`).join('') +
     `<span class="row" style="gap:6px"><span class="lbl">Ranqueada</span>${NET.host ? `<button class="chip" data-rk="1" aria-pressed="${NET.rk}">${NET.rk ? 'Sim' : 'Não'}</button>` : `<b>${NET.rk ? 'Sim' : 'Não'}</b>`}<small style="color:var(--dim)">conta para as rixas quem tem conta (✔)</small></span>` +
     (NET.host ? `<span class="row" style="gap:6px"><span class="lbl">Quem entra</span><button class="chip" data-pv="0" aria-pressed="${!NET.pwOn}">Qualquer um</button><button class="chip" data-pv="1" aria-pressed="${!!NET.pwOn}">🔒 Com senha</button>${NET.pwOn ? `<input id="lobbyPw" placeholder="escolha a senha" maxlength="12" autocomplete="off" value="${(NET.pw || '').replace(/[<>&"'`]/g, '')}">` : ''}<small style="color:var(--dim)">${NET.pwOn ? 'a sala aparece na lista com 🔒' : 'a sala aparece na lista de salas abertas'}</small></span>` : '') +
@@ -6045,7 +6083,7 @@ function roomsTrack(){
   if (!ROOMS.on) return;
   const host = NET.on && NET.host && NET.peer && !NET.peer.destroyed && NET.peer.open;
   // o servidor só manda a lista para quem também se anuncia: quem está olhando entra como "procurando"
-  const info = host ? { v:roomsVer(), t:roomsTipo(), code:NET.code, nick:NET.nick, sp:CFG.sp, n:1 + NET.peers.length + (NET.wait || []).length, ph:G.phase === 'menu' ? 0 : 1, map:CFG.cat === 'ph' ? 'ph' : CFG.map, lock:roomLocked() ? 1 : 0 } : !NET.on && MS === 'online' && G.phase === 'menu' ? { look:1 } : null;
+  const info = host ? { v:roomsVer(), t:roomsTipo(), code:NET.code, nick:NET.nick, sp:CFG.sp, n:1 + NET.peers.length + (NET.wait || []).length, ph:G.phase === 'menu' ? 0 : 1, map:CFG.cat === 'ph' ? 'ph' : CFG.map, c:CFG.cat, mx:dbCat() ? 10 : 8, fm:fmtCfg(), lock:roomLocked() ? 1 : 0 } : !NET.on && MS === 'online' && G.phase === 'menu' ? { look:1 } : null;
   const sig = JSON.stringify(info); if (sig === ROOMS.sig) return; ROOMS.sig = sig;
   try { if (info) ROOMS.ch.track(info); else ROOMS.ch.untrack(); } catch(e){}
 }
@@ -6076,10 +6114,11 @@ $('#bgmB').onclick = () => { BGM.mute = !BGM.mute; if (!BGM.mute && BGM.vol <= 0
 $('#bgmV').oninput = e => { BGM.vol = +e.target.value / 100; BGM.mute = BGM.vol <= 0; store.set('nt-bgmv', BGM.vol); store.set('nt-bgmm', BGM.mute); bgmUI(); };
 const roomLocked = () => !!(NET.pwOn && NET.pw);
 const verNum = x => +(String(x || '').replace(/\D/g, '') || 0);
-const roomsTipo = () => /\/teste\//.test(location.pathname) ? 'teste' : 'site';   // o link de teste e o site dos amigos não se misturam
+const roomsTipo = () => /\/teste\//.test(location.pathname) ? 'teste' : /\/natal\//.test(location.pathname) ? 'natal' : /^(localhost|127\.)/.test(location.hostname) ? 'local' : 'site';   // o link de teste e o site dos amigos não se misturam
 // aba que volta do segundo plano: confere se o canal caiu e se anuncia de novo
 document.addEventListener('visibilitychange', () => { if (document.hidden || !ROOMS.ch) return; if (ROOMS.ch.state !== 'joined'){ try { AUTH.sb.removeChannel(ROOMS.ch); } catch(e){} ROOMS.ch = null; ROOMS.on = false; } ROOMS.sig = ''; roomsTrack(); });
 const MAPN = { rand:'mapa sorteado', sq:'Quadrado', rd:'Redondo', vt:'Voltorbs', fl:'Floresta', pt:'Navios', ab:'Abordagem', gb:'Grande Batalha', ar:'Arquipélago', pn:'Pântano', sn:'Snorlax', ap:'Portais do Abra', gg:'Gangorra', fg:'Fisgada', pq:'Polícia e Ladrão', ph:'Pique-Esconde', da:'Duelo de Aura', qm:'Queimada' };
+const cleanNick2 = v => String(v || '').replace(/[<>&"'`\\]/g, '').slice(0, 40);
 function renderRooms(){
   const box = $('#roomsBox'); if (!box) return;
   if (!AUTH.ok){ box.hidden = true; return; } box.hidden = false;
@@ -6088,11 +6127,13 @@ function renderRooms(){
   if (ROOMS.nova){ $('#roomsSt').innerHTML = `<button class="go" data-reload="1" style="font-size:13px;padding:5px 12px">Versão nova (${ROOMS.nova}): atualizar o jogo</button>`; }
   else $('#roomsSt').textContent = !ROOMS.on ? 'procurando…' : lk ? `👀 ${lk} ${lk > 1 ? 'pessoas procurando' : 'pessoa procurando'} sala` : '';
   $('#roomList').innerHTML = !ROOMS.on ? '<div class="rempty">Procurando salas…</div>' : !L.length ? `<div class="rempty">Ninguém criou sala agora.<br>${lk ? 'Tem gente procurando: crie a sua e eles veem aqui na hora!' : 'Crie a sua: ela aparece aqui para todo mundo que abrir o jogo.'}</div>` :
-    L.map(r => { const old = r.v !== roomsVer(), mx = isDb(r.map) ? 10 : 8, full = r.n >= mx, sp = POKE[r.sp] ? r.sp : 6, nick = cleanNick(r.nick) || 'Alguém';
+    L.map(r => { const old = r.v !== roomsVer() && !PAGS[r.g], mx = isDb(r.map) ? 10 : 8, full = r.n >= mx, sp = POKE[r.sp] ? r.sp : 6, nick = cleanNick(r.nick) || 'Alguém';
       if (old) return `<div class="rm"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt=""><b>${r.lock ? '🔒 ' : ''}Sala de ${nick}</b><small><span class="st">● versão diferente do jogo</span> · ${verNum(r.v) > verNum(roomsVer()) ? 'aperte F5 para atualizar o seu jogo e entrar' : 'peça para ' + nick + ' apertar F5 e criar a sala de novo'}</small><button class="ghost" disabled>${verNum(r.v) > verNum(roomsVer()) ? 'Aperte F5' : 'Versão antiga'}</button></div>`;
-      return `<div class="rm"><img src="${IMG[sp] ? IMG[sp].por : ''}" alt=""><b>${r.lock ? '🔒 ' : ''}Sala de ${nick}</b>
-        <small><span class="st ${r.ph ? 'play' : ''}">${r.ph ? '● jogando agora' : '● esperando gente'}</span> · ${Math.min(mx, r.n | 0)} de ${mx} · ${MAPN[r.map] || 'mapa sorteado'}</small>
-        <button class="${r.ph ? 'ghost' : 'go'}" style="${r.ph ? '' : 'font-size:17px;padding:8px 16px'}" data-room="${r.code}" data-lock="${r.lock ? 1 : 0}" ${full ? 'disabled' : ''}>${full ? 'Cheia' : r.ph ? 'Entrar na fila' : 'Entrar'}</button></div>`; }).join('');
+      const pg = PAGS[r.g], gm = pg ? null : gameOf(r.c || modeOf(r.map) || 'nv'), M2 = Math.max(2, Math.min(10, r.mx | 0 || mx)), n = Math.min(M2, r.n | 0), cheia = n >= M2;
+      const jogo = pg ? pg.n : gm[1], onde = pg ? cleanNick2(r.det) : r.map === 'rand' || !MAPN[r.map] ? 'mapa sorteado' : gm[3].includes(r.map) || gm[1].includes(MAPN[r.map]) ? '' : 'mapa ' + MAPN[r.map];
+      return `<div class="rm rg"><img ${pg ? `src="${pg.img}"` : `data-cov="${gm[0]}" src="${COVER[gm[0]] || ''}"`} alt=""><span class="ri"><b>${jogo}</b><span class="rs">${r.lock ? '🔒 ' : ''}Sala de <u>${nick}</u>${onde ? ' · ' + onde : ''}${r.fm ? ` · ${r.fm}v${r.fm}` : ''}</span>
+        <span class="bon">${Array.from({ length:M2 }, (_, i) => `<i class="${i < n ? 'c' : ''}"></i>`).join('')}<small>${n} de ${M2}</small><small class="st ${r.ph ? 'play' : ''}">${r.ph ? '● jogando agora' : '● esperando gente'}</small></span></span>
+        <button class="${r.ph ? 'ghost' : 'go'}" ${pg ? `data-pgs="${r.g}"` : ''} data-room="${r.code}" data-lock="${r.lock ? 1 : 0}" ${cheia ? 'disabled' : ''}>${cheia ? 'Cheia' : r.ph ? 'Entrar na fila' : 'Entrar'}</button></div>`; }).join('');
 }
 function roomPick(code, lock){
   $('#roomIn').value = code; $('#onMsg').hidden = true;
@@ -6107,6 +6148,7 @@ function netSend(m){ if (NET.conn && NET.conn.open) NET.conn.send(m); }
 function netLeave(){ try { NET.peer && NET.peer.destroy(); } catch(e){} Object.assign(NET, { on:false, host:false, conn:null, peers:[], wait:[], pw:'', pwOn:false, peer:null, hostNick:'' }); roomsTrack(); waitInfo(); $('#lobby').hidden = true; $('#play').hidden = false; $('#mkRoom').disabled = $('#joinRoom').disabled = false; }
 function netClientRecv(m){
   if (m.t === 'lobby'){ NET.fm = m.fm || 0; NET.rk = !!m.rk; NET.cat = m.cat || 'nv'; const hn = m.list && m.list[0] && cleanNick(m.list[0].nick); if (hn && hn !== NET.hostNick){ NET.hostNick = hn; renderMenu(); } renderLobby(m.list); return; }
+  if (m.t === 'goto'){ const P = PAGS[m.g]; if (!P || !/^[A-Z]{4}$/.test(m.code || '')) return; store.set('nt-nick', cleanNick(NET.nick) || cleanNick($('#nick').value)); lobbyMsg('O líder mudou para ' + P.n + '. Indo junto…'); setTimeout(() => { location.href = P.url + '?sala=' + m.code + '&auto=1'; }, 700); return; }
   if (m.t === 'tolobby'){ goMenu(); banner('', ''); return; }
   if (m.t === 'full'){ onlineErr(m.why, m.pw); return; }
   if (m.t === 'wait'){ NET.hostNick = cleanNick(m.host) || ''; renderMenu(); $('#play').hidden = true; $('#mkRoom').disabled = $('#joinRoom').disabled = true;
