@@ -2,14 +2,27 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Corre, Rattata! · prévia</title>
+<title>Corre, Rattata! · Poke Impact</title>
 <style>
 :root{ --bg:#150f1c; --pn:#231a2e; --bd:#3b2d4a; --tx:#f1eaf7; --dim:#a596b5; --ok:#9be36a; --bad:#ff6a3d; }
 *{ box-sizing:border-box }
 html,body{ margin:0; height:100%; background:var(--bg); color:var(--tx); font-family:Nunito,system-ui,'Segoe UI',sans-serif; overflow:hidden; user-select:none }
-canvas{ display:block }
+canvas{ display:block; touch-action:none }
+input{ background:#1a1323; border:1px solid var(--bd); color:var(--tx); border-radius:10px; padding:11px 12px; font:inherit; font-size:16px; min-width:0 }
+button:disabled{ opacity:.45; cursor:default }
+#pz{ position:fixed; right:12px; top:8px; z-index:6; width:40px; height:36px; border-radius:10px; border:1px solid var(--bd); background:rgba(35,26,46,.9); color:var(--tx); font-size:16px; cursor:pointer }
+.online{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px }
+.box{ border:1px solid var(--bd); border-radius:12px; padding:12px; background:#1a1323; display:flex; flex-direction:column; gap:8px }
+.box small{ color:var(--dim); line-height:1.35 }
+.box .rw{ display:flex; gap:8px } .box .rw input{ flex:1; width:100%; text-transform:uppercase; letter-spacing:3px; font-weight:800 }
+.b2{ padding:11px 14px; border-radius:10px; border:0; background:var(--ok); color:#150f1c; font:inherit; font-weight:800; font-size:15px; cursor:pointer }
+.b3{ padding:9px 13px; border-radius:10px; border:1px solid var(--bd); background:#231a2e; color:var(--tx); font:inherit; font-size:14px; cursor:pointer }
+.code{ font-size:34px; font-weight:900; letter-spacing:8px; color:var(--ok) }
+.pls{ display:flex; flex-wrap:wrap; gap:6px } .pls span{ border:1px solid var(--bd); border-left:4px solid var(--c); border-radius:9px; padding:5px 10px; background:#231a2e; font-size:14px }
+#msg{ color:#ffd23d; font-size:14px; min-height:1.2em; margin-top:6px }
+.back{ color:var(--dim); text-decoration:none; font-size:14px } .back:hover{ color:var(--tx) }
 .hide{ display:none !important }
 #prog{ gap:2px; position:fixed; left:50%; top:10px; transform:translateX(-50%); width:min(940px,62vw); height:30px; display:flex; gap:3px; z-index:5 }
 #prog .sg{ position:relative; flex:var(--f); background:rgba(35,26,46,.85); border:1px solid var(--bd); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:13px; overflow:hidden }
@@ -57,6 +70,13 @@ table.res{ width:100%; border-collapse:collapse; margin-top:10px; font-size:14px
 table.res td,table.res th{ padding:6px 8px; border-bottom:1px solid var(--bd); text-align:left }
 table.res th{ color:var(--dim); font-weight:600 }
 .tag{ display:inline-block; font-size:12px; color:#150f1c; background:#ffd23d; border-radius:6px; padding:1px 7px; font-weight:800; margin-left:6px; vertical-align:middle }
+@media (max-width:640px){ .online{ grid-template-columns:1fr } }
+@media (max-width:900px), (max-height:480px){
+  #prog{ left:8px; right:58px; width:auto; transform:none; top:8px; height:22px; gap:1px } #prog .sg{ font-size:10px; border-radius:4px }
+  #info{ top:36px; left:8px; padding:4px 8px; font-size:12px; min-width:0 } #info b{ font-size:12px } #info small{ display:none }
+  #list{ top:50px; right:8px; gap:3px } #list .pc{ min-width:0; padding:2px 7px; font-size:11px } #list .pc img, #list .pc .nm small{ display:none }
+  #feed{ top:78px; left:8px; font-size:11px } #banner b{ font-size:20px } #banner small{ font-size:13px } #banner{ width:92vw } #hint{ display:none }
+  .card{ padding:14px } }
 </style>
 </head>
 <body>
@@ -68,16 +88,30 @@ table.res th{ color:var(--dim); font-weight:600 }
 <div id="banner" style="opacity:0"></div>
 <div id="hint" class="hide">WASD / setas ou clique para correr · encoste num fantasminha para reviver · ESC pausa</div>
 
+<button id="pz" class="hide" title="Pausa (ESC)">⏸</button>
+
 <div id="menu" class="ov">
   <div class="card">
-    <h2>🐭 Corre, Rattata! <span class="tag">PRÉVIA</span></h2>
-    <p>Todo mundo é um Rattata. O objetivo é atravessar a pista da <b>largada</b> até a <b>chegada</b>. Cada trecho tem um Pokémon diferente atrapalhando.</p>
-    <p>Quem é atingido vira um <b>fantasminha</b> parado no lugar. Um amigo que encostar nele faz ele reviver. Se todo mundo cair, o time volta para a última <b>bandeira</b>.</p>
-    <span class="lbl">Começar no trecho (para testar um trecho direto)</span>
-    <div class="trs" id="trs"></div>
-    <span class="lbl">Amigos bots correndo junto</span>
+    <a class="back" href="index.html">‹ Voltar ao Poke Impact</a>
+    <h2>🐭 Corre, Rattata!</h2>
+    <p>Todo mundo é um Rattata. Atravessem a pista da <b>largada</b> até a <b>chegada</b>, desviando dos Pokémon. Quem é atingido vira um <b>fantasminha</b>: um amigo que encostar nele faz ele voltar. Se todo mundo cair, o time volta para a última <b>bandeira</b>.</p>
+    <div id="onBox">
+      <span class="lbl">Seu nome</span>
+      <input id="nick" maxlength="12" autocomplete="off" placeholder="Digite seu nome" style="width:100%">
+      <span class="lbl">Jogar com amigos (até 8)</span>
+      <div class="online">
+        <div class="box"><button class="b2" id="mkRoom">Criar sala</button><small>Você recebe um código e um link para mandar aos amigos.</small></div>
+        <div class="box"><div class="rw"><input id="roomIn" maxlength="4" autocomplete="off" placeholder="CÓDIGO"><button class="b2" id="joinRoom">Entrar</button></div><small>Digite o código que o seu amigo mandou.</small></div>
+      </div>
+    </div>
+    <div id="lobby" class="hide"></div>
+    <div id="msg"></div>
+    <div id="optBox">
+    <span class="lbl" id="botL">Bots correndo junto</span>
     <div class="chips" id="nbots"></div>
     <button class="go" id="goBtn">Correr! 🐭</button>
+    <details id="trsD"><summary class="lbl" style="cursor:pointer">🚩 Começar em outro trecho: <b id="trN"></b></summary><div class="trs" id="trs"></div></details>
+    </div>
   </div>
 </div>
 
@@ -87,8 +121,8 @@ table.res th{ color:var(--dim); font-weight:600 }
     <h2>⏸ Pausa</h2>
     <div class="row2" style="flex-direction:column">
       <button class="pri" data-act="resume">Voltar a correr</button>
-      <button data-act="restart">Recomeçar do trecho escolhido</button>
-      <button data-act="menu">Menu da prévia</button>
+      <button data-act="restart" class="hostOnly">Recomeçar do trecho escolhido</button>
+      <button data-act="menu">Sair da corrida</button>
     </div>
   </div>
 </div>
@@ -100,8 +134,8 @@ table.res th{ color:var(--dim); font-weight:600 }
     <p id="resP"></p>
     <table class="res" id="resTb"></table>
     <div class="row2">
-      <button class="pri" data-act="restart">Correr de novo</button>
-      <button data-act="menu">Menu da prévia</button>
+      <button class="pri hostOnly" data-act="restart">Correr de novo</button>
+      <button data-act="menu">Voltar ao menu</button>
     </div>
   </div>
 </div>
@@ -110,6 +144,12 @@ table.res th{ color:var(--dim); font-weight:600 }
 <script>
 'use strict';
 const $ = s => document.querySelector(s);
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+const NET = { on:false, host:false, peer:null, conn:null, peers:[], ev:[], code:'', nick:'', sendT:0 };
+const isClient = () => NET.on && !NET.host;
+const r2 = v => Math.round(v * 100) / 100;
+const cleanNick = v => String(v || '').replace(/[<>&"'`\\]/g, '').trim().slice(0, 12);
+const DEV = (() => { let d = sessionStorage.getItem('rt-dev'); if (!d){ d = Math.random().toString(36).slice(2, 12); try { sessionStorage.setItem('rt-dev', d); } catch(e){} } return d; })();   // reconhece quem caiu e voltou
 const cv = $('#cv'), cx = cv.getContext('2d');
 let VW = 0, VH = 0, DPR = 1, T = 40;
 const cam = { x:0, y:0 };
@@ -122,7 +162,7 @@ function resize(){
   DPR = Math.min(2, devicePixelRatio || 1); VW = innerWidth; VH = innerHeight;
   cv.width = VW * DPR; cv.height = VH * DPR; cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
   fogC.width = VW; fogC.height = VH;
-  T = Math.max(30, Math.min(46, VH / 16));
+  T = Math.min(46, Math.max(30, VH / 16), Math.max(24, VW / 14));
 }
 addEventListener('resize', resize); resize();
 
@@ -277,7 +317,7 @@ HZ.campo = {
     else if (m.st === 1){ m.f -= dt; if (m.f <= 0) this.boom(s, m); }
     else { m.f -= dt; if (m.f <= 0){ m.st = m.st === 2 ? 3 : 0; m.f = m.st === 3 ? 3 : 0; } } } },
   boom(s, m){ m.st = 2; m.f = .35; const r = this.blast(m), [x, y] = toW(s, m.a, m.b);
-    burst(x, y, '#ffe27a', 22, 6); ring(x, y, r, '#fff2b0');
+    emit({ k:'boom', x:r2(x), y:r2(y), r });
     for (const u of G.units){ if (!u.alive) continue; const [a, b] = toL(s, u.x, u.y); if (Math.hypot(a - m.a, b - m.b) < r + R * .5) die(u, 'explodiu num ' + (m.big ? 'Electrode' : 'Voltorb')); }
     for (const o of s.mines) if (o.st === 0 && Math.hypot(o.a - m.a, o.b - m.b) < r + .3){ o.st = 1; o.f = .22; } },
   kill(){ return false; },
@@ -447,39 +487,52 @@ HZ.rhyhorn = {
 };
 
 /* ---------- partida ---------- */
-const COLS = ['#9be36a', '#ff6a3d', '#5ab0ff', '#ffd23d'], NAMES = ['Você', 'Ratão', 'Ratinha', 'Roedor'];
+const COLS = ['#9be36a', '#ff6a3d', '#5ab0ff', '#ffd23d', '#ff8fd0', '#b48cff', '#4fe0d0', '#f1eaf7'], BOTN = ['Ratão', 'Ratinha', 'Roedor', 'Dentuço', 'Queijinho', 'Bigode', 'Ligeirinha'];
 const CFG = { start:0, bots:3 };
 let G = { phase:'menu', t:0, units:[], me:null };
 const KEYS = new Set();
-function newRun(){
+const mkUnit = (o, i) => ({ name:o.name, dev:o.dev || '', col:COLS[i % 8], bot:!!o.bot, net:!!o.net, skill:[1, .985, .975, .965][i % 4], x:0, y:0, tx:0, ty:0, vx:0, vy:0, ix:0, iy:0, face:Math.PI / 2, alive:true, inv:1, cp:CFG.start, saves:0, falls:0, think:0, tgt:null, rnd:hash(i * 9.1 + 1), ep:1 });
+// lista de quem corre: eu, os amigos conectados e os bots
+function roster(){ const L = [{ name:NET.on ? NET.nick : 'Você', dev:DEV }]; if (NET.on) for (const c of NET.peers) L.push({ name:c.nick, dev:c.dev, net:1, c });
+  for (let i = 0; i < CFG.bots && L.length < 8; i++) L.push({ name:BOTN[i], bot:1 }); return L; }
+function startRun(list, me, run){
   build();
-  G = { phase:'play', t:0, clock:0, units:[], me:null, falls:0, wipes:0, wipe:0, cp:CFG.start, parts:[], texts:[], feed:[], curSeg:-1, bannerT:0 };
-  for (let i = 0; i <= CFG.bots; i++){ const u = { name:NAMES[i], col:COLS[i], bot:i > 0, skill:[1, .985, .975, .965][i], x:0, y:0, vx:0, vy:0, ix:0, iy:0, face:Math.PI / 2, alive:true, inv:1, cp:CFG.start, saves:0, falls:0, think:0, tgt:null, seg:-1, rnd:hash(i * 9.1) };
-    G.units.push(u); }
-  G.me = G.units[0]; spawnAt(CFG.start);
-  for (const s of SEGS) keysOf(s).forEach(k => HZ[k].reset && HZ[k].reset(s));
-  G.t = CFG.start ? 0 : 0;
+  G = { phase:'play', run, t:0, clock:0, units:list.map(mkUnit), me:null, falls:0, wipes:0, wipe:0, cp:CFG.start, parts:[], texts:[], feed:[], curSeg:-1, bannerT:0 };
+  G.me = G.units[me]; spawnAt(CFG.start); resetHz();
   cam.x = G.me.x; cam.y = G.me.y;
-  buildProg(); show('#prog,#info,#list,#hint');
+  $('#feed').innerHTML = ''; hide('#menu,#res,#pause'); buildProg(); show('#prog,#info,#list,#hint,#pz');
 }
-function spawnAt(k){
-  const s = SEGS[Math.min(k, SEGS.length - 1)];   // a clareira k fica logo antes do trecho k (a = -W/2 é o centro dela)
-  G.units.forEach((u, i) => { const off = [[-1.4, -1], [-1.4, 1], [-3, -1], [-3, 1]][i], w = toW(s, off[0], off[1]);
-    u.x = w[0]; u.y = w[1]; u.vx = u.vy = 0; u.alive = true; u.inv = 1.2; u.cp = Math.max(u.cp, k); u.tgt = null; u.face = Math.atan2(s.dy, s.dx); });
-}
+function newRun(){ if (isClient()) return; const L = roster(); startRun(L, 0, Math.random().toString(36).slice(2, 8));
+  L.forEach((o, i) => { if (o.c) o.c.u = G.units[i]; }); netGo(); }
+const resetHz = () => { for (const s of SEGS) keysOf(s).forEach(k => HZ[k].reset && HZ[k].reset(s)); };
+const OFF = [[-1.3, -1], [-1.3, 1], [-2.8, -1], [-2.8, 1], [-4.3, -1], [-4.3, 1], [-2, 0], [-3.6, 0]];
+function place(u, i, k){ const s = SEGS[Math.min(k, SEGS.length - 1)], w = toW(s, OFF[i % 8][0], OFF[i % 8][1]);
+  u.x = u.tx = w[0]; u.y = u.ty = w[1]; u.vx = u.vy = 0; u.alive = true; u.inv = 1.2; u.cp = Math.max(u.cp, k); u.tgt = null; u.face = Math.atan2(s.dy, s.dx); u.ep++; }
+function spawnAt(k){ G.units.forEach((u, i) => place(u, i, k)); }   // a clareira k fica logo antes do trecho k (a = -W/2 é o centro dela)
+// acontecimentos: quem comanda a partida mostra e manda para os outros; cada um vê com o próprio "você"
+function emit(e){ showEv(e); if (NET.on && NET.host) NET.ev.push(e); }
+function showEv(e){ const U = G.units, u = U[e.u], me = u === G.me;
+  if (e.k === 'die'){ if (!u) return; if (!(me && isClient())) burst(e.x, e.y, '#d9d0e6', 12, 3); feed((me ? '💥 Você ' : '💥 ' + u.name + ' ') + e.w + '!'); }
+  else if (e.k === 'rev'){ const b = U[e.b]; if (!u || !b) return; burst(e.x, e.y, '#9be36a', 16, 3.5); G.texts.push({ x:e.x, y:e.y - .8, s:'+1 salvou!', life:1.2, c:'#9be36a' }); feed('💚 ' + (b === G.me ? 'Você salvou ' + u.name : me ? b.name + ' salvou você' : b.name + ' salvou ' + u.name) + '!'); }
+  else if (e.k === 'flag') feed('🚩 Bandeira ' + e.n + ': o time volta daqui se todo mundo cair.');
+  else if (e.k === 'wipe') feed('😵 Todo mundo caiu! Voltando para a bandeira ' + e.n + '…');
+  else if (e.k === 'boom'){ burst(e.x, e.y, '#ffe27a', 22, 6); ring(e.x, e.y, e.r, '#fff2b0'); }
+  else if (e.k === 'txt') feed(e.s); }
 function die(u, why){
   if (!u.alive || u.inv > 0 || G.phase !== 'play') return;
-  u.alive = false; u.falls++; G.falls++; u.vx = u.vy = 0; u.tgt = null; u.deadT = G.t;
-  burst(u.x, u.y, '#d9d0e6', 12, 3);
+  if (isClient()){   // o convidado cai na hora na própria tela e avisa quem comanda
+    if (u !== G.me) return; u.alive = false; u.vx = u.vy = 0; u.tgt = null; burst(u.x, u.y, '#d9d0e6', 12, 3); netSend({ t:'d', r:G.run, ep:u.ep, x:r2(u.x), y:r2(u.y), w:why }); return; }
+  u.alive = false; u.falls++; G.falls++; u.vx = u.vy = 0; u.tgt = null; u.ep++;
+  const x0 = u.x, y0 = u.y;
   // caiu na água/buraco: o fantasminha fica na beirada de onde veio
   const s = segAt(u.x, u.y);
   if (s && HZ[s.k].unsafe){ let [a, b] = toL(s, u.x, u.y); let n = 0; while (HZ[s.k].unsafe(s, a, b) && n++ < 80) a -= .3; [u.x, u.y] = toW(s, a, b); }
-  feed((u === G.me ? '💥 Você ' : '💥 ' + u.name + ' ') + why + '!');
+  u.tx = u.x; u.ty = u.y;
+  emit({ k:'die', u:G.units.indexOf(u), w:why, x:r2(x0), y:r2(y0) });
 }
 function revive(u, by){
-  u.alive = true; u.inv = 1.3; by.saves++; burst(u.x, u.y, '#9be36a', 16, 3.5);
-  G.texts.push({ x:u.x, y:u.y - .8, s:'+1 salvou!', life:1.2, c:'#9be36a' });
-  feed('💚 ' + (by === G.me ? 'Você salvou ' + u.name : u === G.me ? by.name + ' salvou você' : by.name + ' salvou ' + u.name) + '!');
+  u.alive = true; u.inv = 1.3; u.ep++; by.saves++;
+  emit({ k:'rev', u:G.units.indexOf(u), b:G.units.indexOf(by), x:r2(u.x), y:r2(u.y) });
 }
 function stepU(s, ix, iy, dt, t){
   const ice = onIce(s.x, s.y);
@@ -504,7 +557,8 @@ function botThink(u){
   if (u.wT > 0) u.wT -= .11;
   else if (u.stuck > 1.2){ const s = segAt(u.x, u.y) || SEGS[Math.min(padAt(u.x, u.y), SEGS.length - 1)] || SEGS[0], sg = Math.random() < .5 ? 1 : -1; u.wx = s.px * sg; u.wy = s.py * sg; u.wT = .5 + Math.random() * .5; u.stuck = .6; }
   let goal = null, gd = 1e9;
-  for (const o of G.units) if (!o.alive){ const po = prog(o.x, o.y), d = Math.hypot(o.x - u.x, o.y - u.y); if (po > pu - 14 && po < pu + 10 && d < gd){ gd = d; goal = o; } }
+  for (const o of G.units) if (!o.alive && !(u.skip === o && G.t < u.skT)){ const po = prog(o.x, o.y), d = Math.hypot(o.x - u.x, o.y - u.y); if (po > pu - 14 && po < pu + 10 && d < gd){ gd = d; goal = o; } }
+  if (goal){ if (u.gl !== goal){ u.gl = goal; u.gT = G.t; } else if (G.t - u.gT > 7){ u.skip = goal; u.skT = G.t + 10; u.gl = null; goal = null; } } else u.gl = null;   // tentou 7 s e não alcançou: segue a corrida e tenta de novo depois
   const careless = Math.random() > u.skill;   // às vezes o bot se distrai e reage tarde
   let best = OPTS[0], bs = -1e9;
   for (const [ix, iy] of OPTS){
@@ -526,7 +580,11 @@ function botThink(u){
 }
 
 /* ---------- laço ---------- */
+const TOUCH = { id:null, ox:0, oy:0, dx:0, dy:0 };
+const paused = () => !$('#pause').classList.contains('hide');
 function myInput(u){
+  if (paused()) return [0, 0];
+  if (TOUCH.id !== null){ const l = Math.hypot(TOUCH.dx, TOUCH.dy); if (l < 7) return [0, 0]; const k = Math.min(1, l / 34); return [TOUCH.dx / l * k, TOUCH.dy / l * k]; }
   let ix = (KEYS.has('d') || KEYS.has('arrowright') ? 1 : 0) - (KEYS.has('a') || KEYS.has('arrowleft') ? 1 : 0);
   let iy = (KEYS.has('s') || KEYS.has('arrowdown') ? 1 : 0) - (KEYS.has('w') || KEYS.has('arrowup') ? 1 : 0);
   if (ix || iy){ u.tgt = null; const l = Math.hypot(ix, iy); return [ix / l, iy / l]; }
@@ -534,28 +592,15 @@ function myInput(u){
   if (u.tgt){ const dx = u.tgt.x - u.x, dy = u.tgt.y - u.y, d = Math.hypot(dx, dy); if (d < .12){ u.tgt = null; return [0, 0]; } return [dx / d, dy / d]; }
   return [0, 0];
 }
+function follow(u, dt){ const dx = u.tx - u.x, dy = u.ty - u.y, k = Math.min(1, dt * 14); if (Math.hypot(dx, dy) > 3){ u.x = u.tx; u.y = u.ty; } else { u.x += dx * k; u.y += dy * k; } }
+function runMe(u, ix, iy, dt){   // anda e confere se foi atingido; devolve false se caiu
+  stepU(u, ix, iy, dt, G.t); if (ix || iy) u.face = Math.atan2(iy, ix);
+  u.moving = !!(ix || iy) || Math.hypot(u.vx, u.vy) > .6;
+  const hk = u.inv <= 0 && hzKill(u.x, u.y, G.t); if (hk){ die(u, KILLMSG[hk] || 'caiu'); return false; } return true; }
 function update(dt){
   if (G.phase !== 'play') return;
   G.t += dt; G.clock += dt;
-  for (const s of SEGS) for (const k of keysOf(s)) HZ[k].update && HZ[k].update(s, dt, G.t);
-  for (const u of G.units){
-    if (!u.alive) continue;
-    if (u.inv > 0) u.inv -= dt;
-    let ix, iy;
-    if (u.bot){ u.think -= dt; if (u.think <= 0){ botThink(u); u.think = .08 + Math.random() * .06; } ix = u.ix; iy = u.iy; }
-    else [ix, iy] = myInput(u);
-    stepU(u, ix, iy, dt, G.t);
-    if (ix || iy) u.face = Math.atan2(iy, ix);
-    u.moving = !!(ix || iy) || Math.hypot(u.vx, u.vy) > .6;
-    const hk = u.inv <= 0 && hzKill(u.x, u.y, G.t); if (hk){ die(u, KILLMSG[hk] || 'caiu'); continue; }
-    const k = padAt(u.x, u.y); if (k > u.cp){ u.cp = k; if (k > G.cp){ G.cp = k; if (k < PADS.length - 1) feed('🚩 Bandeira ' + k + ': o time volta daqui se todo mundo cair.'); } }
-    if (k === PADS.length - 1){ finish(u); return; }
-  }
-  for (const u of G.units){ if (!u.alive) continue; for (const o of G.units){ if (o.alive || o === u) continue; if (Math.hypot(o.x - u.x, o.y - u.y) < .85) revive(o, u); } }
-  if (!G.units.some(u => u.alive)){
-    if (!G.wipe){ G.wipe = 2; G.wipes++; feed('😵 Todo mundo caiu! Voltando para a bandeira ' + G.cp + '…'); }
-  }
-  if (G.wipe){ G.wipe -= dt; if (G.wipe <= 0){ G.wipe = 0; spawnAt(G.cp); for (const s of SEGS) keysOf(s).forEach(k => HZ[k].reset && HZ[k].reset(s)); } }
+  if (isClient()) clientStep(dt); else if (!hostStep(dt)) return;
   // trecho atual (para a faixa de aviso)
   const ref = G.me.alive ? G.me : G.units.find(u => u.alive) || G.me, s = segAt(ref.x, ref.y);
   if (s && s.i !== G.curSeg){ G.curSeg = s.i; banner(s); }
@@ -563,13 +608,37 @@ function update(dt){
   G.parts = G.parts.filter(p => p.life > 0);
   for (const x of G.texts){ x.y -= dt * .8; x.life -= dt; } G.texts = G.texts.filter(x => x.life > 0);
 }
-function finish(u){
-  G.phase = 'end';
-  const m = Math.floor(G.clock / 60), s = Math.floor(G.clock % 60);
+function hostStep(dt){
+  for (const s of SEGS) for (const k of keysOf(s)) HZ[k].update && HZ[k].update(s, dt, G.t);
+  for (const u of G.units){
+    if (!u.alive) continue;
+    if (u.inv > 0) u.inv -= dt;
+    if (u.net) follow(u, dt);   // amigo: o próprio aparelho dele anda e diz se caiu
+    else { let ix, iy;
+      if (u.bot){ u.think -= dt; if (u.think <= 0){ botThink(u); u.think = .08 + Math.random() * .06; } ix = u.ix; iy = u.iy; }
+      else [ix, iy] = myInput(u);
+      if (!runMe(u, ix, iy, dt)) continue; }
+    const k = padAt(u.x, u.y); if (k > u.cp){ u.cp = k; if (k > G.cp){ G.cp = k; if (k < PADS.length - 1) emit({ k:'flag', n:k }); } }
+    if (k === PADS.length - 1){ finish(G.units.indexOf(u)); return false; }
+  }
+  for (const u of G.units){ if (!u.alive) continue; for (const o of G.units){ if (o.alive || o === u) continue; if (Math.hypot(o.x - u.x, o.y - u.y) < .85) revive(o, u); } }
+  if (!G.units.some(u => u.alive && !u.away) && !G.wipe){ G.wipe = 2; G.wipes++; emit({ k:'wipe', n:G.cp }); }
+  if (G.wipe){ G.wipe -= dt; if (G.wipe <= 0){ G.wipe = 0; spawnAt(G.cp); resetHz(); } }
+  return true;
+}
+function clientStep(dt){ const me = G.me;
+  for (const s of SEGS){ for (const m of s.mines || []) if (m.st) m.f = Math.max(0, m.f - dt); for (const g of s.gh || []) if (g.ta != null){ const k = Math.min(1, dt * 14); g.a += (g.ta - g.a) * k; g.b += (g.tb - g.b) * k; } }
+  for (const u of G.units) if (u !== me){ if (u.inv > 0) u.inv -= dt; follow(u, dt); }
+  if (me.alive){ if (me.inv > 0) me.inv -= dt; const [ix, iy] = myInput(me); runMe(me, ix, iy, dt); }
+}
+function finish(w){ const R = { w, clock:G.clock, falls:G.falls, wipes:G.wipes, start:CFG.start, u:G.units.map(x => [x.saves, x.falls]) }; if (NET.on) netAll({ t:'end', r:G.run, R }); showEnd(R); }
+function showEnd(R){
+  G.phase = 'end'; hide('#pause'); const u = G.units[R.w] || G.me, m = Math.floor(R.clock / 60), s = Math.floor(R.clock % 60);
+  R.u.forEach((a, i) => { const x = G.units[i]; if (x){ x.saves = a[0]; x.falls = a[1]; } });
   $('#resT').textContent = '🏁 ' + (u === G.me ? 'Você chegou!' : u.name + ' chegou!');
-  $('#resP').innerHTML = 'Tempo do time: <b>' + m + ':' + String(s).padStart(2, '0') + '</b> · quedas: <b>' + G.falls + '</b> · vezes que todo mundo caiu: <b>' + G.wipes + '</b>' + (CFG.start ? '<br><small style="color:var(--dim)">Começou no trecho ' + (CFG.start + 1) + '.</small>' : '');
+  $('#resP').innerHTML = 'Tempo do time: <b>' + m + ':' + String(s).padStart(2, '0') + '</b> · quedas: <b>' + R.falls + '</b> · vezes que todo mundo caiu: <b>' + R.wipes + '</b>' + (R.start ? '<br><small style="color:var(--dim)">Começou no trecho ' + (R.start + 1) + '.</small>' : '') + (isClient() ? '<br><small style="color:var(--dim)">Esperando quem criou a sala começar de novo…</small>' : '');
   $('#resTb').innerHTML = '<tr><th></th><th>💚 salvou</th><th>💥 caiu</th></tr>' + G.units.map(x => '<tr><td style="color:' + x.col + '"><b>' + x.name + '</b></td><td>' + x.saves + '</td><td>' + x.falls + '</td></tr>').join('');
-  openOv('#res');
+  hostOnly(); openOv('#res');
 }
 function burst(x, y, c, n, sp){ for (let i = 0; i < n; i++){ const a = Math.random() * 7, v = sp * (.3 + Math.random() * .7); G.parts.push({ x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:.4 + Math.random() * .4, max:.8, c, r:.08 + Math.random() * .07 }); } }
 function ring(x, y, r, c){ G.parts.push({ x, y, vx:0, vy:0, life:.35, max:.35, c, ring:r }); }
@@ -614,6 +683,7 @@ function draw(){
     else { cx.fillStyle = p.c; cx.beginPath(); cx.arc(sx(p.x), sy(p.y), p.r * T, 0, 7); cx.fill(); } }
   cx.globalAlpha = 1;
   for (const x of G.texts) txt(x.s, x.x, x.y, 15, x.c, clamp(x.life, 0, 1));
+  if (TOUCH.id !== null){ const l = Math.hypot(TOUCH.dx, TOUCH.dy) || 1, k = Math.min(l, 44) / l; cx.lineWidth = 3; cx.strokeStyle = 'rgba(255,255,255,.4)'; cx.fillStyle = 'rgba(21,15,28,.3)'; cx.beginPath(); cx.arc(TOUCH.ox, TOUCH.oy, 48, 0, 7); cx.fill(); cx.stroke(); cx.fillStyle = 'rgba(255,255,255,.55)'; cx.beginPath(); cx.arc(TOUCH.ox + TOUCH.dx * k, TOUCH.oy + TOUCH.dy * k, 20, 0, 7); cx.fill(); }
   if (G.me && G.me.tgt && G.me.alive){ cx.strokeStyle = 'rgba(155,227,106,.6)'; cx.lineWidth = 2; cx.beginPath(); cx.arc(sx(G.me.tgt.x), sy(G.me.tgt.y), T * .22, 0, 7); cx.stroke(); }
 }
 function drawUnit(u, t){
@@ -621,12 +691,12 @@ function drawUnit(u, t){
     const pul = .85 + Math.sin(t * 5 + u.rnd * 6) * .08;
     cx.strokeStyle = u.col; cx.globalAlpha = .55; cx.setLineDash([5, 5]); cx.lineWidth = 2; cx.beginPath(); cx.arc(sx(u.x), sy(u.y), .85 * T * pul, 0, 7); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
     spr(19, 'Sleep', t, Math.PI / 2, u.x, u.y - .05 + Math.sin(t * 3) * .05, 1.3, .5);
-    txt('👻', u.x, u.y - 1, 15, '#fff', .8);
+    txt('👻' + (u === G.me ? '' : ' ' + u.name), u.x, u.y - 1, 13, '#fff', .8);
     return; }
   cx.fillStyle = u.col; cx.globalAlpha = .55; cx.beginPath(); cx.ellipse(sx(u.x), sy(u.y) + T * .1, T * .42, T * .2, 0, 0, 7); cx.fill(); cx.globalAlpha = 1;
   const al = u.inv > 0 && Math.floor(t * 12) % 2 ? .45 : 1;
   spr(19, u.moving ? 'Walk' : 'Idle', t + u.rnd, u.face, u.x, u.y, 1.35, al);
-  if (u === G.me) txt('você', u.x, u.y - 1.05, 12, '#e9ffd9', .85);
+  txt(u === G.me ? 'você' : u.name, u.x, u.y - 1.05, 12, u === G.me ? '#e9ffd9' : u.col, .85);
 }
 function txt(s, x, y, size, col, al){ cx.globalAlpha = al == null ? 1 : al; cx.font = '800 ' + size + 'px Nunito,system-ui,sans-serif'; cx.textAlign = 'center'; cx.fillStyle = 'rgba(0,0,0,.55)'; cx.fillText(s, sx(x) + 1, sy(y) + 1); cx.fillStyle = col; cx.fillText(s, sx(x), sy(y)); cx.globalAlpha = 1; }
 
@@ -659,27 +729,44 @@ function closeOv(id){
   if (id === 'pause'){ if (G.phase === 'pause') G.phase = 'play'; }
   if (id === 'res') toMenu();
 }
-function toMenu(){ G.phase = 'menu'; hide('#prog,#info,#list,#hint,#pause,#res'); $('#banner').style.opacity = 0; $('#feed').innerHTML = ''; renderMenu(); show('#menu'); }
+function openPause(){ if (G.phase !== 'play') return; if (!NET.on) G.phase = 'pause'; hostOnly(); openOv('#pause'); }   // com amigos a corrida continua
+function hostOnly(){ document.querySelectorAll('.hostOnly').forEach(e => e.classList.toggle('hide', isClient())); }
+function toMenu(){ G.phase = 'menu'; hide('#prog,#info,#list,#hint,#pause,#res,#pz'); $('#banner').style.opacity = 0; $('#feed').innerHTML = ''; renderMenu(); show('#menu'); }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-close]'); if (c){ closeOv(c.dataset.close); return; }
   const ov = e.target.classList && e.target.classList.contains('ov') ? e.target : null;
   if (ov && ov.id !== 'menu'){ closeOv(ov.id); return; }
-  const a = e.target.closest('[data-act]'); if (a){ const act = a.dataset.act; hide('#pause,#res');
-    if (act === 'resume') G.phase = 'play'; else if (act === 'restart') newRun(); else if (act === 'menu') toMenu(); return; }
-  const tr = e.target.closest('[data-tr]'); if (tr){ CFG.start = +tr.dataset.tr; renderMenu(); return; }
-  const nb = e.target.closest('[data-nb]'); if (nb){ CFG.bots = +nb.dataset.nb; renderMenu(); return; }
+  const a = e.target.closest('[data-act]'); if (a){ const act = a.dataset.act, inRun = G.phase === 'play' || G.phase === 'pause'; hide('#pause,#res');
+    if (act === 'resume') G.phase = 'play'; else if (act === 'restart') newRun();
+    else if (act === 'menu'){ if (inRun && isClient()) netLeave('Você saiu da sala.'); else { if (inRun && NET.on) netAll({ t:'lobbyBack' }); toMenu(); if (NET.on && NET.host) netLobby(); } }
+    return; }
+  if (e.target.closest('#leave')) return netLeave('');
+  if (e.target.closest('#copyL')) return copyLink();
+  if (isClient()) return;
+  const tr = e.target.closest('[data-tr]'); if (tr){ CFG.start = +tr.dataset.tr; renderMenu(); if (NET.on) netLobby(); return; }
+  const nb = e.target.closest('[data-nb]'); if (nb){ CFG.bots = +nb.dataset.nb; renderMenu(); if (NET.on) netLobby(); return; }
 });
-$('#goBtn').onclick = () => { hide('#menu'); newRun(); };
+$('#pz').onclick = openPause;
+// celular: tela cheia e deitada (o navegador só deixa depois de um toque; no iPhone fica como está)
+const isTouch = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+async function fullPhone(){ if (!isTouch || document.fullscreenElement) return; try { await document.documentElement.requestFullscreen({ navigationUI:'hide' }); await screen.orientation.lock('landscape'); } catch(e){} }
+cv.addEventListener('touchend', () => { if (G.phase === 'play') fullPhone(); });
+if (isTouch) $('#hint').textContent = 'Arraste o dedo para correr · encoste num fantasminha para reviver';
+$('#goBtn').onclick = () => { fullPhone(); newRun(); };
 function renderMenu(){
-  $('#trs').innerHTML = TR.map((d, i) => `<button class="tr" data-tr="${i}" aria-pressed="${CFG.start === i}">${d.sp && IMG[d.sp] ? `<img src="${IMG[d.sp].por}" alt="">` : `<span class="em">${d.ic}</span>`}<span><b>${i + 1}. ${d.n}</b><small>${d.tip}</small></span></button>`).join('');
-  $('#nbots').innerHTML = [0, 1, 2, 3].map(n => `<button class="chip" data-nb="${n}" aria-pressed="${CFG.bots === n}">${n ? n + ' bot' + (n > 1 ? 's' : '') : 'sozinho'}</button>`).join('');
+  $('#onBox').classList.toggle('hide', NET.on); $('#lobby').classList.toggle('hide', !NET.on); $('#optBox').classList.toggle('hide', isClient());
+  $('#goBtn').textContent = NET.on ? 'Começar a corrida com ' + (NET.peers.length + 1) + (NET.peers.length ? ' jogadores 🐭' : ' jogador 🐭') : 'Correr sozinho' + (CFG.bots ? ' com bots' : '') + ' 🐭';
+  $('#trN').textContent = (CFG.start + 1) + '. ' + TR[CFG.start].n; $('#trs').innerHTML = TR.map((d, i) => `<button class="tr" data-tr="${i}" aria-pressed="${CFG.start === i}">${d.sp && IMG[d.sp] ? `<img src="${IMG[d.sp].por}" alt="">` : `<span class="em">${d.ic}</span>`}<span><b>${i + 1}. ${d.n}</b><small>${d.tip}</small></span></button>`).join('');
+  $('#nbots').innerHTML = [0, 1, 2, 3].map(n => `<button class="chip" data-nb="${n}" aria-pressed="${CFG.bots === n}">${n ? n + ' bot' + (n > 1 ? 's' : '') : NET.on ? 'nenhum' : 'sozinho'}</button>`).join('');
 }
 addEventListener('keydown', e => {
-  const k = e.key.toLowerCase();
+  const k = (e.key || '').toLowerCase();
+  if (e.target.tagName === 'INPUT' && k !== 'escape') return;
   if (k === 'escape'){
     if (!$('#res').classList.contains('hide')) closeOv('res');
     else if (!$('#pause').classList.contains('hide')) closeOv('pause');
-    else if (G.phase === 'play'){ G.phase = 'pause'; openOv('#pause'); }
+    else if (G.phase === 'play') openPause();
+    else if (G.phase === 'menu' && !NET.on) location.href = 'index.html';
     return; }
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
   KEYS.add(k);
@@ -691,19 +778,109 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('mousedown', e => { MOUSE.down = true; MOUSE.x = e.clientX; MOUSE.y = e.clientY; });
 addEventListener('mousemove', e => { MOUSE.x = e.clientX; MOUSE.y = e.clientY; });
 addEventListener('mouseup', () => { MOUSE.down = false; });
+// celular: encoste em qualquer lugar e arraste para correr
+const noZoom = { passive:false };
+cv.addEventListener('touchstart', e => { e.preventDefault(); if (TOUCH.id !== null) return; const q = e.changedTouches[0]; TOUCH.id = q.identifier; TOUCH.ox = q.clientX; TOUCH.oy = q.clientY; TOUCH.dx = TOUCH.dy = 0; if (G.me) G.me.tgt = null; }, noZoom);
+cv.addEventListener('touchmove', e => { e.preventDefault(); for (const q of e.changedTouches) if (q.identifier === TOUCH.id){ TOUCH.dx = q.clientX - TOUCH.ox; TOUCH.dy = q.clientY - TOUCH.oy; const l = Math.hypot(TOUCH.dx, TOUCH.dy); if (l > 60){ TOUCH.ox += TOUCH.dx * (1 - 60 / l); TOUCH.oy += TOUCH.dy * (1 - 60 / l); TOUCH.dx = q.clientX - TOUCH.ox; TOUCH.dy = q.clientY - TOUCH.oy; } } }, noZoom);
+for (const n of ['touchend', 'touchcancel']) cv.addEventListener(n, e => { for (const q of e.changedTouches) if (q.identifier === TOUCH.id) TOUCH.id = null; });
+
+/* ---------- online: quem cria a sala comanda (bots, Voltorbs, Gastlys, bandeiras, quem volta); cada um anda com o próprio Rattata, sem atraso ---------- */
+function netAll(m){ if (NET.on && NET.host) for (const c of NET.peers) if (c.open) try { c.send(m); } catch(e){} }
+function netSend(m){ if (NET.conn && NET.conn.open) try { NET.conn.send(m); } catch(e){} }
+function say(s){ $('#msg').textContent = s || ''; }
+function loadPeer(){ if (window.Peer) return Promise.resolve(); return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'; s.onload = res; s.onerror = () => rej(new Error('peerjs')); document.head.appendChild(s); }); }
+const roomId = c => 'correrattata-' + c.toLowerCase();
+function getNick(){ const n = cleanNick($('#nick').value); if (!n){ $('#nick').focus(); say('Digite seu nome primeiro.'); return null; } store.set('nt-nick', n); return n; }
+const roomLink = () => location.origin + location.pathname + '?sala=' + NET.code;
+async function copyLink(){ try { await navigator.clipboard.writeText(roomLink()); say('Link copiado! Mande para os amigos.'); } catch(e){ say(roomLink()); } }
+async function netHost(){
+  const nick = getNick(); if (!nick || NET.busy) return; NET.busy = 1; say('Criando sala…');
+  try { await loadPeer(); } catch(e){ NET.busy = 0; return say('Não deu para carregar o online. Confira a internet.'); }
+  const code = Array.from({ length:4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join(''), P = NET.peer = new Peer(roomId(code), { debug:0 });
+  P.on('open', () => { if (NET.on) return; Object.assign(NET, { on:true, host:true, nick, code, peers:[], ev:[], busy:0 }); CFG.bots = 0; say(''); netLobby(); });
+  P.on('disconnected', () => { if (NET.peer === P && !P.destroyed) setTimeout(() => { try { P.reconnect(); } catch(e){} }, 1000); });
+  P.on('error', e => { if (NET.peer !== P) return; if (e.type === 'unavailable-id'){ P.destroy(); NET.busy = 0; netHost(); } else if (!NET.on){ NET.busy = 0; say('Não deu para criar a sala (' + e.type + '). Tente de novo.'); } });
+  P.on('connection', c => { c.seen = performance.now(); c.on('data', m => hostRecv(c, m)); c.on('close', () => netDrop(c)); c.on('error', () => netDrop(c)); });
+}
+function netLobby(){ const list = [NET.nick, ...NET.peers.map(c => c.nick)]; netAll({ t:'l', list, code:NET.code, start:CFG.start, bots:CFG.bots }); if (G.phase === 'menu'){ renderMenu(); renderLobby(list); } }
+function renderLobby(list){ $('#lobby').innerHTML = `<div class="box"><small>${NET.host ? 'Mande o código ou o link para os amigos:' : 'Você está na sala. A corrida começa quando quem criou a sala quiser.'}</small><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="code">${NET.code}</span><button class="b3" id="copyL">🔗 Copiar link</button><button class="b3" id="leave">Sair da sala</button></div>
+  <small>Jogadores · ${list.length} de 8</small><div class="pls">${list.map((n, i) => `<span style="--c:${COLS[i % 8]}">🐭 ${cleanNick(n)}</span>`).join('')}</div>${NET.host ? '' : `<small>Começa no trecho ${NET.start + 1}${NET.bots ? ' · ' + NET.bots + ' bot' + (NET.bots > 1 ? 's' : '') : ''}</small>`}</div>`; }
+function netGo(only){ if (!NET.on || !NET.host) return; const units = G.units.map(u => ({ name:u.name, bot:u.bot ? 1 : 0 }));
+  for (const c of only ? [only] : NET.peers) if (c.open && c.u) c.send({ t:'go', r:G.run, start:CFG.start, you:G.units.indexOf(c.u), units }); }
+function hostRecv(c, m){ c.seen = performance.now(); if (!m || c.gone) return; const u = c.u;
+  if (m.t === 'hello'){ if (NET.peers.includes(c)) return;
+    if (!NET.on || NET.peers.length >= 7){ c.send({ t:'no', w:'A sala está cheia (8 jogadores).' }); return setTimeout(() => c.close(), 500); }
+    c.nick = cleanNick(m.n) || 'Jogador'; c.dev = String(m.dev || '').slice(0, 20); NET.peers.push(c);
+    if (G.phase === 'play'){   // corrida em andamento: retoma o Rattata dele, troca com um bot ou entra na última bandeira
+      let i = G.units.findIndex(x => x.left && x.dev && x.dev === c.dev); if (i < 0 && G.units.length >= 8) i = G.units.findIndex(x => x.bot);
+      if (i < 0){ i = G.units.length; G.units.push(mkUnit({ name:c.nick }, i)); place(G.units[i], i, G.cp); }
+      const x = G.units[i]; Object.assign(x, { name:c.nick, dev:c.dev, bot:false, net:true, left:false, away:false, tx:x.x, ty:x.y }); x.ep++; c.u = x; c.pT = performance.now(); buildProg(); netLobby(); netGo(); emit({ k:'txt', s:'👋 ' + c.nick + ' entrou na corrida!' }); }
+    else netLobby(); return; }
+  if (m.t === 'bye') return netDrop(c);
+  if (!u || G.phase !== 'play' || m.r !== G.run) return;
+  if (m.t === 'p'){ c.pT = performance.now(); u.away = false; if (m.ep !== u.ep || !u.alive || !isFinite(m.x) || !isFinite(m.y)) return; u.tx = +m.x; u.ty = +m.y; u.face = +m.f || 0; u.moving = !!m.m; }
+  else if (m.t === 'd' && m.ep === u.ep && u.alive && isFinite(m.x) && isFinite(m.y)){ u.x = u.tx = +m.x; u.y = u.ty = +m.y; u.inv = 0; die(u, String(m.w || 'caiu').replace(/[<>&]/g, '').slice(0, 60)); } }
+function netDrop(c){ if (c.gone) return; c.gone = 1; const i = NET.peers.indexOf(c); if (i < 0) return; NET.peers.splice(i, 1); try { c.close(); } catch(e){}
+  if (c.u && G.units.includes(c.u)){ Object.assign(c.u, { bot:true, net:false, left:true, away:false, vx:0, vy:0 }); if (G.phase === 'play') emit({ k:'txt', s:'🔌 ' + c.nick + ' saiu: um bot assumiu o lugar' }); } c.u = null; netLobby(); }
+function netSnap(){ const g = SEGS.filter(s => s.gh)[0], mi = SEGS.filter(s => s.mines)[0];
+  netAll({ t:'s', r:G.run, T:r2(G.t), c:r2(G.clock), k:[G.cp, G.falls, G.wipes], u:G.units.map(u => [r2(u.x), r2(u.y), r2(u.face), u.moving ? 1 : 0, u.alive ? 1 : 0, r2(Math.max(0, u.inv)), u.saves, u.falls, u.ep]),
+    m:mi ? mi.mines.map((m, i) => m.st ? [i, m.st, r2(m.f)] : 0).filter(Boolean) : [], g:g ? g.gh.map(q => [r2(q.a), r2(q.b)]) : [], ev:NET.ev.length ? NET.ev : undefined }); NET.ev = []; }
+async function netJoin(again){
+  const nick = again ? NET.nick : getNick(); if (!nick || NET.busy) return; const code = again ? NET.code : ($('#roomIn').value || '').trim().toUpperCase(); if (code.length !== 4){ $('#roomIn').focus(); return say('O código tem 4 letras.'); }
+  NET.busy = 1; say('Entrando na sala ' + code + '…');
+  try { await loadPeer(); } catch(e){ NET.busy = 0; return say('Não deu para carregar o online. Confira a internet.'); }
+  Object.assign(NET, { nick, code }); const P = NET.peer = new Peer({ debug:0 }); let done = false;
+  const fail = s => { if (done || NET.peer !== P) return; done = true; NET.busy = 0; try { P.destroy(); } catch(e){} NET.peer = null; NET.on = false; say(s); if (G.phase === 'menu') renderMenu(); };
+  const wait = setTimeout(() => fail('A sala ' + code + ' não respondeu. Confira o código e a internet, e tente de novo.'), 15000);
+  P.on('error', e => { clearTimeout(wait); fail(e.type === 'peer-unavailable' ? 'Sala ' + code + ' não encontrada. Confira o código (ou a sala já fechou).' : 'Erro no online: ' + e.type); });
+  P.on('open', () => { if (NET.conn && NET.conn.open) return; const c = NET.conn = P.connect(roomId(code), { reliable:true, serialization:'json' });
+    c.on('open', () => { c.send({ t:'hello', n:nick, dev:DEV }); });
+    c.on('data', m => { if (NET.conn !== c) return; if (!done && m.t !== 'no'){ done = true; clearTimeout(wait); NET.busy = 0; Object.assign(NET, { on:true, host:false, peers:[], tries:0 }); say(''); } if (m.t === 'no'){ clearTimeout(wait); return fail(m.w); } clientRecv(m); });
+    c.on('close', () => { if (NET.conn !== c || !NET.on) return; const inRun = G.phase === 'play'; NET.tries = (NET.tries || 0) + 1; const T = NET.tries; netLeave(inRun ? 'A conexão com a sala caiu. Tentando voltar…' : 'A sala fechou.'); if (inRun && T < 3){ NET.nick = nick; NET.code = code; NET.tries = T; setTimeout(() => { if (!NET.on) netJoin(true); }, 1200); } }); });
+}
+function clientRecv(m){
+  if (m.t === 'l'){ Object.assign(NET, { start:m.start | 0, bots:m.bots | 0, code:cleanNick(m.code) }); if (G.phase === 'menu'){ renderMenu(); renderLobby(m.list); } else NET.list = m.list; NET.list = m.list; return; }
+  if (m.t === 'go'){ if (G.phase === 'play' && G.run === m.r){ m.units.forEach((o, i) => { if (!G.units[i]) G.units.push(mkUnit({ name:cleanNick(o.name) }, i)); else G.units[i].name = cleanNick(o.name); }); G.me = G.units[m.you]; buildProg(); return; }
+    CFG.start = clamp(m.start | 0, 0, TR.length - 1); startRun(m.units.map(o => ({ name:cleanNick(o.name) })), m.you, m.r); G.fresh = 1; G.me.ep = -1; return; }
+  if (m.t === 'lobbyBack'){ toMenu(); if (NET.list) renderLobby(NET.list); return; }
+  if (m.r !== G.run || G.phase !== 'play') return;
+  if (m.t === 'end') return showEnd(m.R);
+  if (m.t !== 's') return;
+  const d = m.T - G.t; if (G.fresh || Math.abs(d) > .4) G.t = m.T; else G.t += d * .1; G.clock = m.c; [G.cp, G.falls, G.wipes] = m.k;
+  m.u.forEach((a, i) => { const u = G.units[i]; if (!u) return; u.saves = a[6]; u.falls = a[7];
+    if (u === G.me){ if (u.ep !== a[8]){ u.ep = a[8]; u.x = a[0]; u.y = a[1]; u.vx = u.vy = 0; u.tgt = null; u.alive = !!a[4]; u.inv = a[5]; } return; }
+    if (G.fresh || u.ep !== a[8]){ u.ep = a[8]; u.x = a[0]; u.y = a[1]; } u.tx = a[0]; u.ty = a[1]; u.face = a[2]; u.moving = !!a[3]; u.alive = !!a[4]; u.inv = a[5]; });
+  const mi = SEGS.filter(s => s.mines)[0], g = SEGS.filter(s => s.gh)[0];
+  if (mi){ for (const q of mi.mines){ q.st = 0; q.f = 0; } for (const [i, st, f] of m.m) if (mi.mines[i]){ mi.mines[i].st = st; mi.mines[i].f = f; } }
+  if (g) m.g.forEach((a, i) => { const q = g.gh[i]; if (q){ q.ta = a[0]; q.tb = a[1]; if (G.fresh || Math.hypot(q.a - a[0], q.b - a[1]) > 3){ q.a = a[0]; q.b = a[1]; } } });
+  if (G.fresh){ G.fresh = 0; cam.x = G.me.x; cam.y = G.me.y; }
+  for (const e of m.ev || []) showEv(e); }
+function netLeave(s){ const P = NET.peer, c = NET.conn, host = NET.host; NET.on = false; if (c && !host) try { c.send({ t:'bye' }); } catch(e){} Object.assign(NET, { host:false, peer:null, conn:null, peers:[], ev:[], busy:0, code:'' }); if (host) CFG.bots = 3;
+  setTimeout(() => { try { if (P) P.destroy(); } catch(e){} }, host ? 0 : 200); toMenu(); say(s); }
+function netTick(dt){ if (!NET.on || G.phase !== 'play') return; NET.sendT -= dt; if (NET.sendT > 0) return; NET.sendT = .05;
+  if (NET.host) netSnap(); else if (G.me.alive) netSend({ t:'p', r:G.run, ep:G.me.ep, x:r2(G.me.x), y:r2(G.me.y), f:r2(G.me.face), m:G.me.moving ? 1 : 0 }); }
+setInterval(() => { if (!NET.on) return; if (!NET.host) return netSend({ t:'hb' });
+  const n = performance.now(); for (const c of NET.peers.slice()){ if (n - c.seen > 75000) netDrop(c); else if (c.u) c.u.away = c.u.alive && n - (c.pT || n) > 4000; } }, 2000);   // amigo com a tela apagada não segura a volta para a bandeira
+addEventListener('pagehide', () => { if (!NET.on) return; try { if (NET.host) for (const c of NET.peers) c.close(); else netSend({ t:'bye' }); NET.peer.destroy(); } catch(e){} });
+$('#mkRoom').onclick = netHost; $('#joinRoom').onclick = () => { fullPhone(); netJoin(); }; $('#roomIn').addEventListener('keydown', e => { if (e.key === 'Enter') netJoin(); });
+$('#nick').value = cleanNick(store.get('nt-pick') || store.get('nt-nick') || '');
+{ const q = (new URLSearchParams(location.search).get('sala') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); if (q.length === 4){ $('#roomIn').value = q; history.replaceState(null, '', location.pathname); if ($('#nick').value) setTimeout(() => netJoin(), 0); else setTimeout(() => { $('#nick').focus(); say('Digite seu nome e toque em Entrar.'); }, 100); } }
 
 let last = performance.now();
 function frame(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (G.phase === 'play'){ update(dt); }
+  if (G.phase === 'play'){ update(dt); netTick(dt); }
   if (G.me){ const ref = G.me.alive ? G.me : (G.units.filter(u => u.alive).sort((a, b) => Math.hypot(a.x - G.me.x, a.y - G.me.y) - Math.hypot(b.x - G.me.x, b.y - G.me.y))[0] || G.me);
     cam.x += (ref.x - cam.x) * Math.min(1, dt * 6); cam.y += (ref.y - cam.y) * Math.min(1, dt * 6); }
   draw(); hud();
   requestAnimationFrame(frame);
 }
 build(); renderMenu(); requestAnimationFrame(frame);
+// quem criou a sala com a aba escondida: um relógio à parte mantém a corrida andando para os amigos
+try { let bg = 0; const wk = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 50)'], { type:'text/javascript' })));
+  wk.onmessage = () => { const n = performance.now(); if (!(NET.on && NET.host && n - last > 250)){ bg = 0; return; } const dt = bg ? Math.min(.1, (n - bg) / 1000) : .05; bg = n; if (G.phase === 'play'){ update(dt / 2); update(dt / 2); netTick(dt); } }; } catch(e){}
 // para testes: RT.sim(passos) roda a partida só com bots, sem tela
-window.RT = { get G(){ return G; }, CFG, SEGS:() => SEGS, update, newRun,
+window.RT = { get G(){ return G; }, CFG, NET, SEGS:() => SEGS, update, newRun, PADS:() => PADS, TOUCH,
   sim(steps){ for (let i = 0; i < steps && G.phase === 'play'; i++) update(1 / 30); return { ph:G.phase, t:+G.t.toFixed(1), cp:G.cp, falls:G.falls, wipes:G.wipes, seg:G.curSeg, alive:G.units.filter(u => u.alive).length }; } };
 </script>
 </body>
